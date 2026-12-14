@@ -1,0 +1,14 @@
+{
+  "latest": "2.1.0",
+  "minimum": "2.0.0",
+  "mandatory": true,
+  "released": "2026-12-14",
+  "notes": {
+    "ar": "موسيقى لمقدمة التطبيق",
+    "en": "Intro music"
+  },
+  "web": {
+    "url": "./"
+  },
+  "android": null
+}
