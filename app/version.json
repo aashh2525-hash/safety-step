@@ -1,11 +1,11 @@
 {
-  "latest": "2.1.0",
+  "latest": "3.0.1",
   "minimum": "2.0.0",
   "mandatory": true,
   "released": "2026-12-14",
   "notes": {
-    "ar": "موسيقى لمقدمة التطبيق",
-    "en": "Intro music"
+    "ar": "رابط التحقق من الشهادة",
+    "en": "Certificate verification link"
   },
   "web": {
     "url": "./"

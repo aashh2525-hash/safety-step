@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>التحقق من الشهادة - Safety Step</title>
+<style>body{margin:0;background:#FAF7F8;color:#2A161D;font-family:system-ui,sans-serif;line-height:1.6}main{max-width:700px;margin:0 auto;padding:16px}h1{color:#96284D;font-size:22px}canvas{width:100%;border-radius:8px}input,button{font:inherit;min-height:48px;border-radius:8px;box-sizing:border-box;width:100%;margin-bottom:8px}input{border:2px solid #D8C5CC;padding:0 12px}button{background:#96284D;color:#fff;border:0;font-weight:700;cursor:pointer}a{color:#96284D}.ok{color:#1B6B2F;font-weight:700}.bad{color:#A3001E;font-weight:700}</style></head>
+<body><main><h1>Safety Step · التحقق من الشهادة</h1><form action="verify.html"><label for="serial">الرقم المسلسل المكتوب على الشهادة</label><input id="serial" name="serial" dir="ltr" placeholder="SS-ELE-2026-XXXXXXXX" autocapitalize="characters" required><button>تحقق</button></form><div id="out"></div><p><a href="./">الرجوع للتطبيق</a></p></main>
+<script src="data.js"></script><script src="certdraw.js"></script>
+<script>
+(async()=>{
+  const q=new URLSearchParams(location.search),out=document.getElementById('out');
+  const p=(text,cls='')=>{const e=document.createElement('p');e.textContent=text;e.className=cls;out.append(e)};
+  const serial=(q.get('serial')||'').trim().toUpperCase(),input=document.getElementById('serial');
+  input.value=serial;
+  if(!serial)return;
+  out.textContent='جاري التحقق…';
+  try{
+    const r=await fetch('api/verify?serial='+encodeURIComponent(serial),{cache:'no-store'});
+    out.textContent='';
+    if(r.status===404)return p('لا توجد شهادة بهذا الرقم.','bad');
+    if(!r.ok)throw 0;
+    const c=await r.json(),course=COURSES.find(x=>x.id===c.course);
+    p(c.status==='Valid'?'✓ شهادة صحيحة وسارية':'✗ شهادة ملغاة',c.status==='Valid'?'ok':'bad');
+    p('الاسم: '+c.name);p('الدورة: '+course.ar);p('تاريخ الإصدار: '+c.date);p('الرقم المسلسل: '+c.serial);
+    p('شهادة إتمام توعوية غير معتمدة.');
+    if(q.get('view')==='certificate'&&c.status==='Valid'){const cv=document.createElement('canvas');cv.width=2000;cv.height=1414;out.append(cv);drawCert(cv,{name:c.name,course,serial:c.serial,date:c.date})}
+  }catch(e){out.textContent='';p('تعذر التحقق الآن. حاول مرة أخرى.','bad')}
+})();
+</script></body></html>
