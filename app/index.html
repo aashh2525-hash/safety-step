@@ -28,15 +28,34 @@ progress{width:100%;accent-color:#96284D}
 <header><img src="icon-192.png" alt="Safety Step"><div class="brand"><b>Safety Step</b><span>Ahmed Shaaban</span><a href="https://www.youtube.com/@safety_step" target="_blank" rel="noopener" dir="ltr">YouTube @safety_step</a></div><button id="lang" class="alt"></button></header>
 <main id="app"></main>
 <script src="data.js"></script>
+<script src="certdraw.js"></script>
 <script>
 const T={
-ar:{other:'English',choose:'اختر الفيديو',after:'خلصت فيديوهات السلسلة؟ اختبر نفسك:',reg:'تسجيل متدرب',name:'الاسم بالإنجليزي كما سيظهر في الشهادة',phone:'رقم الجوال',go:'دخول',badName:'اكتب اسمك الأول والأخير بحروف إنجليزية',badPhone:'رقم الجوال غير صحيح',courses:'الكورسات',videos:'فيديو',back:'رجوع',video:'فيديو',watched:'شاهدت',need:'شاهد على الأقل هذه النسبة من كل فيديو لفتح الأسئلة:',start:'ابدأ الأسئلة',missing:'ملف الفيديو غير موجود. المكان المتوقع:',pick:'أو اختر ملف الفيديو من جهازك للتجربة',badFile:'هذا الملف لا يعمل. استخدم فيديو بصيغة MP4',sim:'محاكاة المشاهدة (للتجربة فقط)',time:'الوقت المتبقي (ثانية)',q:'سؤال',fail:'لم تنجح. محتاج تجاوب العدد المطلوب صح قبل انتهاء الوقت.',retry:'حاول مرة أخرى',cert:'الشهادة',download:'تحميل الشهادة',passed:'تم الإتمام',edit:'تعديل بياناتي',files:'مستندات السلامة',beta:'تجريبي · قيد الإعداد',soon:'قسم المستندات قيد الإعداد والتجربة، وسيتوفر قريباً.'},
-en:{other:'العربية',choose:'Choose a video',after:'Finished the series? Test yourself:',reg:'Trainee registration',name:'Full name in English, as it will appear on the certificate',phone:'Mobile number',go:'Continue',badName:'Enter your first and last name in English letters',badPhone:'Invalid mobile number',courses:'Courses',videos:'videos',back:'Back',video:'Video',watched:'Watched',need:'Watch at least this share of every video to unlock the quiz:',start:'Start quiz',missing:'Video file not found. Expected at:',pick:'Or choose a video file from your device to test',badFile:'This file cannot be played. Use an MP4 video',sim:'Simulate watching (testing only)',time:'Seconds left',q:'Question',fail:'Not passed. You need the required number of correct answers before time runs out.',retry:'Try again',cert:'Certificate',download:'Download certificate',passed:'Completed',edit:'Edit my details',files:'Safety documents',beta:'Beta · in preparation',soon:'The documents section is still being prepared. Coming soon.'}};
+ar:{other:'English',email:'البريد الإلكتروني (اختياري)',consent:'أوافق على حفظ بياناتي لدى Safety Step لإصدار الشهادة ومتابعة التدريب',needConsent:'يلزم الموافقة للمتابعة',badEmail:'البريد الإلكتروني غير صحيح',issuing:'جاري إصدار الشهادة…',issueFail:'تعذر إصدار الشهادة الآن. تأكد من الإنترنت وحاول مرة أخرى.',revoked:'هذه الشهادة ملغاة.',privacy:'نسجل الزيارات بمعرف عشوائي لا يحمل اسمك.',choose:'اختر الفيديو',after:'خلصت فيديوهات السلسلة؟ اختبر نفسك:',reg:'تسجيل متدرب',name:'الاسم بالإنجليزي كما سيظهر في الشهادة',phone:'رقم الجوال',go:'دخول',badName:'اكتب اسمك الأول والأخير بحروف إنجليزية',badPhone:'رقم الجوال غير صحيح',courses:'الكورسات',videos:'فيديو',back:'رجوع',video:'فيديو',watched:'شاهدت',need:'شاهد على الأقل هذه النسبة من كل فيديو لفتح الأسئلة:',start:'ابدأ الأسئلة',missing:'ملف الفيديو غير موجود. المكان المتوقع:',pick:'أو اختر ملف الفيديو من جهازك للتجربة',badFile:'هذا الملف لا يعمل. استخدم فيديو بصيغة MP4',sim:'محاكاة المشاهدة (للتجربة فقط)',time:'الوقت المتبقي (ثانية)',q:'سؤال',fail:'لم تنجح. محتاج تجاوب العدد المطلوب صح قبل انتهاء الوقت.',retry:'حاول مرة أخرى',cert:'الشهادة',download:'تحميل الشهادة',passed:'تم الإتمام',edit:'تعديل بياناتي',files:'مستندات السلامة',beta:'تجريبي · قيد الإعداد',soon:'قسم المستندات قيد الإعداد والتجربة، وسيتوفر قريباً.'},
+en:{other:'العربية',email:'Email (optional)',consent:'I agree that Safety Step stores my details to issue certificates and follow up on training',needConsent:'Please agree to continue',badEmail:'Invalid email address',issuing:'Issuing your certificate…',issueFail:'Could not issue the certificate now. Check your connection and try again.',revoked:'This certificate has been revoked.',privacy:'Visits are counted with a random ID that does not contain your name.',choose:'Choose a video',after:'Finished the series? Test yourself:',reg:'Trainee registration',name:'Full name in English, as it will appear on the certificate',phone:'Mobile number',go:'Continue',badName:'Enter your first and last name in English letters',badPhone:'Invalid mobile number',courses:'Courses',videos:'videos',back:'Back',video:'Video',watched:'Watched',need:'Watch at least this share of every video to unlock the quiz:',start:'Start quiz',missing:'Video file not found. Expected at:',pick:'Or choose a video file from your device to test',badFile:'This file cannot be played. Use an MP4 video',sim:'Simulate watching (testing only)',time:'Seconds left',q:'Question',fail:'Not passed. You need the required number of correct answers before time runs out.',retry:'Try again',cert:'Certificate',download:'Download certificate',passed:'Completed',edit:'Edit my details',files:'Safety documents',beta:'Beta · in preparation',soon:'The documents section is still being prepared. Coming soon.'}};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let lang=load('lang','ar'),user=load('user',null),watch=load('watch',{}),certs=load('certs',{});
 let timer=null,view=['home'];
 const app=document.getElementById('app');
+const online=/^https?:$/.test(location.protocol);
+const api=async(path,body)=>{const r=await fetch('api/'+path,{method:body?'POST':'GET',headers:{'content-type':'application/json'},body:body&&JSON.stringify(body),cache:'no-store'});if(!r.ok)throw Object.assign(new Error(path),{status:r.status});return r.json()};
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+let vid=load('vid',null);if(!vid){vid=uuid();save('vid',vid)}
+// زيارة جديدة بعد 30 دقيقة من آخر نشاط
+function visit(){
+  if(!online||document.hidden)return;
+  let s=load('session',null);
+  if(!s||Date.now()-s.seen>30*60*1000)s={sid:uuid(),sent:false};
+  s.seen=Date.now();save('session',s);
+  if(!s.sent)api('visit',{vid,sid:s.sid}).then(()=>{s.sent=true;save('session',s)}).catch(()=>{});
+}
+async function trainee(){
+  if(!user?.consent)throw new Error('consent');
+  if(!user.tid){user.tid=(await api('register',{vid,name:user.name,phone:user.phone,email:user.email||'',consent:true})).traineeId;save('user',user)}
+  return user.tid;
+}
+const progress=(course,status)=>{if(online)trainee().then(traineeId=>api('progress',{traineeId,course,status})).catch(()=>{})};
 const t=k=>T[lang][k];
 function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 function go(...v){clearInterval(timer);view=v;render()}
@@ -44,7 +63,7 @@ function render(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   document.getElementById('lang').textContent=t('other');
   app.replaceChildren();
-  if(!user||view[0]==='register')return register();
+  if(!user?.consent||view[0]==='register')return register();
   const c=COURSES.find(x=>x.id===view[1]);
   ({home,course,quiz,cert})[view[0]](c);
   scrollTo(0,0);
@@ -53,13 +72,19 @@ document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';save('la
 function register(){
   const n=el('input',{id:'n',value:user?.name||'',autocomplete:'name',dir:'ltr'});
   const p=el('input',{id:'p',value:user?.phone||'',type:'tel',placeholder:'05XXXXXXXX',dir:'ltr'});
+  const m=el('input',{id:'m',value:user?.email||'',type:'email',autocomplete:'email',dir:'ltr'});
+  const ok=el('input',{id:'ok',type:'checkbox',checked:!!user?.consent});ok.style.cssText='width:22px;min-height:22px;flex:none';
+  const agree=el('label',{},ok,el('span',{},t('consent')));agree.style.cssText='display:flex;gap:8px;align-items:center';
   const err=el('div',{className:'err'});
-  app.append(el('h1',{},t('reg')),el('label',{htmlFor:'n'},t('name')),n,el('label',{htmlFor:'p'},t('phone')),p,err,
+  app.append(el('h1',{},t('reg')),el('label',{htmlFor:'n'},t('name')),n,el('label',{htmlFor:'p'},t('phone')),p,el('label',{htmlFor:'m'},t('email')),m,agree,el('small',{},t('privacy')),err,
     el('button',{onclick:()=>{
       const name=n.value.trim().replace(/\s+/g,' '),phone=p.value.replace(/[\s-]/g,'');
       if(!/^[A-Za-z'.-]+( [A-Za-z'.-]+)+$/.test(name)||name.length>60)return err.textContent=t('badName');
       if(!/^\+?\d{9,15}$/.test(phone))return err.textContent=t('badPhone');
-      user={name,phone};save('user',user);go('home');
+      const email=m.value.trim();
+      if(email&&!/^[^\s@=]+@[^\s@]+\.[^\s@]+$/.test(email))return err.textContent=t('badEmail');
+      if(!ok.checked)return err.textContent=t('needConsent');
+      user={name,phone,email,consent:true};save('user',user);if(online)trainee().catch(()=>{});go('home');
     }},t('go')));
 }
 function home(){
@@ -77,6 +102,7 @@ function home(){
 // يحسب فقط الثواني التي تم تشغيلها فعلاً، والتقديم لا يُحتسب
 const percent=k=>{const w=watch[k];return w&&w.d?Math.min(100,Math.floor(Object.keys(w.s).length/w.d*100)):0};
 function course(c){
+  if(!c.noQuiz)progress(c.id,'started');
   // كورسات يوتيوب: عرض قائمة التشغيل بدون شرط مشاهدة (قواعد يوتيوب تمنع ربط المشاهدة بمقابل)
   if(c.playlist){
     const src=`https://www.youtube.com/embed/videoseries?list=${c.playlist}&enablejsapi=1`;
@@ -161,7 +187,7 @@ function quiz(c){
   let i=0,score=0;
   const clock=el('b'),box=el('div',{className:'card'});
   app.append(el('button',{className:'alt',onclick:()=>go('course',c.id)},t('back')),clock,box);
-  const fail=()=>{clearInterval(timer);clock.textContent='';box.replaceChildren(el('p',{},t('fail')),el('button',{onclick:()=>go('quiz',c.id)},t('retry')))};
+  const fail=()=>{clearInterval(timer);progress(c.id,'failed');clock.textContent='';box.replaceChildren(el('p',{},t('fail')),el('button',{onclick:()=>go('quiz',c.id)},t('retry')))};
   const tick=()=>{const left=Math.ceil((end-Date.now())/1000);if(left<=0)return fail();clock.textContent=`${t('time')}: ${left}`};
   const ask=()=>{
     const q=list[i],[text,opts]=q;
@@ -171,39 +197,40 @@ function quiz(c){
         if(n===q[2])score++;
         if(++i<list.length)return ask();
         if(score<CONFIG.passScore)return fail();
-        certs[c.id]||={serial:`SS-${c.code}-${new Date().getFullYear()}-${Math.random().toString(36).slice(2,8).toUpperCase()}`,date:new Date().toLocaleDateString('en-CA')};
+        certs[c.id]||={pending:true};
         save('certs',certs);go('cert',c.id);
       }},o))));
   };
   timer=setInterval(tick,250);tick();ask();
 }
 function cert(c){
-  const info=certs[c.id];
-  const cv=el('canvas',{width:2000,height:1414});
-  const btn=el('button',{disabled:true,onclick:()=>cv.toBlob(b=>{
-    const a=el('a',{href:URL.createObjectURL(b),download:info.serial+'.png'});document.body.append(a);a.click();a.remove();
+  const cv=el('canvas',{width:2000,height:1414}),msg=el('p',{className:'err'});
+  let info=certs[c.id];
+  const btn=el('button',{disabled:true,onclick:()=>cv.toBlob(x=>{
+    const a=el('a',{href:URL.createObjectURL(x),download:info.serial+'.png'});document.body.append(a);a.click();a.remove();
   })},t('download'));
-  app.append(el('button',{className:'alt',onclick:()=>go('home')},t('back')),el('h1',{},t('cert')),cv,btn);
-  const img=new Image();
-  img.onload=()=>{
-    const g=cv.getContext('2d');g.drawImage(img,0,0,2000,1414);
-    g.fillStyle='#000';g.textAlign='center';g.direction='ltr';
-    const line=(text,x,y,size,weight='')=>{g.font=`${weight} ${size}px Georgia, serif`;g.fillText(text,x,y)};
-    let size=84;do{g.font=`bold ${size}px Georgia, serif`}while(g.measureText(user.name).width>1400&&(size-=4)>30);
-    g.fillText(user.name,1000,575);
-    line(c.en,1002,732,38,'bold');line(c.sub,1002,778,32);
-    g.font='31px Georgia, serif';
-    const rows=[''];
-    for(const w of c.desc.split(' ')){const tryRow=(rows.at(-1)+' '+w).trim();if(g.measureText(tryRow).width>1600)rows.push(w);else rows[rows.length-1]=tryRow}
-    rows.forEach((r,n)=>g.fillText(r,975,832+n*44));
-    line('This is an awareness certificate and not an accredited qualification.',1000,1036,24,'italic');
-    g.textAlign='left';
-    line(info.serial,522,1197,30);line('Date: '+info.date,312,1262,30);
-    btn.disabled=false;
+  app.append(el('button',{className:'alt',onclick:()=>go('home')},t('back')),el('h1',{},t('cert')),msg,cv,btn);
+  const show=()=>drawCert(cv,{name:info.name||user.name,course:c,serial:info.serial,date:info.date},()=>btn.disabled=info.status==='Revoked');
+  // الرقم المسلسل يصدره الخادم فقط
+  const issue=async()=>{
+    msg.textContent=t('issuing');
+    try{
+      const r=await api('certificate',{traineeId:await trainee(),course:c.id});
+      info=certs[c.id]={...r,name:user.name,server:true};save('certs',certs);
+      msg.textContent=r.status==='Revoked'?t('revoked'):'';show();
+    }catch(e){
+      if(e.status===404){delete user.tid;save('user',user)}
+      msg.textContent=t('issueFail');msg.append(el('br'),el('button',{onclick:issue},t('retry')));
+    }
   };
-  img.src='cert.jpg';
+  if(info.pending)return issue();
+  show();
+  if(info.server&&online)api('verify?serial='+info.serial).then(r=>{info.status=r.status;save('certs',certs);if(r.status==='Revoked'){msg.textContent=t('revoked');btn.disabled=true}}).catch(()=>{});
 }
 render();
+visit();
+if(online&&user?.consent)trainee().catch(()=>{});
+document.addEventListener('visibilitychange',visit);
 // مدخل التطبيق: الفيديو الإعلاني يظهر أول مرة فقط
 if(!load('seenIntro2',false)){
   const v=el('video',{src:'intro.mp4',autoplay:true,muted:true,playsInline:true});

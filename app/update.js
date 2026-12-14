@@ -1,5 +1,5 @@
 // نظام التحديث الإجباري. رقم الإصدار يتغير بواسطة release.py
-const APP_VERSION='2.1.0';
+const APP_VERSION='3.0.0';
 (()=>{
   const tag=document.createElement('small');
   tag.textContent='v'+APP_VERSION;tag.style.cssText='display:block;text-align:center;opacity:.6;padding:12px';

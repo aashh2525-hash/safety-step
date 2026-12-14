@@ -1,6 +1,6 @@
-const V='2.1.0';
+const V='3.0.0';
 const C='safety-step-'+V;
-const F=['./','index.html','data.js','update.js','cert.jpg','intro.mp4','icon-192.png','icon-512.png','manifest.webmanifest'];
+const F=['./','index.html','data.js','certdraw.js','update.js','cert.jpg','intro.mp4','icon-192.png','icon-512.png','manifest.webmanifest'];
 // التثبيت ينجح فقط لو نزلت كل الملفات من الشبكة وكانت من نفس الإصدار
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(C);
@@ -19,6 +19,6 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 })()));
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
-  if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('version.json')||u.pathname.includes('/videos/'))return;
+  if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('version.json')||u.pathname.includes('/videos/')||u.pathname.startsWith('/api/')||/(admin|verify)(\.html)?$/.test(u.pathname))return;
   e.respondWith(caches.open(C).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)));
 });

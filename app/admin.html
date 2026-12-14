@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>إدارة Safety Step</title>
+<style>
+body{margin:0;background:#FAF7F8;color:#2A161D;font-family:system-ui,sans-serif;line-height:1.5}
+header{background:#fff;border-bottom:4px solid #96284D;padding:10px 16px;display:flex;gap:12px;align-items:center}header img{width:36px}header b{color:#96284D;font-size:20px;flex:1}
+main{max-width:1200px;margin:0 auto;padding:16px}
+input,button{font:inherit;min-height:42px;border-radius:8px;box-sizing:border-box;padding:0 12px}input{border:2px solid #D8C5CC}button{background:#96284D;color:#fff;border:0;font-weight:700;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.card{background:#fff;border:1px solid #E5D9DD;border-radius:10px;padding:10px}.card b{display:block;font-size:28px;color:#96284D}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}.scroll{overflow:auto;background:#fff;border:1px solid #E5D9DD;border-radius:10px;max-height:60vh}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #E5D9DD;padding:8px;text-align:start;white-space:nowrap}th{position:sticky;top:0;background:#fff}
+.err{color:#A3001E;font-weight:700}[hidden]{display:none!important}
+</style></head>
+<body>
+<header><img src="icon-192.png" alt=""><b>Safety Step · الإدارة</b><button id="out" hidden>خروج</button></header>
+<main>
+<form id="login"><p>كلمة سر الإدارة</p><input id="pw" type="password" autocomplete="current-password" required> <button>دخول</button></form>
+<p id="msg" class="err" role="alert"></p>
+<div id="dash" hidden>
+  <p id="info"></p><div class="cards" id="cards"></div>
+  <div class="bar"><input id="q" placeholder="بحث: الاسم، الجوال، السيريال، اسم الشهادة" style="flex:1;min-width:220px"><label>من <input id="from" type="date"></label><label>إلى <input id="to" type="date"></label></div>
+  <div class="bar"><h2 style="flex:1;margin:0">الشهادات</h2><button id="xc">تصدير Excel</button></div><div class="scroll"><table id="certs"></table></div>
+  <div class="bar"><h2 style="flex:1;margin:0">المتدربون</h2><button id="xt">تصدير Excel</button></div><div class="scroll"><table id="trainees"></table></div>
+  <div class="bar"><h2 style="flex:1;margin:0">الإحصائيات اليومية</h2></div><div class="scroll"><table id="daily"></table></div>
+  <div class="bar"><h2 style="flex:1;margin:0">Google Sheets</h2><button id="sync">مزامنة كاملة الآن</button></div><p id="sheets"></p>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let key='',data=null,timer=null;try{key=sessionStorage.getItem('adminKey')||''}catch(e){}
+const api=async(path,body)=>{const r=await fetch('api/admin/'+path,{method:body?'POST':'GET',headers:{'x-admin-key':key,'content-type':'application/json'},body:body&&JSON.stringify(body),cache:'no-store'});const j=await r.json().catch(()=>({error:'خطأ '+r.status}));if(!r.ok)throw Object.assign(new Error(j.error),{status:r.status});return j};
+const CERT=['Full Name','Mobile Number','Serial Number','Certificate Name','Training Course','Issue Date','Status','Certificate Link','Verification Link'];
+const TRAINEE=['Trainee ID','Full Name','Mobile Number','Email Address','Registration Date','Course Name','Training Status','Certificate Status'];
+const CARDS={uniqueVisitors:'عدد الأشخاص (زوار فريدون)',totalVisits:'إجمالي الزيارات',visitsToday:'زيارات اليوم',visits7:'زيارات آخر 7 أيام',visitsMonth:'زيارات الشهر',registeredTrainees:'المسجلون',notRegistered:'دخلوا ولم يسجلوا',returning:'المستخدمون العائدون'};
+const cell=(tag,content)=>{const e=document.createElement(tag);e.append(content);return e};
+function table(id,head,rows,extra){
+  const t=$(id);t.replaceChildren();
+  const h=document.createElement('tr');h.append(...head.map(x=>cell('th',x)));if(extra)h.append(cell('th',''));t.append(h);
+  for(const r of rows){const tr=document.createElement('tr');tr.append(...head.map(x=>{
+    if(x.endsWith('Link')){const a=document.createElement('a');a.href=r[x];a.target='_blank';a.textContent='فتح';return cell('td',a)}
+    return cell('td',String(r[x]??''))}));if(extra)tr.append(cell('td',extra(r)));t.append(tr)}
+  if(!rows.length){const tr=document.createElement('tr');tr.append(cell('td','لا توجد بيانات بعد'));t.append(tr)}
+}
+const match=r=>Object.values(r).join(' ').toLowerCase().includes($('q').value.trim().toLowerCase());
+const certRows=()=>data.certificates.filter(r=>match(r)&&(!$('from').value||r['Issue Date']>=$('from').value)&&(!$('to').value||r['Issue Date']<=$('to').value)).sort((a,b)=>b['Issue Date'].localeCompare(a['Issue Date']));
+const traineeRows=()=>data.trainees.filter(match).sort((a,b)=>b['Registration Date'].localeCompare(a['Registration Date']));
+function draw(){
+  if(!data)return;
+  $('cards').replaceChildren(...Object.entries(CARDS).map(([k,label])=>{const d=document.createElement('div');d.className='card';d.append(cell('b',String(data.stats[k])),label);return d}));
+  table('certs',CERT,certRows(),r=>{const b=document.createElement('button'),valid=r.Status==='Valid';b.textContent=valid?'إلغاء':'إعادة تفعيل';
+    b.onclick=async()=>{if(!confirm((valid?'إلغاء الشهادة ':'إعادة تفعيل الشهادة ')+r['Serial Number']+'؟'))return;try{await api('revoke',{serial:r['Serial Number'],status:valid?'Revoked':'Valid'});refresh()}catch(e){$('msg').textContent=e.message}};return b});
+  table('trainees',TRAINEE,traineeRows());
+  table('daily',['date','visits','uniqueVisitors'],[...data.stats.daily].reverse());
+  $('sheets').textContent=!data.sheets.configured?'غير مربوط بعد (SHEETS_WEBHOOK_URL غير مضبوط).':data.sheets.error?'آخر خطأ: '+data.sheets.error.message+' — اضغط مزامنة كاملة.':'مربوط، ولا توجد أخطاء مسجلة.';
+}
+async function refresh(){
+  clearTimeout(timer);
+  if(!key)return;
+  try{
+    data=await api('data');$('msg').textContent='';$('login').hidden=true;$('dash').hidden=false;$('out').hidden=false;
+    $('info').textContent=(data.env==='production'?'بيانات الإنتاج':'⚠ بيانات اختبار (معاينة)')+' · آخر تحديث '+new Date().toLocaleTimeString('ar-SA');
+    draw();
+  }catch(e){
+    $('msg').textContent=e.message;
+    if(e.status===401||e.status===503){key='';$('login').hidden=false;$('dash').hidden=true;return}
+  }
+  // تحديث تلقائي كل 15 ثانية أثناء فتح الصفحة
+  timer=setTimeout(()=>document.hidden?null:refresh(),15000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+$('login').onsubmit=e=>{e.preventDefault();key=$('pw').value;$('pw').value='';try{sessionStorage.setItem('adminKey',key)}catch(x){}refresh()};
+$('out').onclick=()=>{try{sessionStorage.removeItem('adminKey')}catch(e){}location.reload()};
+for(const id of ['q','from','to'])$(id).oninput=draw;
+function excel(name,head,rows){
+  if(!window.XLSX)return alert('تعذر تحميل أداة Excel. تأكد من الإنترنت.');
+  const sheet=XLSX.utils.json_to_sheet(rows,{header:head});const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,sheet,name);XLSX.writeFile(book,`SafetyStep ${name}.xlsx`);
+}
+$('xc').onclick=()=>excel('Certificates',CERT,certRows().map(r=>Object.fromEntries(CERT.map(k=>[k,r[k]]))));
+$('xt').onclick=()=>excel('Trainees',TRAINEE,traineeRows());
+$('sync').onclick=async()=>{$('sheets').textContent='جاري المزامنة…';try{const r=await api('sync',{});$('sheets').textContent=`تمت مزامنة ${r.rows} سجل.`}catch(e){$('sheets').textContent=e.message}};
+refresh();
+</script>
+</body></html>

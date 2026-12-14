@@ -1,11 +1,11 @@
 {
-  "latest": "2.1.0",
+  "latest": "3.0.0",
   "minimum": "2.0.0",
   "mandatory": true,
   "released": "2026-12-14",
   "notes": {
-    "ar": "موسيقى لمقدمة التطبيق",
-    "en": "Intro music"
+    "ar": "الشهادات تُسجل الآن ويمكن التحقق منها. يلزم الموافقة على حفظ البيانات.",
+    "en": "Certificates are now recorded and verifiable. Consent to store your data is required."
   },
   "web": {
     "url": "./"
