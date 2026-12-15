@@ -2,7 +2,7 @@
 // آخر مراجعة للروابط والملخصات:
 const REFS_REVIEWED='2026-12-15';
 const REFS_NOTE=['هذه الصفحة تجميع لروابط مصادر رسمية مع ملخصات تعريفية بصياغتنا. Safety Step غير تابع لـ OSHA أو ISO أو NEBOSH أو أي جهة حكومية، ولا يمثلها، وشهادته غير معتمدة منها. النصوص الكاملة والمعايير ملك أصحابها، فاقرأها من مصدرها الرسمي. هذا المحتوى للتوعية وليس استشارة قانونية، فارجع للأنظمة السعودية السارية وللجهة المختصة.','This page collects links to official sources with introductory summaries in our own words. Safety Step is not affiliated with, endorsed by, or representing OSHA, ISO, NEBOSH or any government body, and its certificates are not accredited by them. Full texts and standards belong to their owners, so read them at the official source. This content is for awareness only and is not legal advice; refer to the Saudi regulations in force and the competent authority.'];
-const REF_ORGS={"OSHA": ["OSHA (وزارة العمل الأمريكية)", "OSHA (US Dept. of Labor)"], "ISO": ["ISO", "ISO"], "NEBOSH": ["NEBOSH", "NEBOSH"], "SA": ["السعودية", "Saudi Arabia"], "EG": ["مصر", "Egypt"], "OTHER": ["مصادر أخرى", "Other sources"]};
+const REF_ORGS={"OSHA": ["OSHA (وزارة العمل الأمريكية)", "OSHA (US Dept. of Labor)"], "ISO": ["ISO", "ISO"], "NEBOSH": ["NEBOSH", "NEBOSH"], "INTL": ["منظمات دولية", "International bodies"], "SA": ["السعودية", "Saudi Arabia"], "EG": ["مصر", "Egypt"], "OTHER": ["مصادر أخرى", "Other sources"]};
 const REFS=[
 {
 "org": "OSHA",
@@ -47,6 +47,7 @@ const REFS=[
 "sa": "كتيب OSHA 3071: كيف تقسم المهمة إلى خطوات وتحدد مخاطر كل خطوة وتراجعها دورياً.",
 "se": "OSHA 3071 booklet: how to break a job into steps, find each step's hazards and review them regularly.",
 "url": "https://osha.gov/sites/default/files/publications/osha3071.pdf",
+"pdf": true,
 "topic": "general"
 },
 {
@@ -140,6 +141,119 @@ const REFS=[
 "topic": "general"
 },
 {
+"org": "OSHA",
+"ar": "كتيب: عزل الطاقة (LOTO) OSHA 3120",
+"en": "Booklet: Control of hazardous energy (LOTO), OSHA 3120",
+"sa": "يشرح متطلبات المعيار 1910.147 عند صيانة الآلات: إجراءات القفل والبطاقة، والتدريب، والتفتيش. إصدار 2002 المنقح.",
+"se": "Explains the 1910.147 requirements for servicing machines: lockout and tagout procedures, training and inspections. 2002 revised edition.",
+"url": "https://osha.gov/Publications/osha3120.pdf",
+"topic": "general",
+"pdf": true
+},
+{
+"org": "OSHA",
+"ar": "كتيب: الخطة للطوارئ والإخلاء OSHA 3088",
+"en": "Booklet: Planning for workplace emergencies and evacuations, OSHA 3088",
+"sa": "كيف تبني خطة طوارئ: الإنذار، ومسارات الإخلاء، وحصر الأفراد، والإنقاذ، والإسعاف، والتدريب. إصدار 2001 المنقح.",
+"se": "How to build an emergency action plan: alarms, evacuation routes, accounting for people, rescue, medical aid and training. 2001 revised edition.",
+"url": "https://osha.gov/Publications/osha3088.pdf",
+"topic": "general",
+"pdf": true
+},
+{
+"org": "OSHA",
+"ar": "كتيب: السلامة الكهربائية OSHA 3075",
+"en": "Booklet: Electrical safety, OSHA 3075",
+"sa": "كيف تسبب الكهرباء الصعق والحروق والحرائق، ووسائل الحماية: العزل والتأريض والتغطية وLOTO. إصدار 2002 المنقح.",
+"se": "How electricity causes shocks, burns and fires, and protective measures: insulation, grounding, guarding and LOTO. 2002 revised edition.",
+"url": "https://osha.gov/sites/default/files/publications/osha3075.pdf",
+"topic": "general",
+"pdf": true
+},
+{
+"org": "OSHA",
+"ar": "كتيب: الحماية من السقوط في الإنشاءات OSHA 3146",
+"en": "Booklet: Fall protection in construction, OSHA 3146",
+"sa": "متطلبات الحماية من السقوط في الإنشاءات: قاعدة 6 أقدام، والدرابزين والشباك وأنظمة إيقاف السقوط، والتدريب. إصدار 2015.",
+"se": "Fall protection requirements in construction: the 6-foot rule, guardrails, nets and personal fall arrest, and training. 2015 edition.",
+"url": "https://www.osha.gov/Publications/OSHA3146.pdf",
+"topic": "general",
+"pdf": true
+},
+{
+"org": "OSHA",
+"ar": "نشرات التواصل بالمخاطر الكيميائية (HazCom)",
+"en": "Hazard communication publications",
+"sa": "نحو 20 نشرة: الملصقات والرموز، وأوراق بيانات السلامة (SDS)، والتدريب، وبرنامج التواصل بالمخاطر.",
+"se": "About 20 publications: labels and pictograms, safety data sheets (SDS), training and hazard communication programs.",
+"url": "https://www.osha.gov/publications/bytopic/hazard-communication",
+"topic": "general"
+},
+{
+"org": "NEBOSH",
+"ar": "نبذة عن الشهادة الدولية IGC (ملف NEBOSH التعريفي)",
+"en": "IGC fact sheet (NEBOSH leaflet)",
+"sa": "ملف تعريفي مجاني من NEBOSH: إدارة السلامة، وتحديد المخاطر الشائعة ومراقبتها، وقياس الأداء، وتقييم المخاطر.",
+"se": "A free NEBOSH fact sheet: managing health and safety, identifying and controlling common hazards, measuring performance and risk assessment.",
+"url": "https://www.nebosh.org.uk/documents/igc-fact-sheet/nebosh-igc-factsheet.pdf",
+"topic": "general",
+"pdf": true
+},
+{
+"org": "NEBOSH",
+"ar": "مؤهلات NEBOSH الأخرى",
+"en": "Other NEBOSH qualifications",
+"sa": "قائمة مؤهلات NEBOSH في الصحة والسلامة والحريق والبيئة وغيرها.",
+"se": "NEBOSH's list of qualifications in health and safety, fire, environmental and more.",
+"url": "https://www.nebosh.org.uk/qualifications/",
+"topic": "general"
+},
+{
+"org": "INTL",
+"ar": "منظمة العمل الدولية: السلامة والصحة في العمل",
+"en": "ILO: Safety and health at work",
+"sa": "بوابة المنظمة للسلامة والصحة المهنية: الاستراتيجية العالمية 2024-2030، والاتفاقيتان 155 و187، والإحصاءات والملفات الوطنية.",
+"se": "The ILO portal on occupational safety and health: the Global Strategy 2024-30, Conventions 155 and 187, statistics and national profiles.",
+"url": "https://www.ilo.org/topics-and-sectors/safety-and-health-work",
+"topic": "general"
+},
+{
+"org": "INTL",
+"ar": "منظمة الصحة العالمية: حماية صحة العاملين",
+"en": "WHO: Protecting workers' health",
+"sa": "صحيفة وقائع عن أمراض العمل الشائعة، ودور الرعاية الأولية وخدمات الصحة المهنية في حماية العاملين.",
+"se": "A fact sheet on common work-related diseases and how primary care and occupational health services can protect workers.",
+"url": "https://www.who.int/news-room/fact-sheets/detail/protecting-workers'-health",
+"topic": "general"
+},
+{
+"org": "INTL",
+"ar": "الوكالة الأوروبية للسلامة والصحة في العمل (EU-OSHA)",
+"en": "European Agency for Safety and Health at Work (EU-OSHA)",
+"sa": "مواضيع ومنشورات وأدوات منها أداة تقييم المخاطر OiRA وموسوعة OSHwiki، وحملات توعية.",
+"se": "Themes, publications and tools including the OiRA risk assessment tool, the OSHwiki and awareness campaigns.",
+"url": "https://osha.europa.eu/en",
+"topic": "general"
+},
+{
+"org": "OTHER",
+"ar": "أساسيات الصحة والسلامة للمنشآت (HSE بريطانيا)",
+"en": "Health and safety basics for your business (UK HSE)",
+"sa": "خطوات أساسية: سياسة السلامة، وتقييم المخاطر، والإبلاغ عن الحوادث، والتدريب، وإشراك العاملين، والإسعافات الأولية.",
+"se": "Basic steps: a safety policy, risk assessment, reporting accidents, training, consulting workers and first aid.",
+"url": "https://www.hse.gov.uk/simple-health-safety/index.htm",
+"topic": "general"
+},
+{
+"org": "OTHER",
+"ar": "المعهد الوطني الأمريكي للسلامة والصحة المهنية (NIOSH)",
+"en": "US National Institute for Occupational Safety and Health (NIOSH)",
+"sa": "جهة بحثية أمريكية تابعة لمراكز السيطرة على الأمراض، تصدر أبحاثاً وتوصيات في السلامة المهنية.",
+"se": "A US research agency within the CDC that publishes research and recommendations on workplace safety.",
+"url": "https://www.cdc.gov/niosh/",
+"topic": "general"
+},
+{
 "org": "OTHER",
 "ar": "تصاريح العمل (HSE بريطانيا HSG250)",
 "en": "Permit-to-work systems (UK HSE HSG250)",
@@ -194,7 +308,7 @@ function refsView(){
       if(o!=='all'&&r.org!==o)continue;
       if(q&&!(ttl+' '+sum+' '+r.org).toLowerCase().includes(q))continue;
       n++;
-      const a=el('a',{href:r.url,target:'_blank',rel:'noopener noreferrer',dir:'ltr'},ar?'افتح المصدر الرسمي':'Open official source');a.style.cssText='color:#96284D;font-weight:700;padding:6px 0';
+      const a=el('a',{href:r.url,target:'_blank',rel:'noopener noreferrer',dir:'ltr'},r.pdf?(ar?'فتح الملف (PDF) من المصدر':'Open the file (PDF) at the source'):(ar?'افتح المصدر الرسمي':'Open official source'));a.style.cssText='color:#96284D;font-weight:700;padding:6px 0';
       const c=el('div',{className:'card'},el('small',{},REF_ORGS[r.org][ar?0:1]),el('b',{},ttl),el('span',{},sum),a);list.append(c);
     }
     if(!n)list.append(el('p',{},ar?'لا توجد نتائج.':'No results.'));

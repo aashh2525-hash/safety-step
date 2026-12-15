@@ -1,11 +1,11 @@
 {
-  "latest": "3.3.3",
+  "latest": "3.4.0",
   "minimum": "2.0.0",
   "mandatory": true,
   "released": "2026-12-15",
   "notes": {
-    "ar": "إضافة قانون العمل المصري (السلامة والصحة المهنية) لمراجع السلامة",
-    "en": "Added Egyptian Labour Law (OSH) to safety references"
+    "ar": "توسيع مراجع السلامة: ملفات OSHA ومراجع دولية",
+    "en": "Expanded safety references: OSHA files and international sources"
   },
   "web": {
     "url": "./"
