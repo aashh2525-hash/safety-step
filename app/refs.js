@@ -2,7 +2,7 @@
 // آخر مراجعة للروابط والملخصات:
 const REFS_REVIEWED='2026-12-15';
 const REFS_NOTE=['هذه الصفحة تجميع لروابط مصادر رسمية مع ملخصات تعريفية بصياغتنا. Safety Step غير تابع لـ OSHA أو ISO أو NEBOSH أو أي جهة حكومية، ولا يمثلها، وشهادته غير معتمدة منها. النصوص الكاملة والمعايير ملك أصحابها، فاقرأها من مصدرها الرسمي. هذا المحتوى للتوعية وليس استشارة قانونية، فارجع للأنظمة السعودية السارية وللجهة المختصة.','This page collects links to official sources with introductory summaries in our own words. Safety Step is not affiliated with, endorsed by, or representing OSHA, ISO, NEBOSH or any government body, and its certificates are not accredited by them. Full texts and standards belong to their owners, so read them at the official source. This content is for awareness only and is not legal advice; refer to the Saudi regulations in force and the competent authority.'];
-const REF_ORGS={"OSHA": ["OSHA (وزارة العمل الأمريكية)", "OSHA (US Dept. of Labor)"], "ISO": ["ISO", "ISO"], "NEBOSH": ["NEBOSH", "NEBOSH"], "SA": ["السعودية", "Saudi Arabia"], "OTHER": ["مصادر أخرى", "Other sources"]};
+const REF_ORGS={"OSHA": ["OSHA (وزارة العمل الأمريكية)", "OSHA (US Dept. of Labor)"], "ISO": ["ISO", "ISO"], "NEBOSH": ["NEBOSH", "NEBOSH"], "SA": ["السعودية", "Saudi Arabia"], "EG": ["مصر", "Egypt"], "OTHER": ["مصادر أخرى", "Other sources"]};
 const REFS=[
 {
 "org": "OSHA",
@@ -119,6 +119,24 @@ const REFS=[
 "sa": "ملخص من وزارة الموارد البشرية لأحكام السلامة والرعاية الصحية وإصابات العمل والتعويضات.",
 "se": "A summary from the Ministry of Human Resources of the Labor Law provisions on safety, health care, work injuries and compensation.",
 "url": "https://www.hrsd.gov.sa/care-about-you/health-and-safety",
+"topic": "general"
+},
+{
+"org": "EG",
+"ar": "قانون العمل المصري رقم 14 لسنة 2025: السلامة والصحة المهنية",
+"en": "Egyptian Labour Law No. 14 of 2025: occupational safety and health",
+"sa": "الكتاب الرابع من القانون «السلامة والصحة المهنية وتأمين بيئة العمل». يتناول التزامات المنشأة، منها الحماية من مخاطر الحرارة والضوضاء (م 246) والمخاطر الهندسية كالآلات والكهرباء (م 247) وخطط الطوارئ وتدريب العمال عليها (م 253). النص من نسخة منشورة، فراجع الجريدة الرسمية للنص المعتمد.",
+"se": "Book Four, “Occupational safety and health and securing the work environment”. It covers employer duties such as protection from heat and noise (Art. 246), engineering hazards like machinery and electricity (Art. 247), and emergency plans with worker training (Art. 253). The text is from a published copy; check the Official Gazette for the authoritative version.",
+"url": "https://manshurat.org/node/76602",
+"topic": "general"
+},
+{
+"org": "EG",
+"ar": "قانون العمل رقم 14 لسنة 2025: سجل منظمة العمل الدولية",
+"en": "Labour Law No. 14 of 2025: ILO NATLEX record",
+"sa": "سجل المنظمة الدولية للعمل للقانون. بحسبه بدأ العمل بالقانون في 1 سبتمبر 2025، ويلغي قانون العمل رقم 12 لسنة 2003.",
+"se": "The ILO catalogue record of the law. According to it, the law came into force on 1 September 2025 and repeals Labour Code No. 12 of 2003.",
+"url": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=118430",
 "topic": "general"
 },
 {
