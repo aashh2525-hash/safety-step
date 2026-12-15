@@ -1,11 +1,11 @@
 {
-  "latest": "3.0.1",
+  "latest": "3.1.0",
   "minimum": "2.0.0",
   "mandatory": true,
   "released": "2026-12-14",
   "notes": {
-    "ar": "رابط التحقق من الشهادة",
-    "en": "Certificate verification link"
+    "ar": "جديد: معلومة سلامة كل أسبوع",
+    "en": "New: a weekly safety tip"
   },
   "web": {
     "url": "./"
