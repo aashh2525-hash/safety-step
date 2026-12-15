@@ -1,11 +1,11 @@
 {
-  "latest": "3.0.1",
+  "latest": "3.2.1",
   "minimum": "2.0.0",
   "mandatory": true,
-  "released": "2026-12-14",
+  "released": "2026-12-15",
   "notes": {
-    "ar": "رابط التحقق من الشهادة",
-    "en": "Certificate verification link"
+    "ar": "إضافة رابط فيسبوك",
+    "en": "Added Facebook link"
   },
   "web": {
     "url": "./"
