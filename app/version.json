@@ -1,11 +1,11 @@
 {
-  "latest": "3.3.1",
+  "latest": "3.3.2",
   "minimum": "2.0.0",
   "mandatory": true,
   "released": "2026-12-15",
   "notes": {
-    "ar": "تحديث رابط فيسبوك",
-    "en": "Updated Facebook link"
+    "ar": "إضافة قانون العمل المصري (السلامة والصحة المهنية) لمراجع السلامة",
+    "en": "Added Egyptian Labour Law (OSH) to safety references"
   },
   "web": {
     "url": "./"
