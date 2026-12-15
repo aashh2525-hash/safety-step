@@ -29,6 +29,7 @@ progress{width:100%;accent-color:#96284D}
 <main id="app"></main>
 <script src="data.js"></script>
 <script src="tips.js"></script>
+<script src="refs.js"></script>
 <script src="certdraw.js"></script>
 <script>
 const T={
@@ -67,7 +68,7 @@ function render(){
   app.replaceChildren();
   if(!user?.consent||view[0]==='register')return register();
   const c=COURSES.find(x=>x.id===view[1]);
-  ({home,course,quiz,cert})[view[0]](c);
+  ({home,course,quiz,cert,refs:refsView})[view[0]](c);
   scrollTo(0,0);
 }
 document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';save('lang',lang);go(...(view[0]==='quiz'?['course',view[1]]:view))};
@@ -90,7 +91,7 @@ function register(){
     }},t('go')),verifyLink());
 }
 function socialRow(){
-  const L=[['youtube','YouTube','https://www.youtube.com/@safety_step'],['facebook','Facebook','https://www.facebook.com/share/1CYkcC9W92/'],['instagram','Instagram','https://www.instagram.com/safety.step'],['tiktok','TikTok','https://www.tiktok.com/@safety_step'],['linkedin','LinkedIn','https://www.linkedin.com/in/ahmed-shaaban-6ab7b7213']];
+  const L=[['youtube','YouTube','https://www.youtube.com/@safety_step'],['facebook','Facebook','https://www.facebook.com/share/1Ft6QiuNr8/'],['instagram','Instagram','https://www.instagram.com/safety.step'],['tiktok','TikTok','https://www.tiktok.com/@safety_step'],['linkedin','LinkedIn','https://www.linkedin.com/in/ahmed-shaaban-6ab7b7213']];
   const row=el('div',{className:'social'});
   row.style.cssText='display:flex;justify-content:center;gap:18px;padding:14px 0';
   for(const [k,n,u] of L){const a=el('a',{href:u,target:'_blank',rel:'noopener',title:n,ariaLabel:n},el('img',{src:'social/'+k+'.svg',alt:n,width:30,height:30}));a.style.cssText='display:flex;padding:6px';row.append(a)}
@@ -122,6 +123,11 @@ function home(){
   const tile=el('button',{className:'alt',onclick:()=>alert(t('soon'))},icon,el('span',{},el('b',{},t('files')),el('br'),t('beta')));
   tile.style.cssText='display:flex;gap:12px;align-items:center';
   app.append(tile);
+  const bk=document.createElement('span');
+  bk.innerHTML='<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#96284D" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h12a3 3 0 013 3v13H7a3 3 0 01-3-3z"/><path d="M4 17a3 3 0 013-3h12M9 8h6"/></svg>';
+  const rt=el('button',{className:'alt',onclick:()=>go('refs')},bk,el('span',{},el('b',{},lang==='ar'?'مراجع السلامة':'Safety references'),el('br'),lang==='ar'?'روابط رسمية وملخصات':'Official links and summaries'));
+  rt.style.cssText='display:flex;gap:12px;align-items:center';
+  app.append(rt);
   app.append(el('button',{className:'alt',onclick:()=>go('register')},t('edit')),verifyLink(),socialRow());
 }
 // يحسب فقط الثواني التي تم تشغيلها فعلاً، والتقديم لا يُحتسب
