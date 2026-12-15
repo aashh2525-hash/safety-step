@@ -1,11 +1,11 @@
 {
-  "latest": "3.1.0",
+  "latest": "3.2.0",
   "minimum": "2.0.0",
   "mandatory": true,
-  "released": "2026-12-14",
+  "released": "2026-12-15",
   "notes": {
-    "ar": "جديد: معلومة سلامة كل أسبوع",
-    "en": "New: a weekly safety tip"
+    "ar": "جديد: مراجع معتمدة لمعلومة الأسبوع، ومشاركة، وروابط التواصل",
+    "en": "New: authoritative references for the weekly tip, sharing, and social links"
   },
   "web": {
     "url": "./"
