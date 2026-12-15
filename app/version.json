@@ -1,11 +1,11 @@
 {
-  "latest": "3.3.0",
+  "latest": "3.3.1",
   "minimum": "2.0.0",
   "mandatory": true,
   "released": "2026-12-15",
   "notes": {
-    "ar": "جديد: مراجع السلامة (روابط رسمية وملخصات)",
-    "en": "New: safety references (official links and summaries)"
+    "ar": "تحديث رابط فيسبوك",
+    "en": "Updated Facebook link"
   },
   "web": {
     "url": "./"

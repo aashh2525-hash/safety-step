@@ -91,7 +91,7 @@ function register(){
     }},t('go')),verifyLink());
 }
 function socialRow(){
-  const L=[['youtube','YouTube','https://www.youtube.com/@safety_step'],['facebook','Facebook','https://www.facebook.com/share/1CYkcC9W92/'],['instagram','Instagram','https://www.instagram.com/safety.step'],['tiktok','TikTok','https://www.tiktok.com/@safety_step'],['linkedin','LinkedIn','https://www.linkedin.com/in/ahmed-shaaban-6ab7b7213']];
+  const L=[['youtube','YouTube','https://www.youtube.com/@safety_step'],['facebook','Facebook','https://www.facebook.com/share/1Ft6QiuNr8/'],['instagram','Instagram','https://www.instagram.com/safety.step'],['tiktok','TikTok','https://www.tiktok.com/@safety_step'],['linkedin','LinkedIn','https://www.linkedin.com/in/ahmed-shaaban-6ab7b7213']];
   const row=el('div',{className:'social'});
   row.style.cssText='display:flex;justify-content:center;gap:18px;padding:14px 0';
   for(const [k,n,u] of L){const a=el('a',{href:u,target:'_blank',rel:'noopener',title:n,ariaLabel:n},el('img',{src:'social/'+k+'.svg',alt:n,width:30,height:30}));a.style.cssText='display:flex;padding:6px';row.append(a)}

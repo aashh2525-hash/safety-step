@@ -1,4 +1,4 @@
-const V='3.3.0';
+const V='3.3.1';
 const C='safety-step-'+V;
 const F=['./','index.html','data.js','tips.js','refs.js','certdraw.js','update.js','cert.jpg','intro.mp4','icon-192.png','icon-512.png','manifest.webmanifest','social/youtube.svg','social/facebook.svg','social/instagram.svg','social/tiktok.svg','social/linkedin.svg'];
 // التثبيت ينجح فقط لو نزلت كل الملفات من الشبكة وكانت من نفس الإصدار
