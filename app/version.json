@@ -1,11 +1,11 @@
 {
-  "latest": "3.5.0",
+  "latest": "3.5.1",
   "minimum": "2.0.0",
   "mandatory": true,
   "released": "2026-12-16",
   "notes": {
-    "ar": "تشغيل تلقائي للجزء التالي، ومشاركة الفيديو، ورابط القناة",
-    "en": "Autoplay next part, share video, channel link"
+    "ar": "فيديو المقدمة الجديد، ويظهر مع كل فتح للتطبيق",
+    "en": "New intro video, shown on every app open"
   },
   "web": {
     "url": "./"

@@ -290,12 +290,12 @@ render();
 visit();
 if(online&&user?.consent)trainee().catch(()=>{});
 document.addEventListener('visibilitychange',visit);
-// مدخل التطبيق: الفيديو الإعلاني يظهر أول مرة فقط
-if(!load('seenIntro2',false)){
+// مدخل التطبيق: الفيديو الإعلاني يظهر في كل مرة يفتح فيها المتدرب التطبيق، وفيه زرار تخطي
+{
   const v=el('video',{src:'intro.mp4',autoplay:true,muted:true,playsInline:true});
   const skip=el('button',{},lang==='ar'?'ابدأ':'Start');
   const box=el('div',{id:'intro'},v,skip);
-  const close=()=>{save('seenIntro2',true);box.remove()};
+  const close=()=>box.remove();
   const sound=el('button',{id:'sound'},lang==='ar'?'🔊 شغّل بالموسيقى':'🔊 Play with music');
   sound.onclick=()=>{v.muted=false;v.currentTime=0;v.play();sound.remove()};
   sound.style.width='min(100%,360px)';
