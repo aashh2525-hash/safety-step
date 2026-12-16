@@ -1,6 +1,6 @@
 // مراجع السلامة: روابط لمصادر رسمية + ملخصات بصياغتنا. لا ننسخ نصوصاً ولا شعارات.
 // آخر مراجعة للروابط والملخصات:
-const REFS_REVIEWED='2026-12-15';
+const REFS_REVIEWED='2026-12-16';
 const REFS_NOTE=['هذه الصفحة تجميع لروابط مصادر رسمية مع ملخصات تعريفية بصياغتنا. Safety Step غير تابع لـ OSHA أو ISO أو NEBOSH أو أي جهة حكومية، ولا يمثلها، وشهادته غير معتمدة منها. النصوص الكاملة والمعايير ملك أصحابها، فاقرأها من مصدرها الرسمي. هذا المحتوى للتوعية وليس استشارة قانونية، فارجع للأنظمة السعودية السارية وللجهة المختصة.','This page collects links to official sources with introductory summaries in our own words. Safety Step is not affiliated with, endorsed by, or representing OSHA, ISO, NEBOSH or any government body, and its certificates are not accredited by them. Full texts and standards belong to their owners, so read them at the official source. This content is for awareness only and is not legal advice; refer to the Saudi regulations in force and the competent authority.'];
 const REF_ORGS={"OSHA": ["OSHA (وزارة العمل الأمريكية)", "OSHA (US Dept. of Labor)"], "ISO": ["ISO", "ISO"], "NEBOSH": ["NEBOSH", "NEBOSH"], "INTL": ["منظمات دولية", "International bodies"], "SA": ["السعودية", "Saudi Arabia"], "EG": ["مصر", "Egypt"], "OTHER": ["مصادر أخرى", "Other sources"]};
 const REFS=[
@@ -108,9 +108,9 @@ const REFS=[
 "org": "SA",
 "ar": "المجلس الوطني للسلامة والصحة المهنية",
 "en": "National Council for Occupational Safety and Health",
-"sa": "الجهة السعودية المعنية برفع ممارسات السلامة والصحة المهنية في القطاع الخاص إلى أفضل الممارسات الدولية.",
+"sa": "صفحة المجلس على موقع وزارة الموارد البشرية: رؤيته ورسالته (التوعية وتطوير التشريعات وربط التفتيش بإحصاءات الحوادث)، وفيها رابط موقعه الرسمي.",
 "se": "The Saudi body working to raise occupational safety and health practice in the private sector to international best practice.",
-"url": "https://www.ncosh.gov.sa/",
+"url": "https://hrsd.gov.sa/en/ministry/about-ministry/minister-headed/entities-headed/sosh",
 "topic": "general"
 },
 {
@@ -133,11 +133,11 @@ const REFS=[
 },
 {
 "org": "EG",
-"ar": "قانون العمل رقم 14 لسنة 2025: سجل منظمة العمل الدولية",
-"en": "Labour Law No. 14 of 2025: ILO NATLEX record",
-"sa": "سجل المنظمة الدولية للعمل للقانون. بحسبه بدأ العمل بالقانون في 1 سبتمبر 2025، ويلغي قانون العمل رقم 12 لسنة 2003.",
-"se": "The ILO catalogue record of the law. According to it, the law came into force on 1 September 2025 and repeals Labour Code No. 12 of 2003.",
-"url": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=118430",
+"ar": "قانون العمل رقم 14 لسنة 2025: سجل FAOLEX",
+"en": "Labour Law No. 14 of 2025: FAOLEX record",
+"sa": "سجل القانون في قاعدة FAOLEX. بحسبه يبدأ العمل به أول يوم في الشهر التالي لمرور 90 يوماً على نشره في الجريدة الرسمية، ويلغي قانون العمل رقم 12 لسنة 2003.",
+"se": "The law's record in the FAOLEX database. According to it, the law takes effect on the first day of the month after 90 days from publication in the Official Gazette, and repeals Labour Code No. 12 of 2003.",
+"url": "https://leap.unep.org/en/countries/eg/national-legislation/law-no-14-2025-promulgating-labour-law",
 "topic": "general"
 },
 {
@@ -223,7 +223,7 @@ const REFS=[
 "en": "WHO: Protecting workers' health",
 "sa": "صحيفة وقائع عن أمراض العمل الشائعة، ودور الرعاية الأولية وخدمات الصحة المهنية في حماية العاملين.",
 "se": "A fact sheet on common work-related diseases and how primary care and occupational health services can protect workers.",
-"url": "https://www.who.int/news-room/fact-sheets/detail/protecting-workers'-health",
+"url": "https://www.who.int/news-room/fact-sheets/detail/protecting-workers%27-health",
 "topic": "general"
 },
 {
