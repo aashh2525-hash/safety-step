@@ -140,7 +140,20 @@ function course(c){
     const f=el('iframe',{src,title:c[lang],allow:'autoplay; fullscreen; encrypted-media; picture-in-picture',allowFullscreen:true,referrerPolicy:'strict-origin-when-cross-origin'});
     f.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:8px';
     const list=el('div',{id:'list'});list.style.cssText='display:flex;flex-direction:column;gap:8px';
-    app.append(el('button',{className:'alt',onclick:()=>go('home')},t('back')),el('h1',{},c[lang]),f,el('b',{},`${t('choose')} (${c.videos})`),list);
+    let player=null,sorted=[],auto=true;
+    const curId=()=>{try{return player&&player.getVideoData&&player.getVideoData().video_id||sorted[0]||''}catch(e){return sorted[0]||''}};
+    const shareVideo=el('button',{className:'alt',onclick:()=>{
+      const id=curId(),ttl=(TITLES[id]&&TITLES[id][0])||c[lang];
+      const msg=`${ttl}\nhttps://youtu.be/${id}\n\nSafety Step: ${location.origin}`;
+      if(navigator.share)navigator.share({title:ttl,text:msg}).catch(()=>{});
+      else open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+    }},lang==='ar'?'مشاركة هذا الفيديو':'Share this video');
+    const chan=el('a',{href:'https://www.youtube.com/@safety_step',target:'_blank',rel:'noopener'},lang==='ar'?'قناتنا على يوتيوب':'Our YouTube channel');
+    chan.style.cssText='color:#96284D;font-weight:700;padding:8px 0';
+    const autoBox=el('input',{type:'checkbox',checked:true,onchange:e=>auto=e.target.checked});
+    const autoLbl=el('label',{},autoBox,' '+(lang==='ar'?'تشغيل الجزء التالي تلقائياً':'Autoplay the next part'));
+    const tools=el('div',{},shareVideo,autoLbl,chan);tools.style.cssText='display:flex;flex-direction:column;gap:6px;margin:8px 0';
+    app.append(el('button',{className:'alt',onclick:()=>go('home')},t('back')),el('h1',{},c[lang]),f,tools,el('b',{},`${t('choose')} (${c.videos})`),list);
     if(!c.noQuiz)app.append(el('p',{},t('after')),el('button',{onclick:()=>go('quiz',c.id)},t('start')));
     if(certs[c.id])app.append(el('button',{onclick:()=>go('cert',c.id)},t('cert')));
     const seen=load('seen',{});
@@ -156,7 +169,7 @@ function course(c){
     // قائمة مرقمة تعمل حتى لو لم تصل أسماء الفيديوهات من يوتيوب
     for(let i=0;i<c.videos;i++)list.append(item(`${t('video')} ${i+1}`,null,c.id+'#'+i,()=>f.src=src+`&index=${i}`));
     if(!window.YT&&!document.getElementById('ytapi'))document.head.append(el('script',{id:'ytapi',src:'https://www.youtube.com/iframe_api'}));
-    let player=null,tries=0;
+    let tries=0;
     timer=setInterval(()=>{
       if(++tries>60)return clearInterval(timer);
       if(!player){if(window.YT&&YT.Player)player=new YT.Player(f,{});return}
@@ -164,10 +177,19 @@ function course(c){
       if(!ids||!ids.length)return;
       clearInterval(timer);
       // الأقدم أولاً حتى تظهر الأجزاء بترتيبها
-      const sorted=ids.every(id=>TITLES[id])?[...ids].sort((a,b)=>TITLES[a][1].localeCompare(TITLES[b][1])):ids;
+      sorted=ids.every(id=>TITLES[id])?[...ids].sort((a,b)=>TITLES[a][1].localeCompare(TITLES[b][1])):ids;
       list.previousSibling.textContent=`${t('choose')} (${sorted.length})`;
       list.replaceChildren(...sorted.map((id,i)=>item(`${i+1}. ${TITLES[id]?.[0]||t('video')}`,`https://i.ytimg.com/vi/${id}/mqdefault.jpg`,id,()=>player.cueVideoById(id))));
       player.cueVideoById(sorted[0]);
+      // عند انتهاء الفيديو ينتقل للتالي بدون أي شرط على الشهادة
+      player.addEventListener('onStateChange',e=>{
+        if(e.data!==0||!auto)return;
+        const i=sorted.indexOf(curId());
+        if(i<0||i>=sorted.length-1)return;
+        player.loadVideoById(sorted[i+1]);seen[sorted[i+1]]=1;save('seen',seen);
+        list.querySelectorAll('button').forEach((x,j)=>x.style.borderColor=j===i+1?'#96284D':'');
+        if(list.children[i+1])list.children[i+1].scrollIntoView({block:'nearest'});
+      });
       // نسبة المشاهدة للعرض فقط، ولا تقفل الأسئلة
       timer=setInterval(()=>{
         if(!player.getPlayerState||player.getPlayerState()!==1)return;
@@ -241,6 +263,12 @@ function cert(c){
     const a=el('a',{href:URL.createObjectURL(x),download:info.serial+'.png'});document.body.append(a);a.click();a.remove();
   })},t('download'));
   app.append(el('button',{className:'alt',onclick:()=>go('home')},t('back')),el('h1',{},t('cert')),msg,cv,btn);
+  const more=el('div',{className:'card'},el('b',{},lang==='ar'?'كمّل رحلتك في السلامة':'Keep going with safety'),
+    el('span',{},lang==='ar'?'عندنا سلاسل أخرى على القناة، وكل فيديو جديد بيوصلك أول بأول.':'We have more series on the channel, and every new video reaches you first.'),
+    el('button',{onclick:()=>go('home')},lang==='ar'?'شاهد سلسلة أخرى':'Watch another series'),
+    el('a',{href:'https://www.youtube.com/@safety_step',target:'_blank',rel:'noopener'},lang==='ar'?'اشترك في قناة Safety Step':'Subscribe to Safety Step'));
+  more.lastChild.style.cssText='color:#96284D;font-weight:700;padding:8px 0';
+  app.append(more);
   const show=()=>drawCert(cv,{name:info.name||user.name,course:c,serial:info.serial,date:info.date},()=>btn.disabled=info.status==='Revoked');
   // الرقم المسلسل يصدره الخادم فقط
   const issue=async()=>{

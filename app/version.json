@@ -1,11 +1,11 @@
 {
-  "latest": "3.4.0",
+  "latest": "3.5.0",
   "minimum": "2.0.0",
   "mandatory": true,
-  "released": "2026-12-15",
+  "released": "2026-12-16",
   "notes": {
-    "ar": "توسيع مراجع السلامة: ملفات OSHA ومراجع دولية",
-    "en": "Expanded safety references: OSHA files and international sources"
+    "ar": "تشغيل تلقائي للجزء التالي، ومشاركة الفيديو، ورابط القناة",
+    "en": "Autoplay next part, share video, channel link"
   },
   "web": {
     "url": "./"
