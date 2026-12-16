@@ -22,11 +22,13 @@ video,canvas{width:100%;border-radius:8px;background:#2A161D}
 progress{width:100%;accent-color:#96284D}
 .card{background:#fff;border:1px solid #E5D9DD;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .err{color:#A3001E;font-weight:700}
+footer{max-width:560px;margin:8px auto 0;padding:16px;text-align:center;font-size:13px;color:#4A363E;line-height:1.8}footer a{color:#96284D}
 </style>
 </head>
 <body>
 <header><img src="icon-192.png" alt="Safety Step"><div class="brand"><b>Safety Step</b><span>Ahmed Shaaban</span><a href="https://www.youtube.com/@safety_step" target="_blank" rel="noopener" dir="ltr">YouTube @safety_step</a></div><button id="lang" class="alt"></button></header>
 <main id="app"></main>
+<footer id="foot"><div>© 2026 Safety Step — Ahmed Shaaban. جميع الحقوق محفوظة · All rights reserved.</div><div><a href="about.html">حول التطبيق والشروط · About &amp; Terms</a> · <a href="privacy.html">الخصوصية · Privacy</a></div></footer>
 <script src="data.js"></script>
 <script src="tips.js"></script>
 <script src="refs.js"></script>
@@ -79,7 +81,7 @@ function register(){
   const ok=el('input',{id:'ok',type:'checkbox',checked:!!user?.consent});ok.style.cssText='width:22px;min-height:22px;flex:none';
   const agree=el('label',{},ok,el('span',{},t('consent')));agree.style.cssText='display:flex;gap:8px;align-items:center';
   const err=el('div',{className:'err'});
-  app.append(el('h1',{},t('reg')),el('label',{htmlFor:'n'},t('name')),n,el('label',{htmlFor:'p'},t('phone')),p,el('label',{htmlFor:'m'},t('email')),m,agree,el('small',{},t('privacy')),err,
+  app.append(el('h1',{},t('reg')),el('label',{htmlFor:'n'},t('name')),n,el('label',{htmlFor:'p'},t('phone')),p,el('label',{htmlFor:'m'},t('email')),m,agree,el('small',{},t('privacy')),el('small',{innerHTML:'<a href="about.html" target="_blank" rel="noopener">حول التطبيق والشروط · Terms</a> · <a href="privacy.html" target="_blank" rel="noopener">الخصوصية · Privacy</a>'}),err,
     el('button',{onclick:()=>{
       const name=n.value.trim().replace(/\s+/g,' '),phone=p.value.replace(/[\s-]/g,'');
       if(!/^[A-Za-z'.-]+( [A-Za-z'.-]+)+$/.test(name)||name.length>60)return err.textContent=t('badName');
