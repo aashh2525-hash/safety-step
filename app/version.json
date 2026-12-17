@@ -1,11 +1,11 @@
 {
-  "latest": "3.6.0",
+  "latest": "3.6.1",
   "minimum": "2.0.0",
   "mandatory": true,
-  "released": "2026-12-16",
+  "released": "2026-12-17",
   "notes": {
-    "ar": "صفحة حول التطبيق والشروط، وسياسة الخصوصية، وإشعار حقوق النشر، وتحسينات حماية",
-    "en": "About & Terms page, privacy policy, copyright notice, security hardening"
+    "ar": "إضافة بيانات التواصل، وتصحيح رابط NEBOSH IGC",
+    "en": "Contact details added, NEBOSH IGC link fixed"
   },
   "web": {
     "url": "./"
