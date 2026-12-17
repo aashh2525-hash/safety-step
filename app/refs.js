@@ -99,8 +99,8 @@ const REFS=[
 "org": "NEBOSH",
 "ar": "الشهادة الدولية العامة (IGC)",
 "en": "International General Certificate (IGC)",
-"sa": "مؤهل مهني دولي في السلامة والصحة المهنية للمشرفين والمسؤولين. يُدرَّس عبر شركاء تعلم معتمدين من NEBOSH، وتتوفر لغات منها العربية.",
-"se": "An international professional qualification in occupational health and safety for supervisors and managers. Taught through NEBOSH accredited learning partners; languages include Arabic.",
+"sa": "مؤهل مهني دولي في السلامة والصحة المهنية للمشرفين والمسؤولين. يُدرَّس عبر شركاء تعلم معتمدين من NEBOSH، وتتوفر لغات منها العربية. من صفحة المؤهل افتح قسم Resources لتجد الملف التعريفي (Leaflet) ودليل المتعلم بالعربية.",
+"se": "An international professional qualification in occupational health and safety for supervisors and managers. Taught through NEBOSH accredited learning partners; languages include Arabic. On the qualification page, open Resources for the leaflet and the Arabic learner guide.",
 "url": "https://www.nebosh.org.uk/qualifications/international-general-certificate/",
 "topic": "general"
 },
@@ -188,16 +188,6 @@ const REFS=[
 "se": "About 20 publications: labels and pictograms, safety data sheets (SDS), training and hazard communication programs.",
 "url": "https://www.osha.gov/publications/bytopic/hazard-communication",
 "topic": "general"
-},
-{
-"org": "NEBOSH",
-"ar": "نبذة عن الشهادة الدولية IGC (ملف NEBOSH التعريفي)",
-"en": "IGC fact sheet (NEBOSH leaflet)",
-"sa": "ملف تعريفي مجاني من NEBOSH: إدارة السلامة، وتحديد المخاطر الشائعة ومراقبتها، وقياس الأداء، وتقييم المخاطر.",
-"se": "A free NEBOSH fact sheet: managing health and safety, identifying and controlling common hazards, measuring performance and risk assessment.",
-"url": "https://www.nebosh.org.uk/documents/igc-fact-sheet/nebosh-igc-factsheet.pdf",
-"topic": "general",
-"pdf": true
 },
 {
 "org": "NEBOSH",

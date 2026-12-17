@@ -72,6 +72,16 @@ async function push(db, env, list) {
   }
 }
 
+// تحديد المعدّل: عدّاد لكل عنوان IP داخل نافذة زمنية (الحدود واسعة كي لا تُحجب قاعة تدريب خلف شبكة واحدة)
+async function overLimit(db, req, context, name, max, secs, count = true) {
+  const ip = context.ip || req.headers.get('x-nf-client-connection-ip') || 'unknown';
+  const key = `rl/${name}/${createHash('sha256').update(ip).digest('hex').slice(0, 16)}/${Math.floor(Date.now() / (secs * 1000))}`;
+  const n = (await db.get(key, { type: 'json' })) || 0;
+  if (n >= max) return true;
+  if (count) await db.setJSON(key, n + 1);
+  return false;
+}
+
 function isAdmin(req) {
   const hash = s => createHash('sha256').update(s).digest();
   return timingSafeEqual(hash(req.headers.get('x-admin-key') || ''), hash(process.env.ADMIN_PASSWORD));
@@ -85,6 +95,8 @@ export default async (req, context) => {
   const later = p => context.waitUntil ? context.waitUntil(p) : p;
   const body = req.method === 'POST' ? await req.json().catch(() => null) : {};
   if (!body) return json({ error: 'bad request' }, 400);
+  const LIMITS = { verify: [120, 600], visit: [300, 3600], register: [200, 3600], progress: [900, 3600], certificate: [200, 3600] };
+  if (LIMITS[route] && await overLimit(db, req, context, route, ...LIMITS[route])) return json({ error: 'too many requests' }, 429);
 
   if (route === 'verify' && req.method === 'GET') {
     const serial = url.searchParams.get('serial') || '';
@@ -156,7 +168,8 @@ export default async (req, context) => {
 
   if (route.startsWith('admin/')) {
     if (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 8) return json({ error: 'ADMIN_PASSWORD is not set (8+ characters)' }, 503);
-    if (!isAdmin(req)) { await new Promise(r => setTimeout(r, 800)); return json({ error: 'wrong password' }, 401); }
+    if (await overLimit(db, req, context, 'adminfail', 8, 900, false)) return json({ error: 'too many attempts, try again later' }, 429);
+    if (!isAdmin(req)) { await overLimit(db, req, context, 'adminfail', 8, 900); await new Promise(r => setTimeout(r, 800)); return json({ error: 'wrong password' }, 401); }
     const load = async () => {
       const trainees = await all(db, 't/'), enrollments = await all(db, 'e/'), certificates = await all(db, 'c/');
       return { trainees, enrollments, certificates };
