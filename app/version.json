@@ -1,11 +1,11 @@
 {
-  "latest": "3.5.2",
+  "latest": "3.7.0",
   "minimum": "2.0.0",
   "mandatory": true,
-  "released": "2026-12-16",
+  "released": "2026-12-19",
   "notes": {
-    "ar": "تصحيح روابط في مراجع السلامة",
-    "en": "Fixed links in safety references"
+    "ar": "واجهة رئيسية جديدة: بحث موحد، مركز البيئة، SDS، نماذج السلامة، الوضع الداكن",
+    "en": "New home: unified search, environment hub, SDS, HSE templates, dark mode"
   },
   "web": {
     "url": "./"

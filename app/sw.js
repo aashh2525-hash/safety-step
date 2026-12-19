@@ -1,6 +1,6 @@
-const V='3.5.2';
+const V='3.7.0';
 const C='safety-step-'+V;
-const F=['./','index.html','data.js','tips.js','refs.js','certdraw.js','update.js','cert.jpg','intro.mp4','icon-192.png','icon-512.png','manifest.webmanifest','social/youtube.svg','social/facebook.svg','social/instagram.svg','social/tiktok.svg','social/linkedin.svg'];
+const F=['./','index.html','data.js','tips.js','refs.js','hub.js','hub.css','certdraw.js','update.js','about.html','privacy.html','cert.jpg','intro.mp4','icon-192.png','icon-512.png','manifest.webmanifest','social/youtube.svg','social/facebook.svg','social/instagram.svg','social/tiktok.svg','social/linkedin.svg'];
 // التثبيت ينجح فقط لو نزلت كل الملفات من الشبكة وكانت من نفس الإصدار
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(C);
