@@ -1,8 +1,8 @@
 // نظام التحديث الإجباري. رقم الإصدار يتغير بواسطة release.py
-const APP_VERSION='3.7.1';
+const APP_VERSION='3.7.2';
 (()=>{
   const tag=document.createElement('small');
-  tag.textContent='v'+APP_VERSION;tag.style.cssText='display:block;text-align:center;opacity:.6;padding:12px';
+  tag.textContent='v'+APP_VERSION;tag.id='appver';tag.style.cssText='display:block;text-align:center;opacity:.8;padding:12px 12px 84px';
   document.body.append(tag);
   if(!/^https?:$/.test(location.protocol))return;
   const TXT={
@@ -48,7 +48,7 @@ const APP_VERSION='3.7.1';
       for(const e of document.body.children)e.inert=true;
     }else{
       msg.textContent=L().opt;
-      box.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:8;background:#fff;border-top:3px solid #96284D;display:flex;gap:12px;align-items:center;justify-content:center;padding:8px';
+      box.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:90;background:#fff;border-top:3px solid #96284D;display:flex;gap:12px;align-items:center;justify-content:center;padding:8px';
       box.append(msg,button);
     }
     document.body.append(box);

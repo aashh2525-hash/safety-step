@@ -1,11 +1,11 @@
 {
-  "latest": "3.7.1",
-  "minimum": "2.0.0",
+  "latest": "3.7.2",
+  "minimum": "3.7.2",
   "mandatory": true,
   "released": "2026-12-19",
   "notes": {
-    "ar": "محول وحدات يعمل دون إنترنت، بحث صوتي بلغة التطبيق، تثبيت التطبيق من الإعدادات، 15 مادة كيميائية بمصادر موثقة، ومراجع معايير موثقة (67 مرجعاً)، و13 فيديو جديداً في البحث",
-    "en": "Offline unit converter, voice search in the app language, install from settings, 15 chemicals with verified sources, verified standards references (67), and 13 more channel videos in search"
+    "ar": "تحديث إجباري: محول الوحدات، SDS لـ15 مادة، مراجع المعايير الموثقة، البحث الصوتي، وبانر تثبيت التطبيق ظاهر من الرئيسية",
+    "en": "Required update: unit converter, SDS for 15 chemicals, verified standards references, voice search, and an install bar visible from the home screen"
   },
   "web": {
     "url": "./"

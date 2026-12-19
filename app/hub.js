@@ -5,6 +5,7 @@ const P=(a,e)=>lang==='ar'?a:e;
 const norm=s=>String(s==null?'':s).toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
 const ic=d=>{const s=document.createElement('span');s.innerHTML='<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';s.style.display='flex';return s};
 const IC={
+  conv:'<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
   train:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3V9.5"/>',
@@ -294,42 +295,57 @@ H.search=function(){
 };
 
 /* ---------- تثبيت التطبيق ---------- */
-let __ip=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();__ip=e;if(typeof view!=='undefined'&&view[0]==='home')render()});
-addEventListener('appinstalled',()=>{__ip=null;save('noinst',Date.now()+3650*864e5);if(view[0]==='home')render()});
+let __ip=null,__fb=false;
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-H.install=function(){
-  if(isStandalone()||load('noinst',0)>Date.now())return null;
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  if(!__ip&&!ios)return null;
-  const later=el('button',{className:'alt',onclick:()=>{save('noinst',Date.now()+7*864e5);render()}},P('لاحقًا','Later'));
-  const c=el('div',{className:'card',id:'install'},el('b',{},P('ثبّت تطبيق Safety Step','Install the Safety Step app')),
-    el('span',{},__ip?P('يفتح بسرعة من شاشة هاتفك مثل أي تطبيق، ويعمل بملء الشاشة.','It opens from your home screen like any app, in full screen.'):P('في Safari اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".','In Safari tap the Share button, then "Add to Home Screen".')));
-  if(__ip)c.append(el('button',{onclick:async()=>{const e=__ip;__ip=null;try{await e.prompt();await e.userChoice}catch(x){}render()}},P('تثبيت التطبيق','Install app')));
-  c.append(later);c.style.borderColor='var(--ac)';
-  return c;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const curView=()=>typeof view==='undefined'?null:(typeof user!=='undefined'&&(!user||!user.consent)||view[0]==='register'?null:view[0]);
+const safeBar=()=>{try{H.instBar(curView())}catch(e){}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();__ip=e;safeBar()});
+addEventListener('appinstalled',()=>{__ip=null;try{save('noinst',Date.now()+3650*864e5)}catch(e){}safeBar()});
+// المتصفحات التي لا ترسل حدث التثبيت: بعد 3 ثوانٍ نعرض تعليمات التثبيت اليدوي
+setTimeout(()=>{__fb=true;safeBar()},3000);
+/* شريط التثبيت: يظهر فوق كل الشاشات عند فتح التطبيق (هاتف وكمبيوتر). "لاحقًا" تخفيه 7 أيام، ويختفي بعد التثبيت. */
+H.instBar=function(cur){
+  let b=document.getElementById('install');
+  const intro=document.getElementById('intro');
+  const show=!isStandalone()&&load('noinst',0)<=Date.now()&&cur!=='quiz'&&!intro&&(__ip||isIOS()||__fb);
+  if(!show){if(b)b.remove();return}
+  if(!b){b=el('div',{id:'install',role:'region'});document.body.append(b)}
+  b.className='instbar'+(cur===null?' nonav':'');
+  b.setAttribute('aria-label',P('تثبيت التطبيق','Install the app'));
+  const txt=__ip?P('ثبّت تطبيق Safety Step ليفتح من شاشتك مثل أي تطبيق.','Install Safety Step so it opens from your screen like any app.'):isIOS()?P('لتثبيت التطبيق في Safari: اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".','To install in Safari: tap the Share button, then "Add to Home Screen".'):P('لتثبيت التطبيق: من قائمة المتصفح اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية". وعلى الكمبيوتر ابحث عن أيقونة التثبيت في شريط العنوان.','To install: from the browser menu choose "Install app" or "Add to Home Screen". On a computer, look for the install icon in the address bar.');
+  const later=el('button',{className:'alt',onclick:()=>{save('noinst',Date.now()+7*864e5);b.remove()}},P('لاحقًا','Later'));
+  const kids=[el('b',{},P('ثبّت تطبيق Safety Step','Install the Safety Step app')),el('span',{},txt)];
+  if(__ip)kids.push(el('button',{id:'instnow',onclick:async()=>{const e=__ip;__ip=null;try{await e.prompt();await e.userChoice}catch(x){}H.instBar(curView())}},P('تثبيت التطبيق','Install app')));
+  kids.push(later);b.replaceChildren(...kids);
 };
+H.install=()=>null;
 
 /* ---------- الصفحة الرئيسية ---------- */
 H.home=function(){
   const f=el('form',{onsubmit:e=>{e.preventDefault();window.__q=q.value;go('search')}});
   const q=el('input',{type:'search',placeholder:P('ابحث في كل التطبيق','Search the whole app'),enterKeyHint:'search',autocomplete:'off'});
   f.append(micWrap(q));app.append(f);
-  const inst=H.install();if(inst)app.prepend(inst);
+  const ver=typeof APP_VERSION!=='undefined'?APP_VERSION:'';
+  app.prepend(el('div',{className:'card verstrip',id:'verstrip'},el('b',{},P('✓ تعمل على الإصدار ','✓ Running version ')+ver),el('small',{},P(`الجديد: محول الوحدات · SDS لـ${CHEMS.length} مادة · مراجع المعايير (${REFS.length}) · البحث الصوتي`,`New: unit converter · SDS for ${CHEMS.length} chemicals · standards references (${REFS.length}) · voice search`))));
   const last=load('last',null),lc=last&&COURSES.find(x=>x.id===last.c);
   if(lc){
     const b=el('button',{onclick:()=>go('course',lc.id)},P('أكمل من حيث توقفت: ','Resume: ')+lc[lang]);
     app.append(b);
   }
+  const goVoice=()=>{window.__q='';go('search');const m=document.getElementById('micbtn');if(m)m.click()};
   const S=[['training',IC.train,['تدريب وكورسات','Training & courses'],['فيديوهات واختبارات وشهادات','Videos, quizzes, certificates'],['training']],
     ['std',IC.std,['معايير السلامة والبحث','HSE standards & search'],['مراجع رسمية وبحث ذكي','Official references and smart search'],['refs']],
-    ['env',IC.env,['البيئة والاستدامة','Environment & sustainability'],['مواضيع بيئية عملية','Practical environmental topics'],['env']],
     ['sds',IC.sds,['SDS والسلامة الكيميائية','SDS & chemical safety'],['ملخصات مواد ومصادر النشرات','Chemical summaries and SDS sources'],['sds']],
+    ['units',IC.conv,['محول الوحدات','Unit converter'],['قدم، بوصة، رطل، ضغط، حرارة...','Feet, inches, pounds, pressure, temperature...'],['units']],
+    ['voice',IC.mic,['بحث صوتي','Voice search'],['تكلّم بالعربية أو الإنجليزية','Speak in Arabic or English'],null],
+    ['env',IC.env,['البيئة والاستدامة','Environment & sustainability'],['مواضيع بيئية عملية','Practical environmental topics'],['env']],
     ['tools',IC.tools,['أدوات ونماذج','HSE tools & forms'],['نماذج إرشادية جاهزة للتعبئة','Guidance templates you can fill in'],['tools']],
     ['aware',IC.tip,['توعية ومعلومة الأسبوع','Awareness & tips'],['معلومات مختصرة قابلة للمشاركة','Short, shareable tips'],['aware']]];
   const g=el('div',{className:'grid2'});
   for(const [id,icn,ti,su,act] of S){
-    const b=el('button',{className:'tile',onclick:()=>go(...act)},ic(icn),el('span',{},ti[lang==='ar'?0:1]),el('small',{},su[lang==='ar'?0:1]));
+    if(id==='voice'&&!SR_)continue;
+    const b=el('button',{className:'tile',id:'tile-'+id,onclick:act?()=>go(...act):goVoice},ic(icn),el('span',{},ti[lang==='ar'?0:1]),el('small',{},su[lang==='ar'?0:1]));
     g.append(b);
   }
   app.append(g);
@@ -571,6 +587,7 @@ H.settings=function(){
 
 /* ---------- التنقل السفلي ---------- */
 H.nav=function(cur){
+  H.instBar(cur);
   let n=document.getElementById('bnav');
   if(!n){n=el('nav',{id:'bnav'});document.body.append(n)}
   n.hidden=cur===null;
