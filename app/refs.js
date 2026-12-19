@@ -298,7 +298,7 @@ function refsView(){
       if(o!=='all'&&r.org!==o)continue;
       if(q&&!(ttl+' '+sum+' '+r.org).toLowerCase().includes(q))continue;
       n++;
-      const a=el('a',{href:r.url,target:'_blank',rel:'noopener noreferrer',dir:'ltr'},r.pdf?(ar?'فتح الملف (PDF) من المصدر':'Open the file (PDF) at the source'):(ar?'افتح المصدر الرسمي':'Open official source'));a.style.cssText='color:#96284D;font-weight:700;padding:6px 0';
+      const a=el('a',{href:r.url,target:'_blank',rel:'noopener noreferrer',dir:'ltr'},r.pdf?(ar?'فتح الملف (PDF) من المصدر':'Open the file (PDF) at the source'):(ar?'افتح المصدر الرسمي':'Open official source'));a.style.cssText='color:var(--ac);font-weight:700;padding:6px 0';
       const c=el('div',{className:'card'},el('small',{},REF_ORGS[r.org][ar?0:1]),el('b',{},ttl),el('span',{},sum),a);list.append(c);
     }
     if(!n)list.append(el('p',{},ar?'لا توجد نتائج.':'No results.'));

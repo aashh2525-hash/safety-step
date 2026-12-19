@@ -34,7 +34,7 @@ const PORT = +process.env.PORT || 8790;
 Object.assign(process.env, { ADMIN_PASSWORD: 'test-password', SHEETS_SECRET: 'sheet-secret', SHEETS_WEBHOOK_URL: `http://localhost:${PORT}/__sheets` });
 const { default: api } = await import('../netlify/functions/api.mjs');
 let context = 'production';
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);

@@ -1,11 +1,11 @@
 {
-  "latest": "3.6.1",
+  "latest": "3.7.0",
   "minimum": "2.0.0",
   "mandatory": true,
-  "released": "2026-12-17",
+  "released": "2026-12-19",
   "notes": {
-    "ar": "إضافة بيانات التواصل، وتصحيح رابط NEBOSH IGC",
-    "en": "Contact details added, NEBOSH IGC link fixed"
+    "ar": "واجهة رئيسية جديدة: بحث موحد، مركز البيئة، SDS، نماذج السلامة، الوضع الداكن",
+    "en": "New home: unified search, environment hub, SDS, HSE templates, dark mode"
   },
   "web": {
     "url": "./"
