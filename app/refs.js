@@ -1,6 +1,6 @@
 // مراجع السلامة: روابط لمصادر رسمية + ملخصات بصياغتنا. لا ننسخ نصوصاً ولا شعارات.
 // آخر مراجعة للروابط والملخصات:
-const REFS_REVIEWED='2026-12-16';
+const REFS_REVIEWED='2026-12-19';
 const REFS_NOTE=['هذه الصفحة تجميع لروابط مصادر رسمية مع ملخصات تعريفية بصياغتنا. Safety Step غير تابع لـ OSHA أو ISO أو NEBOSH أو أي جهة حكومية، ولا يمثلها، وشهادته غير معتمدة منها. النصوص الكاملة والمعايير ملك أصحابها، فاقرأها من مصدرها الرسمي. هذا المحتوى للتوعية وليس استشارة قانونية، فارجع للأنظمة السعودية السارية وللجهة المختصة.','This page collects links to official sources with introductory summaries in our own words. Safety Step is not affiliated with, endorsed by, or representing OSHA, ISO, NEBOSH or any government body, and its certificates are not accredited by them. Full texts and standards belong to their owners, so read them at the official source. This content is for awareness only and is not legal advice; refer to the Saudi regulations in force and the competent authority.'];
 const REF_ORGS={"OSHA": ["OSHA (وزارة العمل الأمريكية)", "OSHA (US Dept. of Labor)"], "ISO": ["ISO", "ISO"], "NEBOSH": ["NEBOSH", "NEBOSH"], "INTL": ["منظمات دولية", "International bodies"], "SA": ["السعودية", "Saudi Arabia"], "EG": ["مصر", "Egypt"], "OTHER": ["مصادر أخرى", "Other sources"]};
 const REFS=[
@@ -10,8 +10,9 @@ const REFS=[
 "en": "Using a fire extinguisher",
 "sa": "خطوات PASS، ومتى تحاول إطفاء الحريق ومتى تخرج فوراً.",
 "se": "The PASS steps, and when to fight a fire and when to leave at once.",
-"url": "https://osha.gov/etools/evacuation-plans-procedures/emergency-standards/portable-extinguishers/use",
-"topic": "fire"
+"url": "https://www.osha.gov/etools/evacuation-plans-procedures/emergency-standards/portable-extinguishers/use",
+"topic": "fire",
+"pdf": false
 },
 {
 "org": "OSHA",
@@ -20,7 +21,8 @@ const REFS=[
 "sa": "النص الرسمي للمعيار الأمريكي 1910.147، ويشمل التحقق من العزل وفصل الطاقة قبل العمل على المعدة.",
 "se": "The official US standard 1910.147, including verifying isolation before working on equipment.",
 "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-"topic": "electrical"
+"topic": "electrical",
+"pdf": false
 },
 {
 "org": "OSHA",
@@ -29,7 +31,8 @@ const REFS=[
 "sa": "المعيار 1910.140: فحص معدات الحماية من السقوط قبل كل وردية، ومتطلبات نقاط الربط.",
 "se": "Standard 1910.140: inspect fall protection before each shift, plus anchorage requirements.",
 "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.140",
-"topic": "height"
+"topic": "height",
+"pdf": false
 },
 {
 "org": "OSHA",
@@ -37,8 +40,9 @@ const REFS=[
 "en": "Heat: water, rest, shade",
 "sa": "إرشادات لتقليل مخاطر الحرارة، منها شرب الماء بانتظام وعدم انتظار العطش.",
 "se": "Guidance for reducing heat risk, including drinking water regularly and not waiting for thirst.",
-"url": "https://osha.gov/heat-exposure/water-rest-shade",
-"topic": "health"
+"url": "https://www.osha.gov/heat-exposure/water-rest-shade",
+"topic": "health",
+"pdf": false
 },
 {
 "org": "OSHA",
@@ -46,7 +50,7 @@ const REFS=[
 "en": "Job hazard analysis (JHA)",
 "sa": "كتيب OSHA 3071: كيف تقسم المهمة إلى خطوات وتحدد مخاطر كل خطوة وتراجعها دورياً.",
 "se": "OSHA 3071 booklet: how to break a job into steps, find each step's hazards and review them regularly.",
-"url": "https://osha.gov/sites/default/files/publications/osha3071.pdf",
+"url": "https://www.osha.gov/sites/default/files/publications/OSHA3071.pdf",
 "pdf": true,
 "topic": "general"
 },
@@ -56,8 +60,9 @@ const REFS=[
 "en": "Incident and near-miss investigation",
 "sa": "لماذا تُحقَّق الحوادث الوشيكة، وكيف يُبحث عن الأسباب الجذرية بدل لوم الأشخاص.",
 "se": "Why near misses should be investigated, and how to look for root causes instead of blaming people.",
-"url": "https://osha.gov/incident-investigation",
-"topic": "general"
+"url": "https://www.osha.gov/incident-investigation",
+"topic": "general",
+"pdf": false
 },
 {
 "org": "OSHA",
@@ -65,8 +70,9 @@ const REFS=[
 "en": "Right to refuse dangerous work (US rule)",
 "sa": "شروط حق الرفض في الولايات المتحدة، وهي ضيقة. الأنظمة السعودية قد تختلف.",
 "se": "The conditions for the right to refuse in the US, which are narrow. Saudi rules may differ.",
-"url": "https://osha.gov/workers/right-to-refuse",
-"topic": "general"
+"url": "https://www.osha.gov/workers/right-to-refuse",
+"topic": "general",
+"pdf": false
 },
 {
 "org": "OSHA",
@@ -75,7 +81,8 @@ const REFS=[
 "sa": "المعيار 1926.1425: منع التواجد في منطقة سقوط الحمل المعلق إلا في حالات محددة.",
 "se": "Standard 1926.1425: no one in the fall zone of a suspended load, except in listed cases.",
 "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1425",
-"topic": "lifting"
+"topic": "lifting",
+"pdf": false
 },
 {
 "org": "OSHA",
@@ -84,16 +91,8 @@ const REFS=[
 "sa": "كتيبات وإرشادات ومطبوعات حسب الموضوع واللغة.",
 "se": "Booklets, guides and fact sheets by topic and language.",
 "url": "https://www.osha.gov/publications/all",
-"topic": "general"
-},
-{
-"org": "ISO",
-"ar": "ISO 45001:2018",
-"en": "ISO 45001:2018",
-"sa": "معيار دولي لأنظمة إدارة السلامة والصحة المهنية، يساعد المنشآت على تقليل المخاطر والإصابات. النص الكامل يُباع في متجر ISO، والصفحة فيها كتيب وشروحات مجانية.",
-"se": "The international standard for occupational health and safety management systems, to help organizations reduce risk and harm. The full text is sold in the ISO store; the page has a free brochure and articles.",
-"url": "https://www.iso.org/iso-45001-occupational-health-and-safety.html",
-"topic": "general"
+"topic": "general",
+"pdf": false
 },
 {
 "org": "NEBOSH",
@@ -101,17 +100,9 @@ const REFS=[
 "en": "International General Certificate (IGC)",
 "sa": "مؤهل مهني دولي في السلامة والصحة المهنية للمشرفين والمسؤولين. يُدرَّس عبر شركاء تعلم معتمدين من NEBOSH، وتتوفر لغات منها العربية. من صفحة المؤهل افتح قسم Resources لتجد الملف التعريفي (Leaflet) ودليل المتعلم بالعربية.",
 "se": "An international professional qualification in occupational health and safety for supervisors and managers. Taught through NEBOSH accredited learning partners; languages include Arabic. On the qualification page, open Resources for the leaflet and the Arabic learner guide.",
-"url": "https://www.nebosh.org.uk/qualifications/international-general-certificate/",
-"topic": "general"
-},
-{
-"org": "SA",
-"ar": "المجلس الوطني للسلامة والصحة المهنية",
-"en": "National Council for Occupational Safety and Health",
-"sa": "صفحة المجلس على موقع وزارة الموارد البشرية: رؤيته ورسالته (التوعية وتطوير التشريعات وربط التفتيش بإحصاءات الحوادث)، وفيها رابط موقعه الرسمي.",
-"se": "The Saudi body working to raise occupational safety and health practice in the private sector to international best practice.",
-"url": "https://hrsd.gov.sa/en/ministry/about-ministry/minister-headed/entities-headed/sosh",
-"topic": "general"
+"url": "https://www.nebosh.org.uk/qualificationsinternational-general-certificate-in-occupational-health-and-safety",
+"topic": "general",
+"pdf": false
 },
 {
 "org": "SA",
@@ -120,7 +111,8 @@ const REFS=[
 "sa": "ملخص من وزارة الموارد البشرية لأحكام السلامة والرعاية الصحية وإصابات العمل والتعويضات.",
 "se": "A summary from the Ministry of Human Resources of the Labor Law provisions on safety, health care, work injuries and compensation.",
 "url": "https://www.hrsd.gov.sa/care-about-you/health-and-safety",
-"topic": "general"
+"topic": "general",
+"pdf": false
 },
 {
 "org": "EG",
@@ -129,7 +121,8 @@ const REFS=[
 "sa": "الكتاب الرابع من القانون «السلامة والصحة المهنية وتأمين بيئة العمل». يتناول التزامات المنشأة، منها الحماية من مخاطر الحرارة والضوضاء (م 246) والمخاطر الهندسية كالآلات والكهرباء (م 247) وخطط الطوارئ وتدريب العمال عليها (م 253). النص من نسخة منشورة، فراجع الجريدة الرسمية للنص المعتمد.",
 "se": "Book Four, “Occupational safety and health and securing the work environment”. It covers employer duties such as protection from heat and noise (Art. 246), engineering hazards like machinery and electricity (Art. 247), and emergency plans with worker training (Art. 253). The text is from a published copy; check the Official Gazette for the authoritative version.",
 "url": "https://manshurat.org/node/76602",
-"topic": "general"
+"topic": "general",
+"pdf": false
 },
 {
 "org": "EG",
@@ -138,7 +131,8 @@ const REFS=[
 "sa": "سجل القانون في قاعدة FAOLEX. بحسبه يبدأ العمل به أول يوم في الشهر التالي لمرور 90 يوماً على نشره في الجريدة الرسمية، ويلغي قانون العمل رقم 12 لسنة 2003.",
 "se": "The law's record in the FAOLEX database. According to it, the law takes effect on the first day of the month after 90 days from publication in the Official Gazette, and repeals Labour Code No. 12 of 2003.",
 "url": "https://leap.unep.org/en/countries/eg/national-legislation/law-no-14-2025-promulgating-labour-law",
-"topic": "general"
+"topic": "general",
+"pdf": false
 },
 {
 "org": "OSHA",
@@ -146,7 +140,7 @@ const REFS=[
 "en": "Booklet: Control of hazardous energy (LOTO), OSHA 3120",
 "sa": "يشرح متطلبات المعيار 1910.147 عند صيانة الآلات: إجراءات القفل والبطاقة، والتدريب، والتفتيش. إصدار 2002 المنقح.",
 "se": "Explains the 1910.147 requirements for servicing machines: lockout and tagout procedures, training and inspections. 2002 revised edition.",
-"url": "https://osha.gov/Publications/osha3120.pdf",
+"url": "https://www.osha.gov/sites/default/files/publications/OSHA3120.pdf",
 "topic": "general",
 "pdf": true
 },
@@ -156,7 +150,7 @@ const REFS=[
 "en": "Booklet: Planning for workplace emergencies and evacuations, OSHA 3088",
 "sa": "كيف تبني خطة طوارئ: الإنذار، ومسارات الإخلاء، وحصر الأفراد، والإنقاذ، والإسعاف، والتدريب. إصدار 2001 المنقح.",
 "se": "How to build an emergency action plan: alarms, evacuation routes, accounting for people, rescue, medical aid and training. 2001 revised edition.",
-"url": "https://osha.gov/Publications/osha3088.pdf",
+"url": "https://www.osha.gov/sites/default/files/publications/OSHA3088.pdf",
 "topic": "general",
 "pdf": true
 },
@@ -166,7 +160,7 @@ const REFS=[
 "en": "Booklet: Electrical safety, OSHA 3075",
 "sa": "كيف تسبب الكهرباء الصعق والحروق والحرائق، ووسائل الحماية: العزل والتأريض والتغطية وLOTO. إصدار 2002 المنقح.",
 "se": "How electricity causes shocks, burns and fires, and protective measures: insulation, grounding, guarding and LOTO. 2002 revised edition.",
-"url": "https://osha.gov/sites/default/files/publications/osha3075.pdf",
+"url": "https://www.osha.gov/sites/default/files/publications/OSHA3075.pdf",
 "topic": "general",
 "pdf": true
 },
@@ -176,7 +170,7 @@ const REFS=[
 "en": "Booklet: Fall protection in construction, OSHA 3146",
 "sa": "متطلبات الحماية من السقوط في الإنشاءات: قاعدة 6 أقدام، والدرابزين والشباك وأنظمة إيقاف السقوط، والتدريب. إصدار 2015.",
 "se": "Fall protection requirements in construction: the 6-foot rule, guardrails, nets and personal fall arrest, and training. 2015 edition.",
-"url": "https://www.osha.gov/Publications/OSHA3146.pdf",
+"url": "https://www.osha.gov/sites/default/files/publications/OSHA3146.pdf",
 "topic": "general",
 "pdf": true
 },
@@ -187,7 +181,8 @@ const REFS=[
 "sa": "نحو 20 نشرة: الملصقات والرموز، وأوراق بيانات السلامة (SDS)، والتدريب، وبرنامج التواصل بالمخاطر.",
 "se": "About 20 publications: labels and pictograms, safety data sheets (SDS), training and hazard communication programs.",
 "url": "https://www.osha.gov/publications/bytopic/hazard-communication",
-"topic": "general"
+"topic": "general",
+"pdf": false
 },
 {
 "org": "NEBOSH",
@@ -195,8 +190,9 @@ const REFS=[
 "en": "Other NEBOSH qualifications",
 "sa": "قائمة مؤهلات NEBOSH في الصحة والسلامة والحريق والبيئة وغيرها.",
 "se": "NEBOSH's list of qualifications in health and safety, fire, environmental and more.",
-"url": "https://www.nebosh.org.uk/qualifications/",
-"topic": "general"
+"url": "https://www.nebosh.org.uk/qualifications",
+"topic": "general",
+"pdf": false
 },
 {
 "org": "INTL",
@@ -205,7 +201,8 @@ const REFS=[
 "sa": "بوابة المنظمة للسلامة والصحة المهنية: الاستراتيجية العالمية 2024-2030، والاتفاقيتان 155 و187، والإحصاءات والملفات الوطنية.",
 "se": "The ILO portal on occupational safety and health: the Global Strategy 2024-30, Conventions 155 and 187, statistics and national profiles.",
 "url": "https://www.ilo.org/topics-and-sectors/safety-and-health-work",
-"topic": "general"
+"topic": "general",
+"pdf": false
 },
 {
 "org": "INTL",
@@ -214,16 +211,8 @@ const REFS=[
 "sa": "صحيفة وقائع عن أمراض العمل الشائعة، ودور الرعاية الأولية وخدمات الصحة المهنية في حماية العاملين.",
 "se": "A fact sheet on common work-related diseases and how primary care and occupational health services can protect workers.",
 "url": "https://www.who.int/news-room/fact-sheets/detail/protecting-workers%27-health",
-"topic": "general"
-},
-{
-"org": "INTL",
-"ar": "الوكالة الأوروبية للسلامة والصحة في العمل (EU-OSHA)",
-"en": "European Agency for Safety and Health at Work (EU-OSHA)",
-"sa": "مواضيع ومنشورات وأدوات منها أداة تقييم المخاطر OiRA وموسوعة OSHwiki، وحملات توعية.",
-"se": "Themes, publications and tools including the OiRA risk assessment tool, the OSHwiki and awareness campaigns.",
-"url": "https://osha.europa.eu/en",
-"topic": "general"
+"topic": "general",
+"pdf": false
 },
 {
 "org": "OTHER",
@@ -232,7 +221,8 @@ const REFS=[
 "sa": "خطوات أساسية: سياسة السلامة، وتقييم المخاطر، والإبلاغ عن الحوادث، والتدريب، وإشراك العاملين، والإسعافات الأولية.",
 "se": "Basic steps: a safety policy, risk assessment, reporting accidents, training, consulting workers and first aid.",
 "url": "https://www.hse.gov.uk/simple-health-safety/index.htm",
-"topic": "general"
+"topic": "general",
+"pdf": false
 },
 {
 "org": "OTHER",
@@ -241,7 +231,9 @@ const REFS=[
 "sa": "جهة بحثية أمريكية تابعة لمراكز السيطرة على الأمراض، تصدر أبحاثاً وتوصيات في السلامة المهنية.",
 "se": "A US research agency within the CDC that publishes research and recommendations on workplace safety.",
 "url": "https://www.cdc.gov/niosh/",
-"topic": "general"
+"topic": "general",
+"ver": "bot",
+"pdf": false
 },
 {
 "org": "OTHER",
@@ -250,7 +242,8 @@ const REFS=[
 "sa": "إرشاد عن أنظمة تصاريح العمل: التخطيط وتقييم المخاطر والمراقبة والتدقيق.",
 "se": "Guidance on permit-to-work systems: planning, risk assessment, monitoring and audit.",
 "url": "https://www.hse.gov.uk/PUBNS/books/hsg250.htm",
-"topic": "general"
+"topic": "general",
+"pdf": false
 },
 {
 "org": "OTHER",
@@ -259,7 +252,8 @@ const REFS=[
 "sa": "كيف تتصرف أثناء الزلزال، ومتى تتجنب المصاعد.",
 "se": "What to do during an earthquake, and when to avoid elevators.",
 "url": "https://www.ready.gov/earthquakes",
-"topic": "emergency"
+"topic": "emergency",
+"pdf": false
 },
 {
 "org": "OTHER",
@@ -268,7 +262,8 @@ const REFS=[
 "sa": "خطوات التصرف عند شم رائحة غاز. المصدر أمريكي، فاتبع تعليمات شركة الغاز في بلدك.",
 "se": "Steps if you smell gas. The source is American; follow your own gas company's instructions.",
 "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
-"topic": "emergency"
+"topic": "emergency",
+"pdf": false
 },
 {
 "org": "OTHER",
@@ -277,7 +272,8 @@ const REFS=[
 "sa": "مواد جاهزة لاجتماع سلامة قصير في بداية الوردية.",
 "se": "Ready-made material for a short safety meeting at the start of the shift.",
 "url": "https://lni.wa.gov/safety-health/safety-training-materials/toolbox-talks",
-"topic": "general"
+"topic": "general",
+"pdf": false
 }
 ];
 function refsView(){

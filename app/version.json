@@ -1,11 +1,11 @@
 {
-  "latest": "3.7.0",
+  "latest": "3.7.1",
   "minimum": "2.0.0",
   "mandatory": true,
   "released": "2026-12-19",
   "notes": {
-    "ar": "واجهة رئيسية جديدة: بحث موحد، مركز البيئة، SDS، نماذج السلامة، الوضع الداكن",
-    "en": "New home: unified search, environment hub, SDS, HSE templates, dark mode"
+    "ar": "محول وحدات يعمل دون إنترنت، بحث صوتي بلغة التطبيق، تثبيت التطبيق من الإعدادات، 15 مادة كيميائية بمصادر موثقة، ومراجع معايير موثقة (67 مرجعاً)، و13 فيديو جديداً في البحث",
+    "en": "Offline unit converter, voice search in the app language, install from settings, 15 chemicals with verified sources, verified standards references (67), and 13 more channel videos in search"
   },
   "web": {
     "url": "./"

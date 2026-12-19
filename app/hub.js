@@ -5,6 +5,7 @@ const P=(a,e)=>lang==='ar'?a:e;
 const norm=s=>String(s==null?'':s).toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
 const ic=d=>{const s=document.createElement('span');s.innerHTML='<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';s.style.display='flex';return s};
 const IC={
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
   train:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3V9.5"/>',
   search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
@@ -20,9 +21,10 @@ const tag=(cls,txt)=>el('span',{className:'badge '+cls},txt);
 const link=(href,txt)=>{const a=el('a',{href,target:'_blank',rel:'noopener noreferrer',className:'lnk',dir:'ltr'},txt);return a};
 
 /* ---------- بيانات المراجع: النوع والرقم مشتقان من البيانات الموجودة ---------- */
-const RT={reg:['متطلب تنظيمي','Regulatory requirement'],guide:['إرشاد رسمي','Official guidance'],std:['معيار دولي (مدفوع: رابط ومعلومات فقط)','International standard (paid: link and info only)'],edu:['مرجع تعليمي، وجهة تعليمية وليست جهة تشريع','Educational reference; an awarding body, not a regulator']};
+const RT={reg:['متطلب تنظيمي','Regulatory requirement'],guide:['إرشاد رسمي','Official guidance'],std:['معيار دولي (مدفوع: رابط ومعلومات فقط)','International standard (paid: link and info only)'],edu:['مرجع تعليمي (صفحة تعريفية)','Educational reference (introductory page)']};
 const RTS={reg:['تنظيمي','Regulatory'],guide:['إرشاد','Guidance'],std:['معيار دولي','Standard'],edu:['تعليمي','Educational']};
 function rtype(r){
+  if(r.type)return r.type;
   const u=r.url;
   if(r.org==='ISO')return 'std';
   if(r.org==='NEBOSH')return 'edu';
@@ -30,13 +32,14 @@ function rtype(r){
   return 'guide';
 }
 function rnum(r){
+  if(r.no)return r.no;
   let m=r.url.match(/standardnumber\/(\d+)\/([\d.]+)/);if(m)return '29 CFR '+m[2];
   m=r.en.match(/OSHA \d{4}/);if(m)return m[0];
   m=r.en.match(/ISO \d+:\d{4}/);if(m)return m[0];
   m=r.en.match(/Law No\. \d+ of \d{4}/);if(m)return m[0];
   return '';
 }
-const TOPIC_NAME={fire:['الحريق','Fire'],electrical:['الكهرباء','Electrical'],height:['العمل على ارتفاعات','Work at height'],health:['الصحة المهنية','Occupational health'],lifting:['الرفع','Lifting'],emergency:['الطوارئ','Emergency'],general:['عام','General']};
+const TOPIC_NAME={fire:['الحريق','Fire'],electrical:['الكهرباء','Electrical'],height:['العمل على ارتفاعات والسقالات','Work at height and scaffolding'],health:['الصحة المهنية','Occupational health'],lifting:['الرفع','Lifting'],emergency:['الطوارئ','Emergency'],general:['عام','General'],excavation:['الحفريات','Excavation'],confined:['الأماكن المغلقة','Confined spaces'],hotwork:['الأعمال الساخنة واللحام','Hot work and welding'],ppe:['معدات الوقاية والحماية التنفسية','PPE and respiratory protection'],machine:['وقايات الآلات','Machine guarding'],noise:['الضوضاء','Noise'],chemical:['السلامة الكيميائية','Chemical safety'],risk:['تقييم المخاطر','Risk assessment'],loto:['عزل الطاقة (LOTO)','Energy isolation (LOTO)']};
 
 /* ---------- البيئة: 3 مواضيع كاملة في هذا الإصدار ---------- */
 const TOPICS=[
@@ -48,7 +51,7 @@ const TOPICS=[
  ex:[['موقع إنشاءات: سجل الجوانب يشمل غبار الحفر، ضوضاء المعدات، الديزل، ومياه الغسيل، مع مسؤول عن كل بند.','Construction site: the aspects register covers excavation dust, plant noise, diesel and wash water, each with an owner.'],['تتبع تاريخ انتهاء تصريح التخلص من المخلفات قبل موعده بوقت كافٍ.','Tracking a waste-disposal permit expiry well before it falls due.']],
  resp:[['تحديث سجل الجوانب والالتزامات.','Keep the aspects and obligations registers up to date.'],['التفتيش الدوري وتوثيق الملاحظات ومتابعة إغلاقها.','Inspect regularly, record findings and follow them to closure.'],['إبلاغ الإدارة فوراً بأي حادث بيئي أو مخالفة.','Report any environmental incident or breach to management at once.']],
  chk:[['هل السياسة البيئية معلنة؟','Is the environmental policy displayed?'],['هل سجل الجوانب والتأثيرات محدّث؟','Is the aspects and impacts register current?'],['هل التصاريح سارية ومعروف موعد تجديدها؟','Are permits valid with renewal dates known?'],['هل يوجد مسؤول لكل هدف بيئي؟','Does each objective have an owner?'],['هل الإجراءات التصحيحية مفتوحة أو مغلقة بتاريخ؟','Are corrective actions open or closed, with dates?']],
- refs:[['ISO 14001 (معيار مدفوع: المعلومات والشراء من ISO)','ISO 14001 (paid standard: information and purchase at ISO)','https://www.iso.org/standard/60857.html'],['المركز الوطني للرقابة على الالتزام البيئي (NCEC)','National Center for Environmental Compliance (NCEC)','https://ncec.gov.sa'],['وزارة البيئة والمياه والزراعة (MEWA)','Ministry of Environment, Water and Agriculture (MEWA)','https://www.mewa.gov.sa'],['برنامج الأمم المتحدة للبيئة (UNEP)','UN Environment Programme (UNEP)','https://www.unep.org']],
+ refs:[['وزارة البيئة والمياه والزراعة (MEWA)','Ministry of Environment, Water and Agriculture (MEWA)','https://www.mewa.gov.sa']],
  forms:[],chems:[]},
 {id:'waste',ar:'إدارة المخلفات',en:'Waste management',
  d:['إدارة المخلفات هي التحكم في المخلفات منذ نشأتها وحتى التخلص النهائي منها بطريقة آمنة وقانونية. الأفضلية: امنع، قلّل، أعد الاستخدام، أعد التدوير، ثم تخلّص.','Waste management means controlling waste from the moment it is produced until its final, safe and lawful disposal. Order of preference: prevent, reduce, reuse, recycle, then dispose.'],
@@ -58,7 +61,7 @@ const TOPICS=[
  ex:[['موقع إنشاءات: حاويات منفصلة للخشب والحديد والخرسانة والمخلفات الخطرة (زيوت، بويات، مذيبات)، ومنطقة مغطاة للخطرة.','Construction site: separate skips for timber, steel, concrete and hazardous waste (oils, paints, solvents), with a covered hazardous area.'],['عبوات المواد الكيميائية الفارغة تُعامل كمخلفات خطرة ما لم تُنظّف بإجراء معتمد.','Empty chemical containers are treated as hazardous waste unless cleaned by an approved method.']],
  resp:[['تحديد أنواع المخلفات وتصنيفها.','Identify and classify the waste streams.'],['التأكد من ترخيص الناقل والمنشأة قبل أول تسليم.','Check carrier and facility licences before the first handover.'],['مراجعة سجل المخلفات والمخزن شهرياً على الأقل.','Review the register and storage area at least monthly.']],
  chk:[['هل الحاويات مميزة ومغلقة؟','Are bins distinct and closed?'],['هل الملصقات واضحة وتحمل التاريخ؟','Are labels clear and dated?'],['هل يوجد احتواء ثانوي؟','Is there secondary containment?'],['هل الناقل والمنشأة مرخصان؟','Are the carrier and facility licensed?'],['هل السجل مكتمل ومحدّث؟','Is the register complete and current?']],
- refs:[['US EPA: قانون المحافظة على الموارد واستردادها (RCRA)','US EPA: Resource Conservation and Recovery Act (RCRA)','https://www.epa.gov/rcra'],['المركز الوطني للرقابة على الالتزام البيئي (NCEC)','National Center for Environmental Compliance (NCEC)','https://ncec.gov.sa'],['وزارة البيئة والمياه والزراعة (MEWA)','Ministry of Environment, Water and Agriculture (MEWA)','https://www.mewa.gov.sa'],['برنامج الأمم المتحدة للبيئة (UNEP)','UN Environment Programme (UNEP)','https://www.unep.org']],
+ refs:[['US EPA: قانون المحافظة على الموارد واستردادها (RCRA)','US EPA: Resource Conservation and Recovery Act (RCRA)','https://www.epa.gov/rcra'],['وزارة البيئة والمياه والزراعة (MEWA)','Ministry of Environment, Water and Agriculture (MEWA)','https://www.mewa.gov.sa']],
  forms:[],chems:['acetone','sulfuric','hypochlorite']},
 {id:'spill',ar:'التسربات والطوارئ البيئية',en:'Environmental emergency and spill response',
  d:['التسرب هو انسكاب مادة (كيميائية أو زيت أو وقود) خارج الاحتواء المقصود. الاستجابة تتبع ترتيباً ثابتاً: سلامة الأشخاص، تنبيه، إيقاف المصدر إن كان آمناً، احتواء، تنظيف، إبلاغ.','A spill is a material (chemical, oil or fuel) escaping its intended containment. Response follows a fixed order: people first, raise the alarm, stop the source if safe, contain, clean up, report.'],
@@ -68,7 +71,7 @@ const TOPICS=[
  ex:[['تسرب ديزل أثناء تعبئة مولد: إيقاف التعبئة، سد المصرف القريب، وضع مادة ماصة، جمع المادة الملوثة في عبوة مغلقة كمخلفات خطرة، ثم الإبلاغ.','Diesel spill while filling a generator: stop filling, block the nearby drain, apply absorbent, collect contaminated material in a closed container as hazardous waste, then report.']],
  resp:[['وجود خطة استجابة مكتوبة وأطقم تسرب مكتملة.','Keep a written response plan and stocked spill kits.'],['التحقيق في كل تسرب وتوثيق السبب والإجراء التصحيحي.','Investigate every spill; record the cause and corrective action.'],['الإبلاغ للجهة المختصة عند اشتراط ذلك في التصريح أو النظام.','Notify the competent authority where the permit or regulation requires it.']],
  chk:[['هل يعرف العاملون موقع طقم التسرب ومن يتصلون به؟','Do workers know where the spill kit is and who to call?'],['هل الطقم مكتمل وصالح للمادة؟','Is the kit complete and suitable for the material?'],['هل المصارف القريبة محمية أو معلومة؟','Are nearby drains protected or identified?'],['هل أُجري تمرين خلال آخر 12 شهراً؟','Has a drill been held in the last 12 months?']],
- refs:[['US EPA: الاستجابة للطوارئ','US EPA: Emergency response','https://www.epa.gov/emergency-response'],['كتيب OSHA 3088: التخطيط لطوارئ مكان العمل والإخلاء','OSHA 3088: Planning for workplace emergencies and evacuations','https://osha.gov/Publications/osha3088.pdf'],['المركز الوطني للرقابة على الالتزام البيئي (NCEC)','National Center for Environmental Compliance (NCEC)','https://ncec.gov.sa']],
+ refs:[['US EPA: الاستجابة للطوارئ','US EPA: Emergency response','https://www.epa.gov/emergency-response'],['كتيب OSHA 3088: التخطيط لطوارئ مكان العمل والإخلاء','OSHA 3088: Planning for workplace emergencies and evacuations','https://www.osha.gov/sites/default/files/publications/OSHA3088.pdf']],
  forms:[],chems:['acetone','sulfuric','hypochlorite']}
 ];
 
@@ -108,6 +111,9 @@ const CHEMS=[
 // ملفات SDS داخل التطبيق: تُضاف هنا فقط بعد التحقق من المطابقة والحق في إعادة التوزيع:
 // {chem:'acetone', file:'sds/acetone.pdf', type:'mfr'|'supplier', mfr:'اسم الشركة', rev:'تاريخ المراجعة من الملف'}
 const SDSFILES=[];
+CHEMS.push(...CHEMS2);
+CHEMS.forEach(c=>Object.assign(c,SRCTAB[c.id]||{}));
+const SDS_REVIEWED='2026-12-19';
 
 /* ---------- نماذج Safety Step الإرشادية ---------- */
 const FORMS=[
@@ -121,70 +127,171 @@ const band=s=>BANDS.find(b=>s<=b[0])||BANDS[3];
 
 /* ---------- البحث الموحد ---------- */
 const SYN=[
- ['scaffold','scaffolding','سقال','سقالات','fall protection','fall','height','ارتفاع','ارتفاعات','سقوط'],
- ['confined space','confined','فراغات','محصور','permit to work','permit','تصريح'],
+ ['scaffold','scaffolding','سقال','سقالات','سقاله','fall protection','fall','height','work at height','ارتفاع','ارتفاعات','سقوط'],
+ ['excavation','trench','trenching','حفر','حفريات','خنادق','خندق'],
+ ['confined space','confined','فراغات','محصور','اماكن مغلقه','permit to work','permit','تصريح'],
  ['lockout','tagout','loto','hazardous energy','عزل','قفل','طاقه'],
- ['electric','electrical','كهرب','كهرباء'],
- ['lifting','crane','cranes','رفع','رافعه','رافعات'],
- ['fire','extinguisher','حريق','اطفاء','طفايه','طفايات'],
+ ['electric','electrical','كهرب','كهرباء','صعق'],
+ ['lifting','crane','cranes','sling','rigging','forklift','رفع','رافعه','رافعات','شوكيه'],
+ ['fire','extinguisher','sprinkler','حريق','اطفاء','طفايه','طفايات','مكافحه'],
+ ['hot work','welding','cutting','brazing','لحام','قطع','اعمال ساخنه'],
+ ['ppe','protective equipment','respirator','respiratory','mask','وقايه شخصيه','قناع','كمامه','تنفس','حماية تنفسيه'],
+ ['machine guarding','machine','guard','machinery','وقايه الات','حواجز','الات','ماكينات'],
+ ['noise','hearing','ضوضاء','ضجيج','سمع'],
+ ['emergency','evacuation','طوارئ','اخلاء'],
  ['spill','chemical spill','تسرب','انسكاب','انسكابات','absorb'],
  ['waste','نفايات','مخلفات','recycle','تدوير'],
  ['environment','environmental','بيئه','بيئي','14001'],
- ['risk','hazard','jsa','jha','مخاطر','خطر','تقييم'],
- ['chemical','sds','msds','كيماو','كيميائي','نشره']
+ ['risk','hazard','jsa','jha','risk assessment','مخاطر','خطر','تقييم'],
+ ['chemical','sds','msds','hazcom','كيماو','كيميائي','نشره','مواد كيميائيه']
 ].map(g=>g.map(norm));
-function terms(q){
-  const out=new Set([q]);
-  q.split(' ').filter(w=>w.length>=4).forEach(w=>out.add(w));
-  for(const g of SYN)if(g.some(x=>q.includes(x)||(x.length>=4&&x.includes(q)&&q.length>=3)))g.forEach(x=>out.add(x));
+const AR_RE=/[\u0600-\u06FF]/;
+const stripAl=w=>w.replace(/^ال(?=.{3,})/,'');
+function synTerms(q){
+  const out=new Set(),toks=q.split(' ').filter(Boolean).map(stripAl);
+  for(const g of SYN)if(g.some(x=>x.length>=3&&(q.includes(x)||toks.some(t=>t.length>=3&&(t===x||(t.length>=4&&x.includes(t)))))))g.forEach(x=>out.add(x));
   return [...out];
 }
-function searchAll(raw){
-  const q=norm(raw);if(!q)return [];
-  const T2=terms(q),res=[];
-  const add=(kind,ti,su,act,hay,extra)=>{
-    const tn=norm(ti),hn=norm(hay);
-    let sc=0;if(T2.some(x=>tn.includes(x)))sc=2;else if(T2.some(x=>hn.includes(x)))sc=1;
-    if(sc)res.push({kind,ti,su,act,sc:sc+(tn.includes(q)?1:0),extra});
-  };
-  COURSES.forEach(c=>add('course',c[lang],c.videos+' '+t('videos'),['course',c.id],c.ar+' '+c.en+' '+c.id));
-  REFS.forEach((r,i)=>add('ref',lang==='ar'?r.ar:r.en,(REF_ORGS[r.org]||[r.org,r.org])[lang==='ar'?0:1],['ref',i],[r.ar,r.en,r.sa,r.se,r.org,r.topic].join(' '),rtype(r)));
-  TOPICS.forEach(x=>add('topic',x[lang],P('مركز البيئة','Environment hub'),['topic',x.id],x.ar+' '+x.en+' '+x.d.join(' ')));
-  CHEMS.forEach(x=>add('chem',x[lang],'CAS '+x.cas,['chem',x.id],[x.ar,x.en,x.cas,x.syn].join(' ')));
-  FORMS.forEach(x=>add('form',x[lang],P('نموذج إرشادي','Guidance template'),['form',x.id],[x.ar,x.en,x.kw].join(' ')));
-  TIPS.forEach((x,i)=>add('tip',lang==='ar'?x[0]:x[2],P('معلومة الأسبوع','Tip of the week'),['aware'],x.slice(0,4).join(' ')));
-  return res.sort((a,b)=>b.sc-a.sc);
+function lev(a,b,m){
+  if(Math.abs(a.length-b.length)>m)return m+1;
+  let prev=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const cur=[i];let best=i;
+    for(let j=1;j<=b.length;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));if(cur[j]<best)best=cur[j]}
+    if(best>m)return m+1;prev=cur;
+  }
+  return prev[b.length];
 }
-const KIND={course:['كورس','Course'],ref:['مرجع','Reference'],topic:['بيئة','Environment'],chem:['SDS','SDS'],form:['نموذج','Form'],tip:['توعية','Awareness']};
+let VOC=null;
+function correctQ(q){
+  if(!VOC){IDX=IDX||buildIdx();VOC=new Set();IDX.forEach(it=>it.hn.split(' ').forEach(w=>{if(w.length>=4)VOC.add(w)}))}
+  let ch=false;
+  const out=q.split(' ').map(w=>{
+    if(w.length<3||VOC.has(w)||VOC.has(stripAl(w))||SYN.some(g=>g.includes(w)))return w;
+    const m=w.length>=8?2:1;let best=null,bd=m+1;
+    for(const v of VOC){if(Math.abs(v.length-w.length)>m)continue;const d=lev(w,v,m);if(d<bd){bd=d;best=v}}
+    if(best){ch=true;return best}return w;
+  });
+  return ch?out.join(' '):null;
+}
+// ترتيب بمستويات: تطابق كلمة كاملة في العنوان > عبارة في العنوان > عبارة في النص > مرادف > كل الكلمات > بعض الكلمات
+function rankItems(items,q){
+  const qt=q.split(' ').filter(w=>w.length>=(AR_RE.test(w)?3:4)).map(stripAl),ph=stripAl(q),syn=synTerms(q),res=[];
+  for(const it of items){
+    let sc=0;
+    if((' '+it.tn+' ').includes(' '+q+' '))sc=5;
+    else if(it.tn.includes(q)||it.tn.includes(ph))sc=4;
+    else if(it.hn.includes(q)||it.hn.includes(ph))sc=3;
+    else if(syn.some(x=>it.tn.includes(x)))sc=3.4;
+    else if(syn.some(x=>it.hn.includes(x)))sc=3;
+    else if(qt.length>1&&qt.every(w=>it.hn.includes(w)))sc=2;
+    else if(qt.some(w=>it.hn.includes(w)))sc=1;
+    if(sc)res.push([it,sc]);
+  }
+  const top=res.reduce((m,x)=>Math.max(m,x[1]),0),min=top>=3?3:1;
+  return res.filter(x=>x[1]>=min).sort((a,b)=>b[1]-a[1]||a[0].tn.length-b[0].tn.length);
+}
+function rankWithFix(items,raw){
+  const q=norm(raw);if(!q)return {list:[],fixed:null};
+  let r=rankItems(items,q);
+  const c=correctQ(q);
+  if(c&&c!==q){const r2=rankItems(items,c);if(r2.length&&(r.length<3||r2[0][1]>r[0][1]))return {list:r2.map(x=>x[0]),fixed:c}}
+  return {list:r.map(x=>x[0]),fixed:null};
+}
+let IDX=null;
+function buildIdx(){
+  const I=[];
+  const add=(kind,ar,en,sua,sue,act,hay,extra)=>I.push({kind,ar,en,sua,sue,act,tn:norm(ar+' '+en),hn:norm(hay+' '+ar+' '+en),extra});
+  const ob=o=>REF_ORGS[o]||[o,o];
+  COURSES.forEach(c=>add('course',c.ar,c.en,c.videos+' فيديو',c.videos+' videos',['course',c.id],[c.id,c.sub,c.desc].join(' ')));
+  Object.entries(TITLES).forEach(([id,v])=>add('video',v[0],v[0],'فيديو على قناة يوتيوب','YouTube channel video',['_ext','https://youtu.be/'+id],''));
+  REFS.forEach((r,i)=>add('ref',r.ar,r.en,ob(r.org)[0]+(r.ver==='search'?' · رابط بحث':''),ob(r.org)[1]+(r.ver==='search'?' · search link':''),['ref',i],[r.sa,r.se,r.org,r.topic,r.kw||'',r.no||''].join(' '),rtype(r)));
+  TOPICS.forEach(x=>add('topic',x.ar,x.en,'مركز البيئة','Environment hub',['topic',x.id],x.d.join(' ')+' '+x.ctl.map(a=>a.join(' ')).join(' ')));
+  CHEMS.forEach(x=>add('chem',x.ar,x.en,'CAS '+x.cas,'CAS '+x.cas,['chem',x.id],[x.cas,x.syn].join(' ')));
+  FORMS.forEach(x=>add('form',x.ar,x.en,'نموذج إرشادي','Guidance template',['form',x.id],x.kw));
+  (typeof UNITS_INDEX!=='undefined'?UNITS_INDEX:[]).forEach(x=>add('tool',x.ar,x.en,'أداة','Tool',['units',x.id],x.kw));
+  TIPS.forEach(x=>add('tip',x[0],x[2],'معلومة الأسبوع','Tip of the week',['aware'],x.slice(0,4).join(' ')));
+  return I;
+}
+function searchAll(raw){
+  IDX=IDX||buildIdx();
+  const r=rankWithFix(IDX,raw);
+  return r.list.map(it=>({...it,fuzzy:!!r.fixed,fixed:r.fixed}));
+}
+const KIND={course:['كورس','Course'],video:['فيديو','Video'],ref:['مرجع','Reference'],topic:['بيئة','Environment'],chem:['SDS','SDS'],form:['نموذج','Form'],tool:['أداة','Tool'],tip:['توعية','Awareness']};
+function openAct(a){if(a[0]==='_ext')open(a[1],'_blank','noopener');else go(...a)}
 function resultCard(r){
-  const b=el('button',{className:'alt',onclick:()=>go(...r.act)});
+  const ar=lang==='ar';
+  const b=el('button',{className:'alt',onclick:()=>openAct(r.act)});
   b.style.cssText='display:flex;flex-direction:column;gap:2px';
   const top=el('span',{});top.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';
-  top.append(tag('',KIND[r.kind][lang==='ar'?0:1]));
-  if(r.extra)top.append(tag(r.extra,RTS[r.extra][lang==='ar'?0:1]));
-  b.append(top,el('b',{},r.ti),el('small',{},r.su));
+  top.append(tag('',KIND[r.kind][ar?0:1]));
+  if(r.extra)top.append(tag(r.extra,RTS[r.extra][ar?0:1]));
+  b.append(top,el('b',{dir:'auto'},ar?r.ar:r.en),el('small',{},ar?r.sua:r.sue));
   return b;
 }
+function officialLinks(q){
+  const g=s=>'https://www.google.com/search?q='+encodeURIComponent('site:'+s+' '+q);
+  return [['OSHA',g('osha.gov')],['UK HSE',g('hse.gov.uk')],['ISO',g('iso.org')],['NFPA',g('nfpa.org')],['ANSI / ASSP',g('webstore.ansi.org')],['ASME',g('asme.org')],['BSI',g('knowledge.bsigroup.com')],['ILO',g('ilo.org')],
+   [P('جهات سعودية (HRSD / SASO / MEWA)','Saudi bodies (HRSD / SASO / MEWA)'),'https://www.google.com/search?q='+encodeURIComponent(q+' site:hrsd.gov.sa OR site:saso.gov.sa OR site:mewa.gov.sa')]];
+}
+function officialBlock(q,open_){
+  const d=el('details',{className:'card'},el('summary',{},P('ابحث في المصادر الرسمية (النتائج لم يتم التحقق منها بعد)','Search official sources (results not verified yet)')));
+  if(open_)d.open=true;
+  officialLinks(q).forEach(([n,u])=>d.append(link(u,n)));
+  d.append(el('small',{},P('هذه روابط بحث في مواقع الجهات الرسمية، وما يظهر فيها لم تراجعه Safety Step.','These are search links into the official bodies sites; Safety Step has not reviewed what they return.')));
+  return d;
+}
+const POP=['Scaffolding','Excavation','Confined space','Work at height','LOTO','Hot work','Electrical safety','Acetone','Chlorine','Spill'];
+/* البحث الصوتي: يتبع لغة التطبيق الحالية (عربي ar-SA / إنجليزي en-US) ويستخدم خدمة التعرف على الكلام في المتصفح (مجانية). يُخفى الزر إن لم يدعمها المتصفح. */
+const SR_=window.SpeechRecognition||window.webkitSpeechRecognition;
+let __rec=null;
+function voiceLang(){return lang==='ar'?'ar-SA':'en-US'}
+function micWrap(input){
+  const w=el('div',{className:'sbox'});
+  Object.defineProperty(w,'value',{get:()=>input.value,set:v=>{input.value=v}});
+  w.append(input);
+  if(!SR_)return w;
+  const st=el('small',{className:'micst',role:'status','aria-live':'polite'});
+  const b=el('button',{type:'button',className:'mic alt',id:'micbtn'});b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC.mic+'</svg>';
+  const lab=()=>{b.setAttribute('aria-label',P('بحث صوتي','Voice search'));b.title=P('بحث صوتي','Voice search')};lab();
+  const done=()=>{__rec=null;b.classList.remove('on');};
+  b.onclick=()=>{
+    if(__rec){try{__rec.stop()}catch(e){}return}
+    let r;try{r=new SR_()}catch(e){st.textContent=P('البحث الصوتي غير متاح في هذا المتصفح.','Voice search is not available in this browser.');return}
+    r.lang=voiceLang();r.interimResults=false;r.maxAlternatives=1;r.continuous=false;
+    r.onresult=e=>{const tx=(e.results[0]&&e.results[0][0]&&e.results[0][0].transcript||'').trim();if(tx){input.value=tx;input.dispatchEvent(new Event('input',{bubbles:true}));st.textContent=P('سمعت: ','Heard: ')+tx}else st.textContent=P('لم أسمع شيئاً. حاول مرة أخرى.','Nothing heard. Try again.')};
+    r.onerror=e=>{st.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?P('اسمح للمتصفح باستخدام الميكروفون ثم أعد المحاولة.','Allow the browser to use the microphone, then try again.'):e.error==='no-speech'?P('لم أسمع شيئاً. حاول مرة أخرى.','Nothing heard. Try again.'):P('تعذر البحث الصوتي الآن.','Voice search is unavailable right now.');done()};
+    r.onend=done;
+    try{r.start();__rec=r;b.classList.add('on');st.textContent=P('تحدث الآن بالعربية…','Speak now in English…')}catch(e){st.textContent=P('تعذر تشغيل الميكروفون.','Could not start the microphone.');done()}
+  };
+  w.append(b,st);return w;
+}
 function searchBox(key,ph,onchange){
-  const box=el('input',{type:'search',placeholder:ph,value:window[key]||'',enterKeyHint:'search',autocomplete:'off',oninput:e=>{window[key]=e.target.value;onchange()}});
-  return box;
+  const i=el('input',{type:'search',placeholder:ph,value:window[key]||'',enterKeyHint:'search',autocomplete:'off',oninput:e=>{window[key]=e.target.value;onchange()}});
+  return micWrap(i);
 }
 H.search=function(){
   let kind='all';
   const box=searchBox('__q',P('ابحث: كورس، معيار، مادة كيميائية، نموذج...','Search courses, standards, chemicals, forms...'),draw);
   const chips=el('div',{className:'row'}),list=el('div',{});list.style.cssText='display:flex;flex-direction:column;gap:8px';
   function draw(){
-    const all=searchAll(window.__q||''),ks=['all',...Object.keys(KIND)];
-    chips.replaceChildren(...ks.map(k=>{const n=k==='all'?P('الكل','All'):KIND[k][lang==='ar'?0:1];const b=el('button',{className:'chip'+(kind===k?'':' alt'),onclick:()=>{kind=k;draw()}},n);return b}));
+    const qv=(window.__q||'').trim(),all=searchAll(qv),ks=['all',...Object.keys(KIND)];
+    chips.replaceChildren(...ks.map(k=>{const n=k==='all'?P('الكل','All'):KIND[k][lang==='ar'?0:1];return el('button',{className:'chip'+(kind===k?'':' alt'),onclick:()=>{kind=k;draw()}},n)}));
     list.replaceChildren();
     const r=all.filter(x=>kind==='all'||x.kind===kind);
-    if(!(window.__q||'').trim())list.append(el('p',{className:'note'},P('اكتب كلمة مثل: Scaffolding أو سقالات أو Acetone أو تسرب.','Type a word such as Scaffolding, Acetone or spill.')));
-    else if(!r.length)list.append(el('p',{className:'note'},P('لا توجد نتائج موثقة لهذا البحث حتى الآن. نضيف المراجع تدريجياً بعد التحقق منها، فجرّب كلمة أخرى.','No verified results for this search yet. References are added gradually after checking, so try another word.')));
-    else r.slice(0,40).forEach(x=>list.append(resultCard(x)));
+    if(!qv){
+      list.append(el('p',{className:'note'},P('اكتب كلمة بالعربية أو الإنجليزية، ويُتحمَّل الخطأ الإملائي البسيط. جرّب:','Type a word in Arabic or English; small typos are tolerated. Try:')));
+      const row=el('div',{className:'row'});POP.forEach(w=>row.append(el('button',{className:'chip alt',onclick:()=>{window.__q=w;box.value=w;draw()}},w)));list.append(row);return;
+    }
+    if(r.length&&r[0].fixed)list.append(el('p',{className:'note'},P('هل تقصد: ','Did you mean: ')+r[0].fixed));
+    if(!r.length){
+      list.append(el('p',{className:'note'},P('لا توجد نتيجة داخل التطبيق لهذه الكلمة بعد. جرّب كلمة أخرى، أو ابحث مباشرة في المصادر الرسمية أدناه (لم يتم التحقق من نتائجها).','Nothing in the app for this word yet. Try another word, or search the official sources below (their results are not verified).')));
+    }else r.slice(0,50).forEach(x=>list.append(resultCard(x)));
+    list.append(officialBlock(qv,!r.length));
   }
   app.append(el('h1',{},P('البحث','Search')),box,chips,list);draw();
 };
-
 
 /* ---------- تثبيت التطبيق ---------- */
 let __ip=null;
@@ -195,7 +302,7 @@ H.install=function(){
   if(isStandalone()||load('noinst',0)>Date.now())return null;
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   if(!__ip&&!ios)return null;
-  const later=el('button',{className:'alt',onclick:()=>{save('noinst',Date.now()+7*864e5);render()}},P('ليس الآن، أكمل من المتصفح','Not now, continue in the browser'));
+  const later=el('button',{className:'alt',onclick:()=>{save('noinst',Date.now()+7*864e5);render()}},P('لاحقًا','Later'));
   const c=el('div',{className:'card',id:'install'},el('b',{},P('ثبّت تطبيق Safety Step','Install the Safety Step app')),
     el('span',{},__ip?P('يفتح بسرعة من شاشة هاتفك مثل أي تطبيق، ويعمل بملء الشاشة.','It opens from your home screen like any app, in full screen.'):P('في Safari اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".','In Safari tap the Share button, then "Add to Home Screen".')));
   if(__ip)c.append(el('button',{onclick:async()=>{const e=__ip;__ip=null;try{await e.prompt();await e.userChoice}catch(x){}render()}},P('تثبيت التطبيق','Install app')));
@@ -207,7 +314,7 @@ H.install=function(){
 H.home=function(){
   const f=el('form',{onsubmit:e=>{e.preventDefault();window.__q=q.value;go('search')}});
   const q=el('input',{type:'search',placeholder:P('ابحث في كل التطبيق','Search the whole app'),enterKeyHint:'search',autocomplete:'off'});
-  f.append(q);app.append(f);
+  f.append(micWrap(q));app.append(f);
   const inst=H.install();if(inst)app.prepend(inst);
   const last=load('last',null),lc=last&&COURSES.find(x=>x.id===last.c);
   if(lc){
@@ -253,28 +360,28 @@ H.aware=function(){
 };
 
 /* ---------- المراجع والمعايير ---------- */
+let RIDX=null;
 H.standards=function(){
   let org='all',typ='all';
   const note=el('div',{className:'note'},REFS_NOTE[lang==='ar'?0:1]);
-  const box=searchBox('__rq',P('ابحث: Scaffolding، Confined Space، سقوط...','Search: Scaffolding, Confined Space, fall...'),draw);
+  const box=searchBox('__rq',P('ابحث: Scaffolding، Confined Space، سقوط، LOTO...','Search: Scaffolding, Confined Space, fall, LOTO...'),draw);
   const c1=el('div',{className:'row'}),c2=el('div',{className:'row'}),list=el('div',{});list.style.cssText='display:flex;flex-direction:column;gap:8px';
   const chip=(on,txt,fn)=>el('button',{className:'chip'+(on?'':' alt'),onclick:fn},txt);
   function draw(){
     c1.replaceChildren(chip(org==='all',P('كل الجهات','All bodies'),()=>{org='all';draw()}),...Object.entries(REF_ORGS).map(([k,v])=>chip(org===k,v[lang==='ar'?0:1],()=>{org=k;draw()})));
     c2.replaceChildren(chip(typ==='all',P('كل الأنواع','All types'),()=>{typ='all';draw()}),...Object.keys(RT).map(k=>chip(typ===k,RTS[k][lang==='ar'?0:1],()=>{typ=k;draw()})));
-    const q=norm(window.__rq||''),T2=q?terms(q):null;
-    list.replaceChildren();let n=0;
-    REFS.forEach((r,i)=>{
-      if(org!=='all'&&r.org!==org)return;
-      const ty=rtype(r);if(typ!=='all'&&ty!==typ)return;
-      if(T2){const h=norm([r.ar,r.en,r.sa,r.se,r.org,r.topic].join(' '));if(!T2.some(x=>h.includes(x)))return}
-      n++;
-      list.append(resultCard({kind:'ref',ti:lang==='ar'?r.ar:r.en,su:(REF_ORGS[r.org]||[r.org,r.org])[lang==='ar'?0:1],act:['ref',i],extra:ty}));
-    });
-    if(!n)list.append(el('p',{className:'note'},P('لا توجد مراجع موثقة مطابقة حتى الآن. نضيف تدريجياً بعد التحقق من المصدر.','No verified references match yet. We add them gradually after checking the source.')));
+    const qv=(window.__rq||'').trim();
+    list.replaceChildren();let n=0,fz=null;
+    RIDX=RIDX||REFS.map((r,i)=>({i,tn:norm(r.ar+' '+r.en),hn:norm([r.ar,r.en,r.sa,r.se,r.org,r.topic,r.kw||'',r.no||''].join(' '))}));
+    let pool=RIDX.filter(x=>(org==='all'||REFS[x.i].org===org)&&(typ==='all'||rtype(REFS[x.i])===typ));
+    if(qv){const rr=rankWithFix(pool,qv);pool=rr.list;fz=rr.fixed}
+    pool.forEach(x=>{const r=REFS[x.i],i=x.i;n++;const ob=REF_ORGS[r.org]||[r.org,r.org];list.append(resultCard({kind:'ref',ar:r.ar,en:r.en,sua:ob[0]+(r.ver==='search'?' · رابط بحث':''),sue:ob[1]+(r.ver==='search'?' · search link':''),act:['ref',i],extra:rtype(r)}))});
+    if(fz)list.prepend(el('p',{className:'note'},P('هل تقصد: ','Did you mean: ')+fz));
+    if(!n)list.append(el('p',{className:'note'},P('لا توجد مراجع مطابقة داخل التطبيق بعد. جرّب كلمة أخرى، أو ابحث في المصادر الرسمية أدناه (لم يتم التحقق من نتائجها).','No matching references in the app yet. Try another word, or search the official sources below (their results are not verified).')));
+    if(qv)list.append(officialBlock(qv,!n));
   }
   app.append(el('h1',{},P('معايير ومراجع السلامة','HSE standards & references')),note,box,c1,c2,list);draw();
-  app.append(el('small',{},P('آخر مراجعة للمحتوى: ','Content last reviewed: '),el('bdi',{dir:'ltr'},REFS_REVIEWED)));
+  app.append(el('small',{},P('آخر مراجعة للمحتوى: ','Content last reviewed: '),el('bdi',{dir:'ltr'},REFS_REVIEWED+' · '+REFS.length+P(' مرجعاً',' references'))));
 };
 function relatedForms(txt){
   const n=norm(txt);
@@ -285,13 +392,13 @@ H.ref=function(){
   const ar=lang==='ar',ty=rtype(r),num=rnum(r),tp=TOPIC_NAME[r.topic]||TOPIC_NAME.general;
   const rows=[[P('الجهة','Issuing body'),(REF_ORGS[r.org]||[r.org,r.org])[ar?0:1]],[P('النوع','Type'),RT[ty][ar?0:1]],[P('الموضوع','Topic'),tp[ar?0:1]]];
   if(num)rows.push([P('الرقم','Number'),num]);
-  rows.push([P('آخر مراجعة للمحتوى','Content last reviewed'),REFS_REVIEWED],[P('الحالة (ساري/ملغى)','Status (current/withdrawn)'),P('غير موثقة هنا، راجع المصدر الرسمي','Not recorded here; check the official source')]);
+  rows.push([P('درجة التحقق من الرابط','Link verification'),r.ver==='search'?P('رابط بحث في موقع الجهة الرسمية. لم يتم التحقق من الصفحة المحددة ولا من الإصدار الحالي.','A search link into the official body site. The specific page and the current edition are not verified.'):r.ver==='bot'?P('صفحة محددة عند الجهة الرسمية (فُحصت بتاريخ 2026-12-19). موقع الجهة يحظر الفحص الآلي أو تأخر في الاستجابة، لكن الصفحة قُرئت أو ظهرت في متصفح/فهرس بحث بالتاريخ نفسه. إن لم تُفتح فأخبرنا.','A specific page at the official body (checked 2026-12-19). The site blocks automated checks or was slow to respond, but the page was read or seen in a browser/search index on the same date. If it does not open, tell us.'):P('صفحة محددة عند الجهة الرسمية، استجاب رابطها (HTTP 200، مباشرة أو بعد تحويل) في فحص بتاريخ 2026-12-19. الفحص الآلي الأسبوعي ما زال قيد الإعداد.','A specific page at the official body; its link responded (HTTP 200, directly or after a redirect) in a check on 2026-12-19. Weekly automated checking is still being set up.')],[P('آخر مراجعة للمحتوى','Content last reviewed'),REFS_REVIEWED],[P('الحالة (ساري/ملغى)','Status (current/withdrawn)'),P('غير موثقة هنا، راجع المصدر الرسمي','Not recorded here; check the official source')]);
   const tbl=el('div',{className:'card'});
   for(const [k,v] of rows)tbl.append(el('div',{},el('small',{},k),el('br'),el('b',{dir:'auto'},v)));
   const msg=`${ar?r.ar:r.en}\n${r.url}\n\nSafety Step: ${location.origin}`;
   app.append(back(['refs'],P('رجوع للمراجع','Back to references')),el('h1',{},ar?r.ar:r.en),tag(ty,RTS[ty][ar?0:1]),el('p',{},ar?r.sa:r.se),el('p',{},el('small',{},ar?r.se:r.sa)),tbl);
   if(ty==='std')app.append(el('p',{className:'note'},P('معيار مدفوع ومحمي بحقوق النشر. نعرض بياناته وملخصاً أصلياً فقط، والنص الكامل من الجهة المصدرة.','This is a paid, copyrighted standard. We show its details and an original summary only; the full text is at the issuing body.')));
-  if(ty==='edu')app.append(el('p',{className:'note'},P('NEBOSH جهة تعليمية مانحة للمؤهلات وليست جهة إصدار تشريعات أو معايير تنظيمية.','NEBOSH is an awarding body for qualifications, not a regulator or standard-setting body.')));
+  if(ty==='edu'&&r.org==='NEBOSH')app.append(el('p',{className:'note'},P('NEBOSH جهة تعليمية مانحة للمؤهلات وليست جهة إصدار تشريعات أو معايير تنظيمية.','NEBOSH is an awarding body for qualifications, not a regulator or standard-setting body.')));
   app.append(link(r.url,r.pdf?P('فتح الملف (PDF) من المصدر الرسمي','Open the file (PDF) at the official source'):P('افتح المصدر الرسمي','Open the official source')),
     el('button',{className:'alt',onclick:()=>{if(navigator.share)navigator.share({title:'Safety Step',text:msg}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')}},t('shareAny')));
   const rf=relatedForms([r.ar,r.en,r.topic].join(' '));
@@ -325,21 +432,30 @@ H.topic=function(){
 };
 
 /* ---------- SDS ---------- */
+let CIDX=null;
+function findChems(raw){
+  CIDX=CIDX||CHEMS.map(c=>({c,tn:norm(c.ar+' '+c.en),hn:norm([c.ar,c.en,c.cas,c.syn].join(' '))}));
+  if(!norm(raw))return CHEMS.slice();
+  return rankWithFix(CIDX,raw).list.map(x=>x.c);
+}
 H.sds=function(){
-  const box=searchBox('__sq',P('ابحث بالاسم العربي أو الإنجليزي أو رقم CAS','Search by Arabic or English name, or CAS number'),draw);
+  const box=searchBox('__sq',P('اسم عربي أو إنجليزي أو تجاري أو رقم CAS','Arabic, English or trade name, or CAS number'),draw);
   const list=el('div',{});list.style.cssText='display:flex;flex-direction:column;gap:8px';
   function draw(){
-    const q=norm(window.__sq||'');list.replaceChildren();let n=0;
-    CHEMS.forEach(c=>{
-      if(q&&!norm([c.ar,c.en,c.cas,c.syn].join(' ')).includes(q))return;n++;
+    const qv=(window.__sq||'').trim(),r=findChems(qv);list.replaceChildren();
+    r.forEach(c=>{
       const has=SDSFILES.some(f=>f.chem===c.id);
-      list.append(el('button',{className:'alt',onclick:()=>go('chem',c.id)},el('b',{},c[lang]),el('br'),el('small',{},'CAS '+c.cas+' · '+(has?P('SDS متوفر في التطبيق','SDS in the app'):P('SDS غير متوفر في التطبيق','SDS not in the app')))));
+      list.append(el('button',{className:'alt',onclick:()=>go('chem',c.id)},el('b',{dir:'auto'},c[lang]),el('br'),el('small',{},'CAS '+c.cas+' · '+(has?P('SDS متوفر في التطبيق','SDS in the app'):P('SDS غير متوفر في التطبيق','SDS not in the app')))));
     });
-    if(!n)list.append(el('p',{className:'note'},P('هذه المادة غير مضافة بعد. للوصول لنشرتها ابحث عن نشرة بيانات السلامة (SDS) عند الشركة المصنعة لمنتجك بالاسم ورقم CAS.','This chemical is not added yet. To find its SDS, look for the manufacturer safety data sheet for your product by name and CAS number.')));
+    if(!r.length){
+      list.append(el('p',{className:'note'},P('هذه المادة غير مضافة بعد. لا نعرض معلومات غير موثقة عنها. للوصول لنشرتها: ابحث عنها في قاعدة PubChem لبيانات الخطر، واطلب نشرة منتجك من المصنّع أو المورّد.','This chemical is not added yet, and we show no unverified information about it. To find its data: look it up in PubChem for hazard data and ask your manufacturer or supplier for your product SDS.')),
+        link('https://pubchem.ncbi.nlm.nih.gov/#query='+encodeURIComponent(qv),P('ابحث عنها في PubChem (بيانات خطر، ليست SDS منتج)','Look it up in PubChem (hazard data, not a product SDS)')),
+        link('https://www.google.com/search?q='+encodeURIComponent(qv+' safety data sheet SDS'),P('بحث مخصص عن نشرة SDS (لم يتم التحقق من النتائج)','Custom search for an SDS (results not verified)')));
+    }
   }
   app.append(el('h1',{},P('SDS والسلامة الكيميائية','SDS & chemical safety')),
     el('p',{className:'note'},P('الملخصات هنا عامة وبصياغتنا، وليست نشرات المصنّعين. نشرة المنتج الذي بين يديك هي المرجع، فاقرأها قبل الاستخدام.','Summaries here are general and in our own words; they are not manufacturer SDSs. The SDS of the product in your hand is the authority, so read it before use.')),
-    box,list);draw();
+    box,list,el('small',{},CHEMS.length+P(' مادة مضافة · آخر مراجعة للمحتوى: ',' chemicals added · content last reviewed: ')+SDS_REVIEWED));draw();
 };
 H.chem=function(){
   const c=CHEMS.find(x=>x.id===view[1]);if(!c)return go('sds');
@@ -352,20 +468,26 @@ H.chem=function(){
       app.append(card);
     });
   }else{
+    const mi=el('input',{placeholder:P('اسم منتجك أو الشركة المصنعة (اختياري)','Your product or manufacturer name (optional)'),dir:'auto'});
     app.append(el('div',{className:'card'},el('b',{},'SDS not available in SAFETY STEP'),el('span',{},P('لا يوجد ملف SDS متحقق منه لهذه المادة داخل التطبيق.','There is no verified SDS file for this chemical in the app.')),
       link(c.pc,'Open Original SDS Source'),
-      el('small',{},P('الزر يفتح صفحة موثوقة (قاعدة بيانات PubChem التابعة للمعاهد الأمريكية للصحة) بها بيانات الخطر والتصنيف. هي ليست نشرة SDS لمنتج تجاري بعينه، فاطلب نشرة منتجك من المصنّع أو المورّد.','This opens a trusted page (the US NIH PubChem database) with hazard and classification data. It is not the SDS of a specific commercial product, so ask your manufacturer or supplier for your product SDS.')),
-      link('https://www.google.com/search?q='+encodeURIComponent(c.en+' safety data sheet SDS CAS '+c.cas),P('بحث مخصص بالاسم ورقم CAS (لم يتم التحقق من النتائج)','Custom search by name and CAS (results not verified)'))));
+      el('small',{},c.src==='pub'?P('يفتح صفحة هذه المادة في PubChem (المعاهد الأمريكية للصحة): بيانات خطر وتصنيف للمادة نفسها. هي ليست نشرة SDS لمنتج تجاري بعينه، فاطلب نشرة منتجك من المصنّع أو المورّد.','Opens this chemical\'s page in PubChem (US NIH): hazard and classification data for the substance itself. It is not the SDS of a specific commercial product, so ask your manufacturer or supplier for your product SDS.'):c.src==='osha'?P('يفتح صفحة هذه المادة في قاعدة بيانات OSHA للمواد الكيميائية المهنية. هي ليست نشرة SDS لمنتج تجاري بعينه، فاطلب نشرة منتجك من المصنّع أو المورّد.','Opens this chemical\'s page in the OSHA Occupational Chemical Database. It is not the SDS of a specific commercial product, so ask your manufacturer or supplier for your product SDS.'):P('يفتح صفحة هذه المادة في دليل NIOSH للمخاطر الكيميائية. هي ليست نشرة SDS لمنتج تجاري بعينه، فاطلب نشرة منتجك من المصنّع أو المورّد.','Opens this chemical\'s page in the NIOSH Pocket Guide to Chemical Hazards. It is not the SDS of a specific commercial product, so ask your manufacturer or supplier for your product SDS.')),
+      el('small',{},P('درجة التحقق من الرابط (2026-12-19): ','Link verification (2026-12-19): ')+(c.src==='pub'?P('صفحة محددة للمادة، استجابت HTTP 200.','substance-specific page, responded HTTP 200.'):P('صفحة محددة للمادة. الموقع يحظر الفحص الآلي (403) لكن الصفحة قُرئت كاملة في متصفح بالتاريخ نفسه.','substance-specific page. The site blocks automated checks (403) but the page was read in full in a browser on the same date.'))),
+      mi,el('button',{className:'alt',onclick:()=>open('https://www.google.com/search?q='+encodeURIComponent(c.en+' '+mi.value+' safety data sheet SDS'),'_blank','noopener')},P('بحث مخصص عن SDS الشركة المصنعة (لم يتم التحقق من النتائج)','Custom search for the manufacturer SDS (results not verified)'))));
   }
   const sec=(ti,tx)=>[el('h2',{},ti),el('p',{},tx[i])];
-  app.append(el('h2',{},P('التصنيف (GHS) المعتاد','Typical GHS classification')),el('p',{},c.cls[i]),
+  app.append(el('div',{className:'card'},el('small',{},P('المصدر: ملخص أعدّته Safety Step للتوعية من بيانات تصنيف عامة. درجة التحقق: غير متحقق من نشرة مصنّع. آخر مراجعة للمحتوى: ','Source: an awareness summary prepared by Safety Step from general classification data. Verification: not checked against a manufacturer SDS. Content last reviewed: ')+SDS_REVIEWED)),
+    el('h2',{},P('التصنيف (GHS) المعتاد','Typical GHS classification')),el('p',{},c.cls[i]),
+    c.ghs?el('small',{},el('b',{},P('ملخص H-codes من المصدر الرسمي: ','H-code summary from the official source: ')),el('bdi',{dir:'ltr'},c.ghs)):'',
     el('small',{},P('التصنيف الفعلي يعتمد على تركيز المنتج وتركيبته، فراجع نشرته.','Actual classification depends on the product concentration and composition; check its SDS.')),
+    c.dep?el('p',{className:'note'},el('b',{},P('تنبيه: التركيز / المنتج. ','Note: concentration / product. ')),c.dep[i]):'',
     ...sec(P('الأخطار الرئيسية','Main hazards'),c.haz),...sec(P('معدات الوقاية','Required PPE'),c.ppe),...sec(P('الإسعافات الأولية','First aid'),c.fa),
     ...sec(P('مكافحة الحريق','Fire fighting'),c.fire),...sec(P('التسرب العرضي','Accidental release'),c.rel),...sec(P('المناولة والتخزين','Handling and storage'),c.hs),
     el('h2',{},P('حدود التعرض','Exposure controls')),el('p',{},P('حدود التعرض تختلف بحسب الجهة والدولة. اعتمد القيم الواردة في نشرة منتجك وفي الأنظمة المحلية السارية.','Exposure limits differ by authority and country. Use the values in your product SDS and the local regulations in force.')),
     el('h2',{},P('الأثر البيئي والتخلص','Environmental impact and disposal')),el('p',{},c.env[i]),
     el('button',{className:'alt',onclick:()=>go('topic','spill')},P('التسربات والطوارئ البيئية','Spill and environmental emergency')),
     el('button',{className:'alt',onclick:()=>go('topic','waste')},P('إدارة المخلفات','Waste management')),
+    el('p',{className:'note'},P('الأسماء الشعبية العربية (مثل ماء النار، روح الملح، ماء جافيل، السولار، النشادر، كلور بودرة) مستخدمة للبحث فقط وتختلف من بلد لآخر، ولم تُراجع على مصدر عربي رسمي. اعتمد الاسم العلمي ورقم CAS دائماً.','Popular Arabic names are used for search only; they vary by country and were not checked against an official Arabic source. Always rely on the systematic name and CAS number.')),
     el('p',{className:'note'},P('هذا ملخص عام من Safety Step للتوعية، وليس نشرة بيانات سلامة معتمدة ولا بديلاً عنها.','This is a general Safety Step awareness summary. It is not an approved safety data sheet and does not replace one.')));
 };
 
@@ -373,8 +495,9 @@ H.chem=function(){
 H.tools=function(){
   app.append(el('h1',{},P('أدوات ونماذج السلامة','HSE tools & forms')),
     el('p',{className:'note'},P('نماذج إرشادية من إعداد Safety Step. هي ليست نماذج معتمدة من OSHA أو ISO أو أي جهة، وتحتاج مراجعة واعتماداً من جهتك قبل استخدامها في الموقع.','Guidance templates prepared by Safety Step. They are not approved by OSHA, ISO or any body and need review and approval by your organisation before site use.')));
+  app.append(el('button',{className:'alt',onclick:()=>go('units')},el('b',{},P('محول الوحدات','Unit converter')),el('br'),el('small',{},P('طول ووزن وضغط وحرارة وتدفق وغيرها، يعمل دون إنترنت.','Length, mass, pressure, temperature, flow and more; works offline.'))));
   FORMS.forEach(f=>app.append(el('button',{className:'alt',onclick:()=>go('form',f.id)},el('b',{},f[lang]),el('br'),el('small',{},f.d[lang==='ar'?0:1]))));
-  app.append(el('p',{className:'note'},P('نبدأ بنموذجين، ونضيف باقي النماذج بعد مراجعة هذين.','We start with two templates and add the rest after these are reviewed.')));
+  app.append(el('p',{className:'note'},P('نبدأ بالأداة ونموذجين، ونضيف الباقي بعد المراجعة.','We start with this tool and two templates, and add the rest after review.')));
 };
 H.form=function(){
   const f=FORMS.find(x=>x.id===view[1]);if(!f)return go('tools');
@@ -425,12 +548,21 @@ H.apply=function(){
   d.style.opacity=String(Math.max(0,Math.min(0.5,(100-load('bright',100))/100)));
 };
 matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>H.apply());
+function installBlock(){
+  const c=el('div',{className:'card',id:'instset'},el('b',{},P('تثبيت التطبيق','Install the app')));
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isStandalone()){c.append(el('span',{},P('التطبيق مثبّت على هذا الجهاز.','The app is installed on this device.')));return c}
+  if(__ip){c.append(el('span',{},P('ثبّت Safety Step ليفتح من شاشتك مثل أي تطبيق.','Install Safety Step so it opens from your screen like any app.')),el('button',{id:'instbtn',onclick:async()=>{const e=__ip;__ip=null;try{await e.prompt();await e.userChoice}catch(x){}render()}},P('تثبيت التطبيق','Install app')))}
+  else if(ios)c.append(el('span',{},P('في Safari اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".','In Safari tap the Share button, then "Add to Home Screen".')));
+  else c.append(el('span',{},P('من قائمة المتصفح اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية". إن لم يظهر الخيار فقد لا يدعم متصفحك التثبيت.','From the browser menu choose "Install app" or "Add to Home Screen". If the option is missing, your browser may not support installing.')));
+  return c;
+}
 H.settings=function(){
   const th=load('theme','system'),b=load('bright',100);
   const opt=(v,ar,en)=>el('label',{className:'card'},el('span',{},el('input',{type:'radio',name:'th',checked:th===v,onchange:()=>{save('theme',v);H.apply()}}),' '+P(ar,en)));
   const sl=el('input',{type:'range',min:50,max:100,step:5,value:b,oninput:e=>{save('bright',+e.target.value);H.apply();val.textContent=e.target.value+'%'}});sl.style.cssText='width:100%;min-height:48px';
   const val=el('b',{},b+'%');
-  app.append(el('h1',{},P('المظهر والسطوع','Display & brightness')),el('h2',{},P('المظهر','Theme')),
+  app.append(el('h1',{},P('المظهر والسطوع','Display & brightness')),installBlock(),el('h2',{},P('المظهر','Theme')),
     opt('light','فاتح','Light'),opt('dark','داكن','Dark'),opt('system','حسب إعدادات الجهاز','System default'),
     el('h2',{},P('سطوع واجهة التطبيق','App interface brightness')),el('div',{},sl),el('div',{},val),
     el('p',{className:'note'},P('هذا الخيار يعتّم واجهة التطبيق فقط، ولا يغيّر سطوع شاشة هاتفك. لتغيير سطوع الهاتف استخدم إعدادات الجهاز.','This option dims the app interface only. It does not change your phone screen brightness; use the device settings for that.')),
@@ -443,7 +575,7 @@ H.nav=function(cur){
   if(!n){n=el('nav',{id:'bnav'});document.body.append(n)}
   n.hidden=cur===null;
   const items=[['home',IC.home,['الرئيسية','Home'],['home']],['training',IC.train,['التدريب','Training'],['training']],['search',IC.search,['بحث','Search'],['search']],['certs',IC.cert,['شهاداتي','Certificates'],['certs']]];
-  const grp={home:['home','aware','refs','ref','env','topic','sds','chem','tools','form','settings'],training:['training','course','quiz','cert'],search:['search'],certs:['certs']};
+  const grp={home:['home','aware','refs','ref','env','topic','sds','chem','tools','form','units','settings'],training:['training','course','quiz','cert'],search:['search'],certs:['certs']};
   n.replaceChildren(...items.map(([id,icn,ti,act])=>{
     const b=el('button',{className:grp[id].includes(cur)?'on':'',onclick:()=>go(...act)},ic(icn),ti[lang==='ar'?0:1]);
     if(grp[id].includes(cur))b.setAttribute('aria-current','page');

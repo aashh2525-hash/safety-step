@@ -40,3 +40,11 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:70
   .card{break-inside:avoid}
 }
 :root[data-theme=dark] .social img{filter:brightness(2) saturate(.8)}
+
+.sbox{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sbox input{flex:1 1 0;min-width:0}
+.sbox .mic{flex:0 0 auto;width:48px;min-height:48px;padding:0;display:flex;align-items:center;justify-content:center}
+.sbox .mic.on{background:var(--ac);color:#fff}
+.sbox .micst{flex:1 0 100%;color:var(--mut,#666)}
+
+.f input[type=checkbox]{width:22px;min-height:22px;min-width:22px;padding:0;margin-inline-end:8px}
