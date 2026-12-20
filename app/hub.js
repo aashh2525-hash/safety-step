@@ -123,8 +123,40 @@ const FORMS=[
 {id:'jsa',no:'SS-JSA-01',ver:'1.0',ar:'تحليل سلامة العمل (JSA / JHA)',en:'Job safety analysis (JSA / JHA)',kw:'jsa jha job hazard job safety analysis تحليل سلامه العمل',
  d:['تقسيم المهمة إلى خطوات، وتحديد أخطار كل خطوة وإجراءات التحكم والمسؤول.','Break a job into steps, then record the hazards, controls and responsible person for each.']}
 ];
-const BANDS=[[4,['منخفض','Low'],'#2E7D4F'],[9,['متوسط','Medium'],'#9A6B00'],[15,['مرتفع','High'],'#B3401C'],[25,['مرتفع جداً','Very high'],'#A3001E']];
+const BANDS=[[4,['منخفض','Low'],'#2E7D4F'],[9,['متوسط','Medium'],'#8A5E00'],[16,['مرتفع','High'],'#B3401C'],[25,['حرج','Critical'],'#A3001E']];
 const band=s=>BANDS.find(b=>s<=b[0])||BANDS[3];
+const LKL=[['نادر جداً','Rare'],['غير محتمل','Unlikely'],['ممكن','Possible'],['محتمل','Likely'],['شبه مؤكد','Almost certain']];
+const SVL=[['طفيف: إسعاف أولي أو ضرر محدود جداً','Minor: first aid or very limited damage'],['بسيط: إصابة محدودة','Slight: minor injury'],['متوسط: إصابة تسبب غياباً عن العمل','Moderate: injury causing lost time'],['خطير: إصابة جسيمة أو عجز جزئي','Serious: major injury or partial disability'],['كارثي: وفاة أو عجز كلي أو ضرر جسيم','Catastrophic: death, total disability or major damage']];
+const RACT=[['خطر منخفض: استمر على الضوابط الحالية وراقبها.','Low risk: keep the current controls and monitor them.'],['خطر متوسط: أضف ضوابط معقولة وراقب التنفيذ.','Medium risk: add reasonable controls and monitor.'],['خطر مرتفع: لا تبدأ قبل إضافة ضوابط واعتماد المشرف.','High risk: do not start until more controls are added and the supervisor approves.'],['خطر حرج: لا تبدأ العمل. صعّد للإدارة فوراً.','Critical risk: do not start work. Escalate to management now.']];
+const bandIx=sc=>BANDS.findIndex(b=>sc<=b[0]);
+function riskBox(l,sv){
+  const i=lang==='ar'?0:1,sc=l*sv,ix=bandIx(sc),b=BANDS[ix];
+  const d=el('div',{className:'riskbox',role:'status'});
+  d.style.cssText=`border:3px solid ${b[2]};border-radius:12px;padding:12px;text-align:center`;
+  d.append(el('div',{className:'rbn',style:`font-size:34px;font-weight:700;color:${b[2]}`},String(sc)),el('div',{style:`font-weight:700;color:${b[2]}`},`${P('مستوى الخطر','Risk level')}: ${b[1][i]}`),el('div',{},`${P('الاحتمال','Likelihood')} ${l} × ${P('الشدة','Severity')} ${sv}`),el('small',{},RACT[ix][i]));
+  return d;
+}
+function riskMatrix(pts){ // pts: [[l,s,label]] تظهر داخل الخانات
+  const t=el('table',{className:'rmx'});
+  for(let sv=5;sv>=1;sv--){
+    const tr=el('tr',{},el('th',{},String(sv)));
+    for(let l=1;l<=5;l++){const sc=l*sv,b=BANDS[bandIx(sc)],td=el('td',{},String(sc));td.style.background=b[2];const hit=(pts||[]).filter(q=>q[0]===l&&q[1]===sv);if(hit.length){td.style.outline='4px solid #000';td.style.outlineOffset='-4px';td.textContent=sc+' ◀ '+hit.map(q=>q[2]).join(',')}tr.append(td)}
+    t.append(tr);
+  }
+  const f=el('tr',{},el('th',{}));for(let l=1;l<=5;l++)f.append(el('th',{},String(l)));t.append(f);
+  return el('div',{},t,el('small',{},P('الصفوف: الشدة (5 الأعلى). الأعمدة: الاحتمال (5 الأعلى).','Rows: severity (5 highest). Columns: likelihood (5 highest).')));
+}
+H.riskcalc=function(){
+  const i=lang==='ar'?0:1,S=load('rc_state',{l:3,s:3});
+  const out=el('div',{});
+  const mk=(k,arr,label)=>el('label',{className:'f'},label,el('select',{id:'rc_'+k,onchange:e=>{S[k]=+e.target.value;save('rc_state',S);draw()}},...arr.map((x,n)=>el('option',{value:n+1,selected:S[k]===n+1},`${n+1} — ${x[i]}`))));
+  function draw(){out.replaceChildren(riskBox(S.l,S.s),riskMatrix([[S.l,S.s,'✓']]),el('p',{className:'note'},P('المقياس إرشادي من Safety Step: 1-4 منخفض، 5-9 متوسط، 10-16 مرتفع، 17-25 حرج. حدّده حسب إجراء جهتك.','Guidance scale from Safety Step: 1-4 low, 5-9 medium, 10-16 high, 17-25 critical. Set it according to your organisation procedure.')))}
+  app.append(back(['tools'],P('رجوع للأدوات','Back to tools')),el('h1',{},P('حاسبة درجة الخطر','Risk score calculator')),
+    el('p',{className:'note'},P('اختر الاحتمال والشدة وستظهر الدرجة والمستوى واللون فوراً. يمكن طباعة الصفحة.','Pick likelihood and severity and the score, level and colour appear at once. You can print this page.')),
+    mk('l',LKL,P('احتمال الحدوث','Likelihood')),mk('s',SVL,P('شدة الضرر','Severity')),out,
+    el('button',{className:'noprint',onclick:()=>print()},P('طباعة النتيجة / حفظ PDF','Print result / save as PDF')));
+  draw();
+};
 
 /* ---------- البحث الموحد ---------- */
 const SYN=[
@@ -207,9 +239,11 @@ function buildIdx(){
   COURSES.forEach(c=>add('course',c.ar,c.en,c.videos+' فيديو',c.videos+' videos',['course',c.id],[c.id,c.sub,c.desc].join(' ')));
   Object.entries(TITLES).forEach(([id,v])=>add('video',v[0],v[0],'فيديو على قناة يوتيوب','YouTube channel video',['_ext','https://youtu.be/'+id],''));
   REFS.forEach((r,i)=>add('ref',r.ar,r.en,ob(r.org)[0]+(r.ver==='search'?' · رابط بحث':''),ob(r.org)[1]+(r.ver==='search'?' · search link':''),['ref',i],[r.sa,r.se,r.org,r.topic,r.kw||'',r.no||''].join(' '),rtype(r)));
-  TOPICS.forEach(x=>add('topic',x.ar,x.en,'مركز البيئة','Environment hub',['topic',x.id],x.d.join(' ')+' '+x.ctl.map(a=>a.join(' ')).join(' ')));
+  TOPICS.forEach(x=>add('topic',x.ar,x.en,'مركز البيئة','Environment hub',['topic',x.id],x.d.join(' ')+' '+x.ctl.map(a=>a.join(' ')).join(' ')+' '+(x.kw||'')));
+  if(typeof ENV_KPIS!=='undefined')add('topic','مؤشرات الأداء البيئي (15 مؤشراً)','Environmental KPIs (15 indicators)','مركز البيئة','Environment hub',['kpis'],'kpi kpis environmental performance indicators waste water diesel electricity ghg spill training مؤشرات الأداء البيئي مؤشر قياس نفايات مياه ديزل كهرباء انبعاثات');
   CHEMS.forEach(x=>add('chem',x.ar,x.en,'CAS '+x.cas,'CAS '+x.cas,['chem',x.id],[x.cas,x.syn].join(' ')));
   FORMS.forEach(x=>add('form',x.ar,x.en,'نموذج إرشادي','Guidance template',['form',x.id],x.kw));
+  add('tool','حاسبة درجة الخطر','Risk score calculator','أداة','Tool',['riskcalc'],'risk score calculator likelihood severity matrix حاسبة درجة الخطر احتمال شدة مصفوفة المخاطر تقييم');
   (typeof UNITS_INDEX!=='undefined'?UNITS_INDEX:[]).forEach(x=>add('tool',x.ar,x.en,'أداة','Tool',['units',x.id],x.kw));
   TIPS.forEach(x=>add('tip',x[0],x[2],'معلومة الأسبوع','Tip of the week',['aware'],x.slice(0,4).join(' ')));
   return I;
@@ -254,19 +288,30 @@ function micWrap(input){
   w.append(input);
   if(!SR_)return w;
   const st=el('small',{className:'micst',role:'status','aria-live':'polite'});
+  const sug=el('div',{className:'vsug',id:'vsug'});
+  // اقتراحات بعد الصوت: صيغ سمعها المتصفح + نتائج موجودة فعلاً في التطبيق، والمستخدم يختار
+  function showSug(alts,cur){
+    sug.replaceChildren();if(!cur)return;
+    sug.append(el('b',{},P('اختر ما تقصده:','Choose what you mean:')));
+    if(alts.length>1){const row=el('div',{className:'row'});alts.forEach(a=>row.append(el('button',{type:'button',className:'chip'+(a===cur?'':' alt'),onclick:()=>{input.value=a;input.dispatchEvent(new Event('input',{bubbles:true}));showSug(alts,a)}},a)));sug.append(row)}
+    const hits=searchAll(cur).slice(0,6);
+    if(!hits.length)sug.append(el('small',{},P('لا يوجد في التطبيق ما يطابق هذه الكلمة. جرّب نطقاً آخر أو اكتبها.','Nothing in the app matches this word. Try saying it differently or type it.')));
+    hits.forEach(x=>sug.append(resultCard(x)));
+  }
   const b=el('button',{type:'button',className:'mic alt',id:'micbtn'});b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC.mic+'</svg>';
   const lab=()=>{b.setAttribute('aria-label',P('بحث صوتي','Voice search'));b.title=P('بحث صوتي','Voice search')};lab();
   const done=()=>{__rec=null;b.classList.remove('on');};
   b.onclick=()=>{
     if(__rec){try{__rec.stop()}catch(e){}return}
     let r;try{r=new SR_()}catch(e){st.textContent=P('البحث الصوتي غير متاح في هذا المتصفح.','Voice search is not available in this browser.');return}
-    r.lang=voiceLang();r.interimResults=false;r.maxAlternatives=1;r.continuous=false;
-    r.onresult=e=>{const tx=(e.results[0]&&e.results[0][0]&&e.results[0][0].transcript||'').trim();if(tx){input.value=tx;input.dispatchEvent(new Event('input',{bubbles:true}));st.textContent=P('سمعت: ','Heard: ')+tx}else st.textContent=P('لم أسمع شيئاً. حاول مرة أخرى.','Nothing heard. Try again.')};
+    r.lang=voiceLang();r.interimResults=false;r.maxAlternatives=5;r.continuous=false;
+    r.onresult=e=>{const alts=[];if(e.results[0])for(let k=0;k<e.results[0].length;k++){const a=(e.results[0][k].transcript||'').trim();if(a&&!alts.includes(a))alts.push(a)}const tx=alts[0]||'';if(tx){input.value=tx;input.dispatchEvent(new Event('input',{bubbles:true}));st.textContent=P('سمعت: ','Heard: ')+tx;showSug(alts,tx)}else st.textContent=P('لم أسمع شيئاً. حاول مرة أخرى.','Nothing heard. Try again.')};
     r.onerror=e=>{st.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?P('اسمح للمتصفح باستخدام الميكروفون ثم أعد المحاولة.','Allow the browser to use the microphone, then try again.'):e.error==='no-speech'?P('لم أسمع شيئاً. حاول مرة أخرى.','Nothing heard. Try again.'):P('تعذر البحث الصوتي الآن.','Voice search is unavailable right now.');done()};
     r.onend=done;
     try{r.start();__rec=r;b.classList.add('on');st.textContent=P('تحدث الآن بالعربية…','Speak now in English…')}catch(e){st.textContent=P('تعذر تشغيل الميكروفون.','Could not start the microphone.');done()}
   };
-  w.append(b,st);return w;
+  input.addEventListener('input',()=>{if(input.value.trim()!==(sug.dataset.cur||'')&&!__rec)sug.replaceChildren()});
+  w.append(b,st,sug);return w;
 }
 function searchBox(key,ph,onchange){
   const i=el('input',{type:'search',placeholder:ph,value:window[key]||'',enterKeyHint:'search',autocomplete:'off',oninput:e=>{window[key]=e.target.value;onchange()}});
@@ -327,7 +372,7 @@ H.home=function(){
   const q=el('input',{type:'search',placeholder:P('ابحث في كل التطبيق','Search the whole app'),enterKeyHint:'search',autocomplete:'off'});
   f.append(micWrap(q));app.append(f);
   const ver=typeof APP_VERSION!=='undefined'?APP_VERSION:'';
-  app.prepend(el('div',{className:'card verstrip',id:'verstrip'},el('b',{},P('✓ تعمل على الإصدار ','✓ Running version ')+ver),el('small',{},P(`الجديد: محول الوحدات · SDS لـ${CHEMS.length} مادة · مراجع المعايير (${REFS.length}) · البحث الصوتي`,`New: unit converter · SDS for ${CHEMS.length} chemicals · standards references (${REFS.length}) · voice search`))));
+  app.prepend(el('div',{className:'card verstrip',id:'verstrip'},el('b',{id:'verno'},P('✓ تعمل على الإصدار ','✓ Running version ')+ver),el('small',{},P(`الجديد: حاسبة درجة الخطر · محول وحدات أوسع بالبحث · ${TOPICS.length} موضوعاً بيئياً و15 مؤشراً · SDS لـ${CHEMS.length} مادة · بحث صوتي باقتراحات`,`New: risk score calculator · wider unit converter with search · ${TOPICS.length} environmental topics and 15 KPIs · SDS for ${CHEMS.length} chemicals · voice search with suggestions`))));
   const last=load('last',null),lc=last&&COURSES.find(x=>x.id===last.c);
   if(lc){
     const b=el('button',{onclick:()=>go('course',lc.id)},P('أكمل من حيث توقفت: ','Resume: ')+lc[lang]);
@@ -337,9 +382,10 @@ H.home=function(){
   const S=[['training',IC.train,['تدريب وكورسات','Training & courses'],['فيديوهات واختبارات وشهادات','Videos, quizzes, certificates'],['training']],
     ['std',IC.std,['معايير السلامة والبحث','HSE standards & search'],['مراجع رسمية وبحث ذكي','Official references and smart search'],['refs']],
     ['sds',IC.sds,['SDS والسلامة الكيميائية','SDS & chemical safety'],['ملخصات مواد ومصادر النشرات','Chemical summaries and SDS sources'],['sds']],
-    ['units',IC.conv,['محول الوحدات','Unit converter'],['قدم، بوصة، رطل، ضغط، حرارة...','Feet, inches, pounds, pressure, temperature...'],['units']],
+    ['units',IC.conv,['محول الوحدات','Unit converter'],[`${typeof UC!=='undefined'?UC.length:18} فئة وبحث عن أي وحدة`,`${typeof UC!=='undefined'?UC.length:18} categories and unit search`],['units']],
     ['voice',IC.mic,['بحث صوتي','Voice search'],['تكلّم بالعربية أو الإنجليزية','Speak in Arabic or English'],null],
-    ['env',IC.env,['البيئة والاستدامة','Environment & sustainability'],['مواضيع بيئية عملية','Practical environmental topics'],['env']],
+    ['env',IC.env,['البيئة والاستدامة','Environment & sustainability'],['مواضيع ومؤشرات أداء بيئي','Topics and environmental KPIs'],['env']],
+    ['risk',IC.tools,['حاسبة درجة الخطر','Risk score calculator'],['الاحتمال × الشدة = الدرجة واللون','Likelihood × severity = score and colour'],['riskcalc']],
     ['tools',IC.tools,['أدوات ونماذج','HSE tools & forms'],['نماذج إرشادية جاهزة للتعبئة','Guidance templates you can fill in'],['tools']],
     ['aware',IC.tip,['توعية ومعلومة الأسبوع','Awareness & tips'],['معلومات مختصرة قابلة للمشاركة','Short, shareable tips'],['aware']]];
   const g=el('div',{className:'grid2'});
@@ -426,6 +472,7 @@ H.env=function(){
   app.append(el('h1',{},P('البيئة والاستدامة','Environment & sustainability')),
     el('p',{className:'note'},P('مواضيع بيئية عملية بصياغتنا للتعلم والتوعية، مع روابط للمصادر الرسمية. هذا المحتوى ليس استشارة قانونية، فارجع للأنظمة السارية والجهة المختصة.','Practical environmental topics in our own words for learning and awareness, with links to official sources. This is not legal advice; refer to the regulations in force and the competent authority.')));
   TOPICS.forEach(x=>app.append(el('button',{className:'alt',onclick:()=>go('topic',x.id)},el('b',{},x[lang]),el('br'),el('small',{},x.d[lang==='ar'?0:1].slice(0,110)+'…'))));
+  if(typeof ENV_KPIS!=='undefined')app.append(el('button',{className:'alt',onclick:()=>go('kpis')},el('b',{},P('مؤشرات الأداء البيئي (15 مؤشراً)','Environmental KPIs (15 indicators)')),el('br'),el('small',{},P('الصيغة والوحدة وحد القياس ومصدر البيانات لكل مؤشر.','Formula, unit, measurement boundary and data source for each.'))));
   app.append(el('p',{className:'note'},P('نضيف مواضيع بيئية أخرى تدريجياً بعد مراجعة محتواها.','More environmental topics are added gradually after their content is reviewed.')),
     el('button',{className:'alt',onclick:()=>go('sds')},P('مواد كيميائية وSDS','Chemicals and SDS')));
 };
@@ -434,12 +481,13 @@ H.topic=function(){
   const x=TOPICS.find(y=>y.id===view[1]);if(!x)return go('env');
   const i=lang==='ar'?0:1;
   app.append(back(['env'],P('رجوع للبيئة','Back to environment')),el('h1',{},x[lang]),el('p',{},x.d[i]),
-    el('h2',{},P('لماذا يهم','Why it matters')),el('p',{},x.why[i]),
+    ...(x.why?[el('h2',{},P('لماذا يهم','Why it matters')),el('p',{},x.why[i])]:[]),
     el('h2',{},P('المخاطر والتأثيرات','Risks and impacts')),bl(x.risks),
     el('h2',{},P('الضوابط والمتطلبات الأساسية','Controls and basic requirements')),bl(x.ctl),
     el('h2',{},P('أمثلة عملية','Practical examples')),bl(x.ex),
     el('h2',{},P('مسؤوليات مهندس أو مشرف البيئة','Environmental engineer or supervisor duties')),bl(x.resp),
-    el('h2',{},P('قائمة فحص سريعة','Quick checklist')),el('ul',{className:'pts'},...x.chk.map(c=>el('li',{},'☐ '+c[i]))));
+    el('h2',{},P('قائمة فحص سريعة','Quick checklist')),el('ul',{className:'pts'},...(x.chk||x.ctl).map(c=>el('li',{},'☐ '+c[i]))));
+  if(x.rel)app.append(el('p',{className:'note'},P('نماذج ومراجع ذات صلة في Safety Step: ','Related Safety Step forms and references: ')+x.rel));
   if(x.chems.length){app.append(el('h2',{},P('مواد كيميائية مرتبطة','Related chemicals')));x.chems.forEach(id=>{const c=CHEMS.find(z=>z.id===id);app.append(el('button',{className:'alt',onclick:()=>go('chem',c.id)},c[lang]+' · CAS '+c.cas))})}
   app.append(el('h2',{},P('المصادر الرسمية','Official sources')));
   x.refs.forEach(r=>app.append(link(r[2],r[i])));
@@ -512,6 +560,7 @@ H.tools=function(){
   app.append(el('h1',{},P('أدوات ونماذج السلامة','HSE tools & forms')),
     el('p',{className:'note'},P('نماذج إرشادية من إعداد Safety Step. هي ليست نماذج معتمدة من OSHA أو ISO أو أي جهة، وتحتاج مراجعة واعتماداً من جهتك قبل استخدامها في الموقع.','Guidance templates prepared by Safety Step. They are not approved by OSHA, ISO or any body and need review and approval by your organisation before site use.')));
   app.append(el('button',{className:'alt',onclick:()=>go('units')},el('b',{},P('محول الوحدات','Unit converter')),el('br'),el('small',{},P('طول ووزن وضغط وحرارة وتدفق وغيرها، يعمل دون إنترنت.','Length, mass, pressure, temperature, flow and more; works offline.'))));
+  app.append(el('button',{className:'alt',onclick:()=>go('riskcalc')},el('b',{},P('حاسبة درجة الخطر','Risk score calculator')),el('br'),el('small',{},P('اختر الاحتمال والشدة فتظهر الدرجة والمستوى واللون.','Pick likelihood and severity to get the score, level and colour.'))));
   FORMS.forEach(f=>app.append(el('button',{className:'alt',onclick:()=>go('form',f.id)},el('b',{},f[lang]),el('br'),el('small',{},f.d[lang==='ar'?0:1]))));
   app.append(el('p',{className:'note'},P('نبدأ بالأداة ونموذجين، ونضيف الباقي بعد المراجعة.','We start with this tool and two templates, and add the rest after review.')));
 };
@@ -527,7 +576,12 @@ H.form=function(){
   const meta=el('div',{className:'card'},inp(S.m,'date',P('التاريخ','Date'),'date'),inp(S.m,'site',P('المشروع / الموقع','Project / site')),inp(S.m,'dept',P('القسم','Department')),inp(S.m,'by',P('أعدّه','Prepared by')),inp(S.m,'rev',P('راجعه / اعتمده','Reviewed / approved by')));
   if(f.id==='jsa'){meta.append(inp(S.m,'job',P('المهمة','Job title')),inp(S.m,'team',P('أفراد الفريق','Team members'),'ta'))}
   const rowsBox=el('div',{});rowsBox.style.cssText='display:flex;flex-direction:column;gap:10px';
-  const num=(o,k,label)=>{const s=el('select',{onchange:e=>{o[k]=+e.target.value;sv();o.__r&&o.__r()}},...[1,2,3,4,5].map(n=>el('option',{value:n,selected:(o[k]||1)===n},String(n))));return el('label',{className:'f'},label,s)};
+  const num=(o,k,label,arr)=>{const s=el('select',{onchange:e=>{o[k]=+e.target.value||0;sv();o.__r&&o.__r()}},el('option',{value:'',selected:!o[k]},'—'),...[1,2,3,4,5].map(n=>el('option',{value:n,selected:o[k]===n},arr?`${n} — ${arr[n-1][i]}`:String(n))));return el('label',{className:'f'},label,s)};
+  const hint=P('اختر الاحتمال والشدة لتظهر الدرجة','Pick likelihood and severity to see the score');
+  const paintS=(e,l,sv_,pre)=>{if(!l||!sv_){e.textContent=pre+': '+hint;e.style.color='';e.style.border='3px dashed #888';e.style.background='transparent';return}const x=l*sv_,b=band(x);e.textContent=`${pre}: ${x} · ${b[1][i]}`;e.style.color=b[2];e.style.border='3px solid '+b[2];e.style.background='transparent';e.title=RACT[bandIx(x)][i]};
+  let mxDraw=()=>{};
+  const rsum=el('div',{className:'card',id:'rsum'});const pts=()=>S.rows.map((r,n)=>[r.l,r.s,String(n+1)]).filter(q=>q[0]&&q[1]);
+  const upd=()=>{mxDraw();if(f.id!=='ra')return;const sc=S.rows.filter(r=>r.l&&r.s).map(r=>r.l*r.s);if(!sc.length){rsum.replaceChildren(el('b',{},P('ملخص المخاطر','Risk summary')),el('div',{},hint));return}const _x=0;const cnt=BANDS.map((b,ix)=>sc.filter(x=>bandIx(x)===ix).length);rsum.replaceChildren(el('b',{},P('ملخص المخاطر','Risk summary')),el('div',{},BANDS.map((b,ix)=>`${b[1][i]}: ${cnt[ix]}`).join(' · ')),el('div',{},`${P('أعلى درجة قبل الضوابط','Highest score before controls')}: ${Math.max(...sc)}`));if(Math.max(...sc)>=17)rsum.append(el('b',{style:'color:#A3001E'},'⛔ '+RACT[3][i]))};
   function draw(){
     rowsBox.replaceChildren();
     S.rows.forEach((r,n)=>{
@@ -535,21 +589,26 @@ H.form=function(){
       card.append(el('b',{},(f.id==='ra'?P('الخطر ','Hazard '):P('الخطوة ','Step '))+(n+1)));
       if(f.id==='ra'){
         const sc=el('span',{className:'score'});
-        r.__r=()=>{const s=(r.l||1)*(r.s||1),b=band(s);sc.textContent=`${P('درجة الخطر','Risk score')}: ${s} · ${b[1][i]}`;sc.style.color=b[2];sc.style.border='2px solid '+b[2];sc.style.background='transparent'};
-        card.append(inp(r,'h',P('الخطر','Hazard'),'ta'),inp(r,'who',P('من قد يتأذى','Who may be harmed')),num(r,'l',P('الاحتمال (1-5)','Likelihood (1-5)')),num(r,'s',P('شدة الضرر (1-5)','Severity (1-5)')),sc,inp(r,'c',P('إجراءات التحكم','Control measures'),'ta'),inp(r,'p',P('المسؤول','Responsible person')),inp(r,'a',P('إجراء تصحيحي / ملاحظات','Corrective action / notes'),'ta'));
+        const sc2=el('span',{className:'score'});
+        r.__r=()=>{paintS(sc,r.l,r.s,P('درجة الخطر قبل الضوابط','Risk score before controls'));paintS(sc2,r.l2,r.s2,P('الدرجة بعد الضوابط','Score after controls'));upd()};
+        card.append(inp(r,'h',P('الخطر','Hazard'),'ta'),inp(r,'who',P('من قد يتأذى','Who may be harmed')),num(r,'l',P('الاحتمال قبل الضوابط (1-5)','Likelihood before controls (1-5)'),LKL),num(r,'s',P('شدة الضرر قبل الضوابط (1-5)','Severity before controls (1-5)'),SVL),sc,inp(r,'c',P('إجراءات التحكم','Control measures'),'ta'),num(r,'l2',P('الاحتمال بعد الضوابط (1-5)','Likelihood after controls (1-5)'),LKL),num(r,'s2',P('شدة الضرر بعد الضوابط (1-5)','Severity after controls (1-5)'),SVL),sc2,inp(r,'p',P('المسؤول','Responsible person')),inp(r,'a',P('إجراء تصحيحي / ملاحظات','Corrective action / notes'),'ta'));
         r.__r();
       }else{
-        card.append(inp(r,'step',P('خطوة العمل','Job step'),'ta'),inp(r,'h',P('الأخطار','Hazards'),'ta'),inp(r,'c',P('إجراءات التحكم','Control measures'),'ta'),inp(r,'p',P('المسؤول','Responsible person')));
+        const sc=el('span',{className:'score'});
+        r.__r=()=>{paintS(sc,r.l,r.s,P('درجة الخطر','Risk score'));upd()};
+        card.append(inp(r,'step',P('خطوة العمل','Job step'),'ta'),inp(r,'h',P('الأخطار','Hazards'),'ta'),num(r,'l',P('الاحتمال (1-5)','Likelihood (1-5)'),LKL),num(r,'s',P('شدة الضرر (1-5)','Severity (1-5)'),SVL),sc,inp(r,'c',P('إجراءات التحكم','Control measures'),'ta'),inp(r,'p',P('المسؤول','Responsible person')));
+        r.__r();
       }
       if(S.rows.length>1)card.append(el('button',{className:'alt noprint',onclick:()=>{S.rows.splice(n,1);sv();draw()}},P('حذف','Remove')));
       rowsBox.append(card);
     });
   }
-  draw();
+  draw();upd();
   const sig=el('div',{className:'card'},el('b',{},P('التوقيعات','Signatures')),inp(S.m,'notes',P('ملاحظات','Notes'),'ta'),el('div',{},P('المُعِد: ______________   المراجع/المعتمد: ______________','Prepared: ______________   Reviewed/approved: ______________')));
-  const band_=f.id==='ra'?el('p',{className:'note'},P('الدرجة = الاحتمال × الشدة. 1-4 منخفض، 5-9 متوسط، 10-15 مرتفع، 16-25 مرتفع جداً. هذه حدود إرشادية، وعدّلها حسب إجراء جهتك.','Score = likelihood × severity. 1-4 low, 5-9 medium, 10-15 high, 16-25 very high. These bands are guidance; adjust them to your organisation procedure.')):'';
-  app.append(back(['tools'],P('رجوع للأدوات','Back to tools')),head,el('p',{className:'note'},P('نموذج إرشادي من Safety Step، غير معتمد من أي جهة رسمية، ويحتاج مراجعة واعتماداً من جهتك قبل التطبيق.','A Safety Step guidance template, not approved by any official body; it needs review and approval by your organisation before use.')),meta,band_,rowsBox,
-    el('button',{className:'alt noprint',onclick:()=>{S.rows.push({});sv();draw()}},P('إضافة صف','Add a row')),sig,
+  const band_=el('p',{className:'note'},P('الدرجة = الاحتمال × الشدة. 1-4 منخفض، 5-9 متوسط، 10-16 مرتفع، 17-25 حرج. هذه حدود إرشادية، وعدّلها حسب إجراء جهتك.','Score = likelihood × severity. 1-4 low, 5-9 medium, 10-16 high, 17-25 critical. These bands are guidance; adjust them to your organisation procedure.'));
+  const mxBox=el('div',{className:'card'},el('b',{},P('مصفوفة المخاطر','Risk matrix')));mxDraw=()=>{mxBox.replaceChildren(mxBox.firstChild,riskMatrix(pts()))};mxDraw();
+  app.append(back(['tools'],P('رجوع للأدوات','Back to tools')),head,el('p',{className:'note'},P('نموذج إرشادي من Safety Step، غير معتمد من أي جهة رسمية، ويحتاج مراجعة واعتماداً من جهتك قبل التطبيق.','A Safety Step guidance template, not approved by any official body; it needs review and approval by your organisation before use.')),meta,band_,rsum,rowsBox,
+    el('button',{className:'alt noprint',onclick:()=>{S.rows.push({});sv();draw();upd();mxDraw()}},P('إضافة صف','Add a row')),mxBox,sig,
     el('button',{className:'noprint',onclick:()=>print()},P('طباعة / حفظ PDF','Print / save as PDF')),
     el('small',{className:'noprint'},P('يُحفظ ما تكتبه تلقائياً على هذا الجهاز فقط.','What you type is saved automatically on this device only.')),
     el('button',{className:'alt noprint',onclick:()=>{if(confirm(P('مسح كل بيانات النموذج؟','Clear all form data?'))){localStorage.removeItem(key);go('form',f.id)}}},P('مسح النموذج','Clear form')));
@@ -592,7 +651,7 @@ H.nav=function(cur){
   if(!n){n=el('nav',{id:'bnav'});document.body.append(n)}
   n.hidden=cur===null;
   const items=[['home',IC.home,['الرئيسية','Home'],['home']],['training',IC.train,['التدريب','Training'],['training']],['search',IC.search,['بحث','Search'],['search']],['certs',IC.cert,['شهاداتي','Certificates'],['certs']]];
-  const grp={home:['home','aware','refs','ref','env','topic','sds','chem','tools','form','units','settings'],training:['training','course','quiz','cert'],search:['search'],certs:['certs']};
+  const grp={home:['home','aware','refs','ref','env','topic','sds','chem','tools','form','units','riskcalc','kpis','settings'],training:['training','course','quiz','cert'],search:['search'],certs:['certs']};
   n.replaceChildren(...items.map(([id,icn,ti,act])=>{
     const b=el('button',{className:grp[id].includes(cur)?'on':'',onclick:()=>go(...act)},ic(icn),ti[lang==='ar'?0:1]);
     if(grp[id].includes(cur))b.setAttribute('aria-current','page');

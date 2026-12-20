@@ -96,6 +96,20 @@ const UC=[
  ['grad','grad','جراد','Gradian',{to:x=>x*0.9,from:x=>x/0.9},'gradian gon جراد'],
  ['slope','% slope','ميل مئوي (%)','Slope (%)',{to:x=>Math.atan(x/100)*180/Math.PI,from:x=>Math.tan(x*Math.PI/180)*100},'slope percent grade ramp ميل مئوي منحدر سقالة'],
  ['ratio','1 : x','نسبة ميل 1:س','Ratio 1 : x',{to:x=>Math.atan(1/x)*180/Math.PI,from:x=>1/Math.tan(x*Math.PI/180)},'ratio 1:x slope ratio نسبة ميل']]},
+{id:'time',ar:'الزمن',en:'Time',u:[
+ ['s','s','ثانية','Second',1,'second sec ثانيه ثواني'],
+ ['min','min','دقيقة','Minute',60,'minute دقيقه دقائق'],
+ ['h','h','ساعة','Hour',3600,'hour hr ساعه ساعات'],
+ ['d','day','يوم','Day',86400,'day days يوم ايام أيام'],
+ ['wk','week','أسبوع','Week',604800,'week weeks اسبوع أسبوع']]},
+{id:'light',ar:'الإضاءة',en:'Illuminance',u:[
+ ['lux','lx','لوكس','Lux',1,'lux lx illuminance لوكس اضاءة إضاءة'],
+ ['fc','fc','قدم-شمعة','Foot-candle',10.763910416709722,'foot candle footcandle fc قدم شمعة اضاءة']]},
+{id:'density',ar:'الكثافة',en:'Density',u:[
+ ['kgm3','kg/m³','كجم/م³','Kilogram per cubic metre',1,'kg/m3 kilogram per cubic meter كثافة كجم م3'],
+ ['gcm3','g/cm³','جم/سم³','Gram per cubic centimetre',1000,'g/cm3 gram per cubic centimeter جم سم3 كثافة'],
+ ['lbft3','lb/ft³','رطل/قدم³','Pound per cubic foot',16.018463373960138,'lb/ft3 pound per cubic foot رطل قدم مكعب'],
+ ['lbgal','lb/US gal','رطل/جالون أمريكي','Pound per US gallon',119.82642731689663,'lb/gal pound per gallon رطل جالون']]},
 {id:'conc',ar:'التركيز (كيميائي)',en:'Concentration (chemical)',special:'conc',kw:'ppm mg/m3 concentration تركيز جزء في المليون الوزن الجزيئي'},
 {id:'noise',ar:'الضوضاء (تعليمي)',en:'Noise (educational)',special:'noise',kw:'noise db dba decibel hearing ضوضاء ديسيبل سمع'}
 ];
@@ -193,7 +207,14 @@ H.units=function(){
     el('p',{className:'note'},P('أداة تعمل داخل التطبيق دون إنترنت. تحقق من أي قيمة حرجة مقابل مواصفات مشروعك واللوائح السارية في بلدك.','This tool works inside the app without internet. Verify any critical value against your project specifications and the regulations in force in your country.'))];
   const catSel=el('select',{onchange:e=>{UST.cat=e.target.value;const c=UC.find(x=>x.id===UST.cat);if(c.u){UST.from=c.u[0][0];UST.to=c.u[Math.min(1,c.u.length-1)][0]}ustSave();render()}},...UC.map(c=>el('option',{value:c.id,selected:c.id===cat.id},c[lang])));
   const body=el('div',{});
-  app.append(...head,el('label',{className:'f'},P('الفئة','Category'),catSel),body);
+  const sres=el('div',{className:'usres',id:'usres'}),sin=el('input',{id:'usearch',type:'search',autocomplete:'off',placeholder:P('ابحث عن وحدة: متر، psi، قدم، لتر، bar، فدان…','Find a unit: metre, psi, foot, litre, bar, acre…'),oninput:()=>{
+    const q=norm(sin.value);sres.replaceChildren();if(!q)return;
+    const hits=[];
+    UC.forEach(c=>{if(c.u)c.u.forEach(u=>{if(norm([u[1],u[2],u[3],u[5],c.ar,c.en].join(' ')).includes(q))hits.push({c,u})});else if(norm([c.ar,c.en,c.kw].join(' ')).includes(q))hits.push({c})});
+    if(!hits.length){sres.append(el('span',{className:'note',role:'status'},P('لا توجد وحدة بهذا الاسم. جرّب اسماً آخر أو الرمز.','No unit with this name. Try another name or the symbol.')));return}
+    hits.slice(0,8).forEach(h=>sres.append(el('button',{type:'button',className:'alt',onclick:()=>{UST.cat=h.c.id;if(h.u){UST.from=h.u[0];const o=h.c.u.find(x=>x[0]!==h.u[0]);UST.to=o?o[0]:h.u[0]}ustSave();render()}},h.u?`${h.u[2+i]} (${h.u[1]}) — ${h.c[lang]}`:h.c[lang])));
+  }});
+  app.append(...head,el('label',{className:'f'},P('ابحث عن الوحدة','Search for a unit'),sin),sres,el('label',{className:'f'},P('الفئة','Category'),catSel),body);
   if(cat.special==='conc')return uConc(body);
   if(cat.special==='noise')return uNoise(body);
   const opt=(u,sel)=>el('option',{value:u[0],selected:sel},`${u[2+i]} (${u[1]})`);
@@ -228,7 +249,7 @@ H.units=function(){
     try{const r=urec().filter(q=>!(q.c===cat.id&&q.f===fu[0]&&q.t===tu[0]&&q.v===inp.value));r.unshift({c:cat.id,f:fu[0],t:tu[0],v:inp.value,s:`${uFmt(x,6)} ${fu[1]} = ${uFmt(res,6)} ${tu[1]}`});localStorage.setItem('ss_urec',JSON.stringify(r.slice(0,8)))}catch(e){}
   }
   [inp,fromSel,toSel,prec,sciBox].forEach(c=>c.addEventListener('input',calc));
-  body.append(chips,el('label',{className:'f'},P('القيمة','Value'),inp),el('label',{className:'f'},P('من','From'),fromSel),swap,el('label',{className:'f'},P('إلى','To'),toSel),out,el('div',{className:'row'},el('label',{className:'f'},P('الدقة','Precision'),prec),sciL),fti);
+  body.append(chips,el('label',{className:'f'},P('القيمة','Value'),inp),el('div',{className:'uft'},el('label',{className:'f'},P('من','From'),fromSel),swap,el('label',{className:'f'},P('إلى','To'),toSel)),out,el('div',{className:'row'},el('label',{className:'f'},P('الدقة','Precision'),prec),sciL),fti);
   calc();
   const rec=urec();
   if(rec.length){

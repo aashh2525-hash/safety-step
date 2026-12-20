@@ -1,11 +1,11 @@
 {
-  "latest": "3.7.2",
-  "minimum": "3.7.2",
+  "latest": "3.8.0",
+  "minimum": "3.8.0",
   "mandatory": true,
-  "released": "2026-12-19",
+  "released": "2026-12-20",
   "notes": {
-    "ar": "تحديث إجباري: محول الوحدات، SDS لـ15 مادة، مراجع المعايير الموثقة، البحث الصوتي، وبانر تثبيت التطبيق ظاهر من الرئيسية",
-    "en": "Required update: unit converter, SDS for 15 chemicals, verified standards references, voice search, and an install bar visible from the home screen"
+    "ar": "يوجد تحديث جديد — الإصدار 3.8.0. صدرت نسخة جديدة فيها: حاسبة درجة الخطر، محول وحدات أوسع، 13 موضوعاً بيئياً و15 مؤشراً، وبحث صوتي باقتراحات. بياناتك وتسجيلك ولغتك وشهاداتك محفوظة. اضغط «حدّث الآن».",
+    "en": "A new update is available — version 3.8.0. It brings a risk score calculator, a wider unit converter, 13 environmental topics with 15 KPIs, and voice search with suggestions. Your data, registration, language and certificates are kept. Tap Update now."
   },
   "web": {
     "url": "./"
