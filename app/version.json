@@ -1,11 +1,11 @@
 {
-  "latest": "3.8.0",
-  "minimum": "3.8.0",
+  "latest": "3.9.0",
+  "minimum": "3.9.0",
   "mandatory": true,
   "released": "2026-12-20",
   "notes": {
-    "ar": "يوجد تحديث جديد — الإصدار 3.8.0. صدرت نسخة جديدة فيها: حاسبة درجة الخطر، محول وحدات أوسع، 13 موضوعاً بيئياً و15 مؤشراً، وبحث صوتي باقتراحات. بياناتك وتسجيلك ولغتك وشهاداتك محفوظة. اضغط «حدّث الآن».",
-    "en": "A new update is available — version 3.8.0. It brings a risk score calculator, a wider unit converter, 13 environmental topics with 15 KPIs, and voice search with suggestions. Your data, registration, language and certificates are kept. Tap Update now."
+    "ar": "يوجد تحديث جديد — الإصدار 3.9.0: بحث SDS لأي مادة (اسم عربي أو إنجليزي أو CAS) مع بطاقة أخطار GHS وروابط المصادر الرسمية، وأدلة أقسام SDS ورموز GHS وقوائم فحص كيميائية.",
+    "en": "A new update is available — version 3.9.0: SDS search for any substance (Arabic or English name, or CAS) with a GHS hazard card and official source links, plus SDS section guide, GHS pictograms and chemical checklists."
   },
   "web": {
     "url": "./"

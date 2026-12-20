@@ -95,7 +95,7 @@ export default async (req, context) => {
   const later = p => context.waitUntil ? context.waitUntil(p) : p;
   const body = req.method === 'POST' ? await req.json().catch(() => null) : {};
   if (!body) return json({ error: 'bad request' }, 400);
-  const LIMITS = { verify: [120, 600], visit: [300, 3600], register: [200, 3600], progress: [900, 3600], certificate: [200, 3600] };
+  const LIMITS = { verify: [120, 600], chem: [240, 600], visit: [300, 3600], register: [200, 3600], progress: [900, 3600], certificate: [200, 3600] };
   if (LIMITS[route] && await overLimit(db, req, context, route, ...LIMITS[route])) return json({ error: 'too many requests' }, 429);
 
   if (route === 'verify' && req.method === 'GET') {
@@ -104,6 +104,23 @@ export default async (req, context) => {
     return c ? json({ serial, status: c.status, name: c.name, course: c.course, date: c.date }) : json({ error: 'not found' }, 404);
   }
 
+  // وسيط PubChem (احتياطي عند حظر CORS): مسارات محددة فقط، بدون تمرير أي بيانات للمستخدم
+  if (route === 'chem' && req.method === 'GET') {
+    const p = url.searchParams.get('p') || '';
+    const ok = [
+      /^pug\/compound\/name\/[^/]{1,100}\/cids\/JSON$/,
+      /^pug\/compound\/cid\/\d{1,9}\/property\/Title,MolecularFormula,MolecularWeight,IUPACName\/JSON$/,
+      /^pug\/compound\/cid\/\d{1,9}\/synonyms\/JSON$/,
+      /^pug_view\/data\/compound\/\d{1,9}\/JSON$/,
+    ].some(r => r.test(p));
+    if (!ok) return json({ error: 'not allowed' }, 400);
+    const target = 'https://pubchem.ncbi.nlm.nih.gov/rest/' + p + (url.searchParams.get('h') === 'ghs' && p.startsWith('pug_view') ? '?heading=GHS+Classification' : '');
+    try {
+      const r = await fetch(target, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+      const txt = await r.text();
+      return new Response(txt, { status: r.status === 404 ? 404 : (r.ok ? 200 : (r.status === 429 || r.status >= 500 ? 503 : 502)), headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': r.ok ? 'public, max-age=86400' : 'no-store' } });
+    } catch (e) { return json({ error: 'upstream unavailable' }, 503); }
+  }
   if (route === 'visit' && req.method === 'POST') {
     const { vid, sid } = body;
     if (!UUID.test(vid) || !UUID.test(sid)) return json({ error: 'bad id' }, 400);

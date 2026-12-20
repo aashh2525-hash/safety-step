@@ -503,10 +503,11 @@ function findChems(raw){
   return rankWithFix(CIDX,raw).list.map(x=>x.c);
 }
 H.sds=function(){
+  const fin=el('div',{}),live=el('div',{id:'chemlivebox'});
   const box=searchBox('__sq',P('اسم عربي أو إنجليزي أو تجاري أو رقم CAS','Arabic, English or trade name, or CAS number'),draw);
-  const list=el('div',{});list.style.cssText='display:flex;flex-direction:column;gap:8px';
+  const list=el('div',{id:'sdslist'});list.style.cssText='display:flex;flex-direction:column;gap:8px';
   function draw(){
-    const qv=(window.__sq||'').trim(),r=findChems(qv);list.replaceChildren();
+    const qv=(window.__sq||'').trim(),r=findChems(qv);list.replaceChildren();fin.replaceChildren(chemFinder(qv,live));
     r.forEach(c=>{
       const has=SDSFILES.some(f=>f.chem===c.id);
       list.append(el('button',{className:'alt',onclick:()=>go('chem',c.id)},el('b',{dir:'auto'},c[lang]),el('br'),el('small',{},'CAS '+c.cas+' · '+(has?P('SDS متوفر في التطبيق','SDS in the app'):P('SDS غير متوفر في التطبيق','SDS not in the app')))));
@@ -517,9 +518,13 @@ H.sds=function(){
         link('https://www.google.com/search?q='+encodeURIComponent(qv+' safety data sheet SDS'),P('بحث مخصص عن نشرة SDS (لم يتم التحقق من النتائج)','Custom search for an SDS (results not verified)')));
     }
   }
+  const guides=el('div',{className:'card'},el('b',{},P('أدلة ومراجع','Guides')),
+    el('button',{className:'alt',onclick:()=>go('sds16')},P('أقسام نشرة SDS الستة عشر','The 16 SDS sections')),
+    el('button',{className:'alt',onclick:()=>go('ghs9')},P('رموز GHS التسعة','The nine GHS pictograms')),
+    el('button',{className:'alt',onclick:()=>go('chemchk')},P('قوائم فحص كيميائية','Chemical checklists')));
   app.append(el('h1',{},P('SDS والسلامة الكيميائية','SDS & chemical safety')),
     el('p',{className:'note'},P('الملخصات هنا عامة وبصياغتنا، وليست نشرات المصنّعين. نشرة المنتج الذي بين يديك هي المرجع، فاقرأها قبل الاستخدام.','Summaries here are general and in our own words; they are not manufacturer SDSs. The SDS of the product in your hand is the authority, so read it before use.')),
-    box,list,el('small',{},CHEMS.length+P(' مادة مضافة · آخر مراجعة للمحتوى: ',' chemicals added · content last reviewed: ')+SDS_REVIEWED));draw();
+    box,fin,live,list,guides,el('small',{},CHEMS.length+P(' مادة مضافة · آخر مراجعة للمحتوى: ',' chemicals added · content last reviewed: ')+SDS_REVIEWED));draw();
 };
 H.chem=function(){
   const c=CHEMS.find(x=>x.id===view[1]);if(!c)return go('sds');
@@ -651,7 +656,7 @@ H.nav=function(cur){
   if(!n){n=el('nav',{id:'bnav'});document.body.append(n)}
   n.hidden=cur===null;
   const items=[['home',IC.home,['الرئيسية','Home'],['home']],['training',IC.train,['التدريب','Training'],['training']],['search',IC.search,['بحث','Search'],['search']],['certs',IC.cert,['شهاداتي','Certificates'],['certs']]];
-  const grp={home:['home','aware','refs','ref','env','topic','sds','chem','tools','form','units','riskcalc','kpis','settings'],training:['training','course','quiz','cert'],search:['search'],certs:['certs']};
+  const grp={home:['home','aware','refs','ref','env','topic','sds','chem','sds16','ghs9','chemchk','tools','form','units','riskcalc','kpis','settings'],training:['training','course','quiz','cert'],search:['search'],certs:['certs']};
   n.replaceChildren(...items.map(([id,icn,ti,act])=>{
     const b=el('button',{className:grp[id].includes(cur)?'on':'',onclick:()=>go(...act)},ic(icn),ti[lang==='ar'?0:1]);
     if(grp[id].includes(cur))b.setAttribute('aria-current','page');

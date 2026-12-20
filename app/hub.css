@@ -64,3 +64,11 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:70
 .score,.rmx td,.riskbox{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
 .vsug{display:flex;flex-direction:column;gap:8px;margin:8px 0;padding:10px;border:2px solid var(--ac,#96284D);border-radius:12px;width:100%}.vsug:empty{display:none}
+.ghsrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
+.ghsone{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:96px;text-align:center}
+.ghscard .ghsrow{flex-wrap:nowrap}
+.srcs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.btnlnk{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:12px}
+label.chk{display:flex;gap:8px;align-items:flex-start;padding:8px 0;min-height:44px}
+label.chk input{width:22px;height:22px;flex:none}
+@media print{.noprint{display:none!important}#chemlivebox .srcs{display:none}}
