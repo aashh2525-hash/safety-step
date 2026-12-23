@@ -37,6 +37,7 @@ footer{max-width:560px;margin:8px auto 0;padding:16px;text-align:center;font-siz
 <script src="sds.js"></script>
 <script src="hub.js"></script>
 <script src="env2.js"></script>
+<script src="std.js"></script>
 <script src="chem.js"></script>
 <script src="units.js"></script>
 <script src="certdraw.js"></script>
@@ -78,7 +79,7 @@ function render(){
   H.apply();
   if(!user?.consent||view[0]==='register'){H.nav(null);return register()}
   const c=COURSES.find(x=>x.id===view[1]);
-  ({home:H.home,training,course,quiz,cert,refs:H.standards,ref:H.ref,env:H.env,topic:H.topic,sds:H.sds,chem:H.chem,sds16:H.sds16,ghs9:H.ghs9,chemchk:H.chemchk,tools:H.tools,form:H.form,units:H.units,riskcalc:H.riskcalc,kpis:H.kpis,aware:H.aware,search:H.search,certs:H.certs,settings:H.settings})[view[0]](c);
+  ({home:H.home,training,course,quiz,cert,refs:H.standards,ref:H.ref,env:H.env,topic:H.topic,sds:H.sds,chem:H.chem,sds16:H.sds16,stdtopics:H.stdtopics,stdtopic:H.stdtopic,ghs9:H.ghs9,chemchk:H.chemchk,tools:H.tools,form:H.form,units:H.units,riskcalc:H.riskcalc,kpis:H.kpis,aware:H.aware,search:H.search,certs:H.certs,settings:H.settings})[view[0]](c);
   H.nav(view[0]);
   scrollTo(0,0);
 }

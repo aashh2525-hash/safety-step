@@ -72,3 +72,6 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:70
 label.chk{display:flex;gap:8px;align-items:flex-start;padding:8px 0;min-height:44px}
 label.chk input{width:22px;height:22px;flex:none}
 @media print{.noprint{display:none!important}#chemlivebox .srcs{display:none}}
+.badge.sys{background:#f1e4ea;color:#6e1a38;border:1px solid #96284D}
+.fact{border-top:1px solid #e4dcd0;padding:8px 0;display:flex;flex-direction:column;gap:4px}
+.fact p{margin:0}

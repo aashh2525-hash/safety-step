@@ -1,6 +1,6 @@
 // مراجع السلامة: روابط لمصادر رسمية + ملخصات بصياغتنا. لا ننسخ نصوصاً ولا شعارات.
 // آخر مراجعة للروابط والملخصات:
-const REFS_REVIEWED='2026-12-19';
+const REFS_REVIEWED='2026-12-23';
 const REFS_NOTE=['هذه الصفحة تجميع لروابط مصادر رسمية مع ملخصات تعريفية بصياغتنا. Safety Step غير تابع لـ OSHA أو ISO أو NEBOSH أو أي جهة حكومية، ولا يمثلها، وشهادته غير معتمدة منها. النصوص الكاملة والمعايير ملك أصحابها، فاقرأها من مصدرها الرسمي. هذا المحتوى للتوعية وليس استشارة قانونية، فارجع للأنظمة السعودية السارية وللجهة المختصة.','This page collects links to official sources with introductory summaries in our own words. Safety Step is not affiliated with, endorsed by, or representing OSHA, ISO, NEBOSH or any government body, and its certificates are not accredited by them. Full texts and standards belong to their owners, so read them at the official source. This content is for awareness only and is not legal advice; refer to the Saudi regulations in force and the competent authority.'];
 const REF_ORGS={"OSHA": ["OSHA (وزارة العمل الأمريكية)", "OSHA (US Dept. of Labor)"], "ISO": ["ISO", "ISO"], "NEBOSH": ["NEBOSH", "NEBOSH"], "INTL": ["منظمات دولية", "International bodies"], "SA": ["السعودية", "Saudi Arabia"], "EG": ["مصر", "Egypt"], "OTHER": ["مصادر أخرى", "Other sources"]};
 const REFS=[

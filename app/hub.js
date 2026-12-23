@@ -200,7 +200,7 @@ function correctQ(q){
   if(!VOC){IDX=IDX||buildIdx();VOC=new Set();IDX.forEach(it=>it.hn.split(' ').forEach(w=>{if(w.length>=4)VOC.add(w)}))}
   let ch=false;
   const out=q.split(' ').map(w=>{
-    if(w.length<3||VOC.has(w)||VOC.has(stripAl(w))||SYN.some(g=>g.includes(w)))return w;
+    if(w.length<3||/\d/.test(w)||VOC.has(w)||VOC.has(stripAl(w))||SYN.some(g=>g.includes(w)))return w;
     const m=w.length>=8?2:1;let best=null,bd=m+1;
     for(const v of VOC){if(Math.abs(v.length-w.length)>m)continue;const d=lev(w,v,m);if(d<bd){bd=d;best=v}}
     if(best){ch=true;return best}return w;
@@ -372,7 +372,7 @@ H.home=function(){
   const q=el('input',{type:'search',placeholder:P('ابحث في كل التطبيق','Search the whole app'),enterKeyHint:'search',autocomplete:'off'});
   f.append(micWrap(q));app.append(f);
   const ver=typeof APP_VERSION!=='undefined'?APP_VERSION:'';
-  app.prepend(el('div',{className:'card verstrip',id:'verstrip'},el('b',{id:'verno'},P('✓ تعمل على الإصدار ','✓ Running version ')+ver),el('small',{},P(`الجديد: حاسبة درجة الخطر · محول وحدات أوسع بالبحث · ${TOPICS.length} موضوعاً بيئياً و15 مؤشراً · SDS لـ${CHEMS.length} مادة · بحث صوتي باقتراحات`,`New: risk score calculator · wider unit converter with search · ${TOPICS.length} environmental topics and 15 KPIs · SDS for ${CHEMS.length} chemicals · voice search with suggestions`))));
+  app.prepend(el('div',{className:'card verstrip',id:'verstrip'},el('b',{id:'verno'},P('✓ تعمل على الإصدار ','✓ Running version ')+ver),el('small',{},P(`الجديد: ${REFS.length} مرجع معايير لخمسة أنظمة (أمريكي وبريطاني وأوروبي ودولي وسعودي) في ${STD_TOPICS.length} موضوعاً · بحث SDS لأي مادة بالعربي أو الإنجليزي أو CAS · حاسبة الخطر · محول الوحدات`,`New: ${REFS.length} standards references across five systems (US, UK, EU, international, Saudi) in ${STD_TOPICS.length} topics · SDS search for any substance by Arabic or English name or CAS · risk calculator · unit converter`))));
   const last=load('last',null),lc=last&&COURSES.find(x=>x.id===last.c);
   if(lc){
     const b=el('button',{onclick:()=>go('course',lc.id)},P('أكمل من حيث توقفت: ','Resume: ')+lc[lang]);
@@ -380,7 +380,7 @@ H.home=function(){
   }
   const goVoice=()=>{window.__q='';go('search');const m=document.getElementById('micbtn');if(m)m.click()};
   const S=[['training',IC.train,['تدريب وكورسات','Training & courses'],['فيديوهات واختبارات وشهادات','Videos, quizzes, certificates'],['training']],
-    ['std',IC.std,['معايير السلامة والبحث','HSE standards & search'],['مراجع رسمية وبحث ذكي','Official references and smart search'],['refs']],
+    ['std',IC.std,['معايير السلامة والبحث','HSE standards & search'],[REFS.length+' مرجعاً: أمريكي وبريطاني وأوروبي ودولي وسعودي',REFS.length+' references: US, UK, EU, international, Saudi'],['refs']],
     ['sds',IC.sds,['SDS والسلامة الكيميائية','SDS & chemical safety'],['ملخصات مواد ومصادر النشرات','Chemical summaries and SDS sources'],['sds']],
     ['units',IC.conv,['محول الوحدات','Unit converter'],[`${typeof UC!=='undefined'?UC.length:18} فئة وبحث عن أي وحدة`,`${typeof UC!=='undefined'?UC.length:18} categories and unit search`],['units']],
     ['voice',IC.mic,['بحث صوتي','Voice search'],['تكلّم بالعربية أو الإنجليزية','Speak in Arabic or English'],null],
@@ -656,7 +656,7 @@ H.nav=function(cur){
   if(!n){n=el('nav',{id:'bnav'});document.body.append(n)}
   n.hidden=cur===null;
   const items=[['home',IC.home,['الرئيسية','Home'],['home']],['training',IC.train,['التدريب','Training'],['training']],['search',IC.search,['بحث','Search'],['search']],['certs',IC.cert,['شهاداتي','Certificates'],['certs']]];
-  const grp={home:['home','aware','refs','ref','env','topic','sds','chem','sds16','ghs9','chemchk','tools','form','units','riskcalc','kpis','settings'],training:['training','course','quiz','cert'],search:['search'],certs:['certs']};
+  const grp={home:['home','aware','refs','ref','stdtopics','stdtopic','env','topic','sds','chem','sds16','ghs9','chemchk','tools','form','units','riskcalc','kpis','settings'],training:['training','course','quiz','cert'],search:['search'],certs:['certs']};
   n.replaceChildren(...items.map(([id,icn,ti,act])=>{
     const b=el('button',{className:grp[id].includes(cur)?'on':'',onclick:()=>go(...act)},ic(icn),ti[lang==='ar'?0:1]);
     if(grp[id].includes(cur))b.setAttribute('aria-current','page');
