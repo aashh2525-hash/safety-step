@@ -23,9 +23,9 @@ try:
     c1,a=new();a.goto(B);a.click('#intro button:has-text("ابدأ")');a.wait_for_timeout(800)
     c2,v=new();v.goto(B);v.wait_for_timeout(800)   # زائر لا يسجل
     a.fill('#n','Ali Hassan');a.fill('#p','0501234567');a.fill('#m','ali@example.com');a.click('text=دخول');print('without consent:',a.locator('.err').inner_text())
-    a.check('#ok');a.click('text=دخول');a.wait_for_selector('text=الكورسات')
+    a.check('#ok');a.click('text=دخول');a.wait_for_selector('.grid2');a.click('#bnav button:nth-child(2)');a.wait_for_selector('text=الكورسات')
     a.reload();a.wait_for_timeout(500)   # نفس الزيارة لا تتكرر
-    a.evaluate("s=>{const x=JSON.parse(localStorage.session);x.seen-=31*60*1000;localStorage.session=JSON.stringify(x)}",0);a.reload();a.wait_for_timeout(800)  # عودة بعد 31 دقيقة
+    a.evaluate("s=>{const x=JSON.parse(localStorage.session);x.seen-=31*60*1000;localStorage.session=JSON.stringify(x)}",0);a.reload();a.wait_for_timeout(800);a.click('#bnav button:nth-child(2)')  # عودة بعد 31 دقيقة
     a.click('text=السلامة الكهربائية');a.click('text=ابدأ الأسئلة')
     for i in range(10):
         q=a.locator('.card h1').inner_text()

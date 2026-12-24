@@ -1,11 +1,11 @@
 {
-  "latest": "3.5.2",
-  "minimum": "2.0.0",
+  "latest": "3.11.0",
+  "minimum": "3.11.0",
   "mandatory": true,
-  "released": "2026-12-16",
+  "released": "2026-12-24",
   "notes": {
-    "ar": "تصحيح روابط في مراجع السلامة",
-    "en": "Fixed links in safety references"
+    "ar": "يوجد تحديث جديد — الإصدار 3.11.0: فيديو مقدمة جديد من شاشات التطبيق، وإصلاح رموز GHS في بطاقة SDS، وكل ما أُضيف في 3.9.0 و3.10.0: بحث SDS لأي مادة ومراجع معايير لخمسة أنظمة.",
+    "en": "A new update is available — version 3.11.0: a new intro video made from the app's real screens, a fix for the GHS pictograms in the SDS card, and everything added in 3.9.0 and 3.10.0: SDS search for any substance and standards references for five systems."
   },
   "web": {
     "url": "./"

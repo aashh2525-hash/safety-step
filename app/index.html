@@ -6,30 +6,40 @@
 <title>Safety Step</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="hub.css">
 <meta name="theme-color" content="#96284D">
 <style>
-body{margin:0;background:#FAF7F8;color:#2A161D;font-family:system-ui,sans-serif;line-height:1.6}
-header{background:#fff;border-bottom:4px solid #96284D;display:flex;align-items:center;gap:12px;padding:10px 16px}
-header img{width:44px;height:44px}.brand{flex:1;display:flex;flex-direction:column;line-height:1.4}.brand b{color:#96284D;font-size:20px}.brand span{font-size:14px;font-weight:700}.brand a{color:#96284D;font-size:13px;align-self:flex-start;padding:2px 0}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;line-height:1.6}
+header{background:var(--sf);border-bottom:4px solid #96284D;display:flex;align-items:center;gap:12px;padding:10px 16px}
+header img{width:44px;height:44px}.brand{flex:1;display:flex;flex-direction:column;line-height:1.4}.brand b{color:var(--ac);font-size:20px}.brand span{font-size:14px;font-weight:700}.brand a{color:var(--ac);font-size:13px;align-self:flex-start;padding:2px 0}
 main{max-width:560px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 h1{font-size:22px;margin:0}
 button,input{font:inherit;min-height:48px;border-radius:8px;box-sizing:border-box}
-input{width:100%;padding:0 12px;border:2px solid #D8C5CC}
+input{width:100%;padding:0 12px;border:2px solid var(--bd2)}
 button{background:#96284D;color:#fff;border:0;font-weight:700;padding:8px 16px;cursor:pointer}
-button.alt{background:#fff;color:#2A161D;border:2px solid #D8C5CC;font-weight:400;text-align:start}
-button:disabled{background:#E5D9DD;color:#4A363E}
-video,canvas{width:100%;border-radius:8px;background:#2A161D}
-progress{width:100%;accent-color:#96284D}
-.card{background:#fff;border:1px solid #E5D9DD;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.err{color:#A3001E;font-weight:700}
+button.alt{background:var(--sf);color:var(--tx);border:2px solid var(--bd2);font-weight:400;text-align:start}
+button:disabled{background:var(--bd);color:var(--mu)}
+video,canvas{width:100%;border-radius:8px;background:var(--vid)}
+progress{width:100%;accent-color:var(--ac)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.err{color:#C0392B;font-weight:700}:root[data-theme=dark] .err{color:#FF8A80}
+footer{max-width:560px;margin:8px auto 0;padding:16px;text-align:center;font-size:13px;color:var(--mu);line-height:1.8}footer a{color:var(--ac)}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="Safety Step"><div class="brand"><b>Safety Step</b><span>Ahmed Shaaban</span><a href="https://www.youtube.com/@safety_step" target="_blank" rel="noopener" dir="ltr">YouTube @safety_step</a></div><button id="lang" class="alt"></button></header>
+<header><img src="icon-192.png" alt="Safety Step"><div class="brand"><b>Safety Step</b><span>Ahmed Shaaban</span><a href="https://www.youtube.com/@safety_step" target="_blank" rel="noopener" dir="ltr">YouTube @safety_step</a></div><button id="gear" class="alt" aria-label="Display">⚙</button><button id="lang" class="alt"></button></header>
 <main id="app"></main>
+<footer id="foot"><div>© 2026 Safety Step — Ahmed Shaaban. جميع الحقوق محفوظة · All rights reserved.</div><div><a href="about.html">حول التطبيق والشروط · About &amp; Terms</a> · <a href="privacy.html">الخصوصية · Privacy</a></div></footer>
 <script src="data.js"></script>
 <script src="tips.js"></script>
 <script src="refs.js"></script>
+<script src="refs2.js"></script>
+<script src="sds.js"></script>
+<script src="hub.js"></script>
+<script src="env2.js"></script>
+<script src="std.js"></script>
+<script src="chem.js"></script>
+<script src="units.js"></script>
 <script src="certdraw.js"></script>
 <script>
 const T={
@@ -57,7 +67,7 @@ async function trainee(){
   if(!user.tid){user.tid=(await api('register',{vid,name:user.name,phone:user.phone,email:user.email||'',consent:true})).traineeId;save('user',user)}
   return user.tid;
 }
-const verifyLink=()=>{const a=el('a',{href:'verify.html'},t('verify'));a.style.cssText='display:block;text-align:center;padding:12px;color:#96284D;font-weight:700';return a};
+const verifyLink=()=>{const a=el('a',{href:'verify.html'},t('verify'));a.style.cssText='display:block;text-align:center;padding:12px;color:var(--ac);font-weight:700';return a};
 const progress=(course,status)=>{if(online)trainee().then(traineeId=>api('progress',{traineeId,course,status})).catch(()=>{})};
 const t=k=>T[lang][k];
 function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
@@ -66,11 +76,14 @@ function render(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   document.getElementById('lang').textContent=t('other');
   app.replaceChildren();
-  if(!user?.consent||view[0]==='register')return register();
+  H.apply();
+  if(!user?.consent||view[0]==='register'){H.nav(null);return register()}
   const c=COURSES.find(x=>x.id===view[1]);
-  ({home,course,quiz,cert,refs:refsView})[view[0]](c);
+  ({home:H.home,training,course,quiz,cert,refs:H.standards,ref:H.ref,env:H.env,topic:H.topic,sds:H.sds,chem:H.chem,sds16:H.sds16,stdtopics:H.stdtopics,stdtopic:H.stdtopic,ghs9:H.ghs9,chemchk:H.chemchk,tools:H.tools,form:H.form,units:H.units,riskcalc:H.riskcalc,kpis:H.kpis,aware:H.aware,search:H.search,certs:H.certs,settings:H.settings})[view[0]](c);
+  H.nav(view[0]);
   scrollTo(0,0);
 }
+document.getElementById('gear').onclick=()=>go('settings');
 document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';save('lang',lang);go(...(view[0]==='quiz'?['course',view[1]]:view))};
 function register(){
   const n=el('input',{id:'n',value:user?.name||'',autocomplete:'name',dir:'ltr'});
@@ -79,7 +92,7 @@ function register(){
   const ok=el('input',{id:'ok',type:'checkbox',checked:!!user?.consent});ok.style.cssText='width:22px;min-height:22px;flex:none';
   const agree=el('label',{},ok,el('span',{},t('consent')));agree.style.cssText='display:flex;gap:8px;align-items:center';
   const err=el('div',{className:'err'});
-  app.append(el('h1',{},t('reg')),el('label',{htmlFor:'n'},t('name')),n,el('label',{htmlFor:'p'},t('phone')),p,el('label',{htmlFor:'m'},t('email')),m,agree,el('small',{},t('privacy')),err,
+  app.append(el('h1',{},t('reg')),el('label',{htmlFor:'n'},t('name')),n,el('label',{htmlFor:'p'},t('phone')),p,el('label',{htmlFor:'m'},t('email')),m,agree,el('small',{},t('privacy')),el('small',{innerHTML:'<a href="about.html" target="_blank" rel="noopener">حول التطبيق والشروط · Terms</a> · <a href="privacy.html" target="_blank" rel="noopener">الخصوصية · Privacy</a>'}),err,
     el('button',{onclick:()=>{
       const name=n.value.trim().replace(/\s+/g,' '),phone=p.value.replace(/[\s-]/g,'');
       if(!/^[A-Za-z'.-]+( [A-Za-z'.-]+)+$/.test(name)||name.length>60)return err.textContent=t('badName');
@@ -106,33 +119,22 @@ function tipCard(){
     else open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
   }},t('shareAny'));
   const wa=el('a',{target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent(msg)},t('share'));
-  wa.style.cssText='color:#96284D;font-weight:700;padding:8px 0';
+  wa.style.cssText='color:var(--ac);font-weight:700;padding:8px 0';
   const ref=el('a',{href:refUrl,target:'_blank',rel:'noopener',dir:'ltr'},`${t('ref')}: ${refName}`);
-  ref.style.cssText='color:#555;font-size:13px;word-break:break-word';
+  ref.style.cssText='color:var(--mu);font-size:13px;word-break:break-word';
   const card=el('div',{className:'card',id:'tip'},el('b',{},`💡 ${t('tip')}: ${title}`),el('span',{},text),ref,el('button',{onclick:()=>go('course',course)},t('more')),share,wa);
   card.style.borderColor='#96284D';
   return card;
 }
-function home(){
-  app.append(tipCard(),el('h1',{},t('courses')));
+function training(){
+  app.append(el('h1',{},t('courses')));
   for(const c of COURSES)app.append(el('button',{className:'alt',onclick:()=>go('course',c.id)},
     el('b',{},c[lang]),el('br'),`${c.videos} ${t('videos')}`+(certs[c.id]?` · ${t('passed')}`:'')));
-  // قسم المستندات: تجريبي بدون ملفات حالياً
-  const icon=document.createElement('span');
-  icon.innerHTML='<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#96284D" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/></svg>';
-  const tile=el('button',{className:'alt',onclick:()=>alert(t('soon'))},icon,el('span',{},el('b',{},t('files')),el('br'),t('beta')));
-  tile.style.cssText='display:flex;gap:12px;align-items:center';
-  app.append(tile);
-  const bk=document.createElement('span');
-  bk.innerHTML='<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#96284D" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h12a3 3 0 013 3v13H7a3 3 0 01-3-3z"/><path d="M4 17a3 3 0 013-3h12M9 8h6"/></svg>';
-  const rt=el('button',{className:'alt',onclick:()=>go('refs')},bk,el('span',{},el('b',{},lang==='ar'?'مراجع السلامة':'Safety references'),el('br'),lang==='ar'?'روابط رسمية وملخصات':'Official links and summaries'));
-  rt.style.cssText='display:flex;gap:12px;align-items:center';
-  app.append(rt);
-  app.append(el('button',{className:'alt',onclick:()=>go('register')},t('edit')),verifyLink(),socialRow());
 }
 // يحسب فقط الثواني التي تم تشغيلها فعلاً، والتقديم لا يُحتسب
 const percent=k=>{const w=watch[k];return w&&w.d?Math.min(100,Math.floor(Object.keys(w.s).length/w.d*100)):0};
 function course(c){
+  save('last',{c:c.id});
   if(!c.noQuiz)progress(c.id,'started');
   // كورسات يوتيوب: عرض قائمة التشغيل بدون شرط مشاهدة (قواعد يوتيوب تمنع ربط المشاهدة بمقابل)
   if(c.playlist){
@@ -149,11 +151,11 @@ function course(c){
       else open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
     }},lang==='ar'?'مشاركة هذا الفيديو':'Share this video');
     const chan=el('a',{href:'https://www.youtube.com/@safety_step',target:'_blank',rel:'noopener'},lang==='ar'?'قناتنا على يوتيوب':'Our YouTube channel');
-    chan.style.cssText='color:#96284D;font-weight:700;padding:8px 0';
+    chan.style.cssText='color:var(--ac);font-weight:700;padding:8px 0';
     const autoBox=el('input',{type:'checkbox',checked:true,onchange:e=>auto=e.target.checked});
     const autoLbl=el('label',{},autoBox,' '+(lang==='ar'?'تشغيل الجزء التالي تلقائياً':'Autoplay the next part'));
     const tools=el('div',{},shareVideo,autoLbl,chan);tools.style.cssText='display:flex;flex-direction:column;gap:6px;margin:8px 0';
-    app.append(el('button',{className:'alt',onclick:()=>go('home')},t('back')),el('h1',{},c[lang]),f,tools,el('b',{},`${t('choose')} (${c.videos})`),list);
+    app.append(el('button',{className:'alt',onclick:()=>go('training')},t('back')),el('h1',{},c[lang]),f,tools,el('b',{},`${t('choose')} (${c.videos})`),list);
     if(!c.noQuiz)app.append(el('p',{},t('after')),el('button',{onclick:()=>go('quiz',c.id)},t('start')));
     if(certs[c.id])app.append(el('button',{onclick:()=>go('cert',c.id)},t('cert')));
     const seen=load('seen',{});
@@ -204,7 +206,7 @@ function course(c){
   const quizBtn=el('button',{onclick:()=>go('quiz',c.id)},t('start'));
   const keys=Array.from({length:c.videos},(_,i)=>c.id+'/'+(i+1));
   const check=()=>quizBtn.disabled=!keys.every(k=>percent(k)>=CONFIG.watchPercent);
-  app.append(el('button',{className:'alt',onclick:()=>go('home')},t('back')),el('h1',{},c[lang]),el('p',{},`${t('need')} ${CONFIG.watchPercent}%`));
+  app.append(el('button',{className:'alt',onclick:()=>go('training')},t('back')),el('h1',{},c[lang]),el('p',{},`${t('need')} ${CONFIG.watchPercent}%`));
   keys.forEach((k,i)=>{
     const bar=el('progress',{max:100}),txt=el('span');
     const show=()=>{bar.value=percent(k);txt.textContent=`${t('watched')} ${percent(k)}%`;check()};
@@ -262,12 +264,12 @@ function cert(c){
   const btn=el('button',{disabled:true,onclick:()=>cv.toBlob(x=>{
     const a=el('a',{href:URL.createObjectURL(x),download:info.serial+'.png'});document.body.append(a);a.click();a.remove();
   })},t('download'));
-  app.append(el('button',{className:'alt',onclick:()=>go('home')},t('back')),el('h1',{},t('cert')),msg,cv,btn);
+  app.append(el('button',{className:'alt',onclick:()=>go('training')},t('back')),el('h1',{},t('cert')),msg,cv,btn);
   const more=el('div',{className:'card'},el('b',{},lang==='ar'?'كمّل رحلتك في السلامة':'Keep going with safety'),
     el('span',{},lang==='ar'?'عندنا سلاسل أخرى على القناة، وكل فيديو جديد بيوصلك أول بأول.':'We have more series on the channel, and every new video reaches you first.'),
-    el('button',{onclick:()=>go('home')},lang==='ar'?'شاهد سلسلة أخرى':'Watch another series'),
+    el('button',{onclick:()=>go('training')},lang==='ar'?'شاهد سلسلة أخرى':'Watch another series'),
     el('a',{href:'https://www.youtube.com/@safety_step',target:'_blank',rel:'noopener'},lang==='ar'?'اشترك في قناة Safety Step':'Subscribe to Safety Step'));
-  more.lastChild.style.cssText='color:#96284D;font-weight:700;padding:8px 0';
+  more.lastChild.style.cssText='color:var(--ac);font-weight:700;padding:8px 0';
   app.append(more);
   const show=()=>drawCert(cv,{name:info.name||user.name,course:c,serial:info.serial,date:info.date},()=>btn.disabled=info.status==='Revoked');
   // الرقم المسلسل يصدره الخادم فقط
@@ -295,13 +297,13 @@ document.addEventListener('visibilitychange',visit);
   const v=el('video',{src:'intro.mp4',autoplay:true,muted:true,playsInline:true});
   const skip=el('button',{},lang==='ar'?'ابدأ':'Start');
   const box=el('div',{id:'intro'},v,skip);
-  const close=()=>box.remove();
+  const close=()=>{box.remove();if(H.instBar)H.instBar(!user?.consent||view[0]==='register'?null:view[0])};
   const sound=el('button',{id:'sound'},lang==='ar'?'🔊 شغّل بالموسيقى':'🔊 Play with music');
   sound.onclick=()=>{v.muted=false;v.currentTime=0;v.play();sound.remove()};
   sound.style.width='min(100%,360px)';
   box.insertBefore(sound,skip);
   skip.onclick=close;v.onended=close;v.onerror=()=>box.remove();
-  box.style.cssText='position:fixed;inset:0;background:#fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px';
+  box.style.cssText='position:fixed;inset:0;background:#fff;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px';
   v.style.cssText='flex:1;min-height:0;width:100%;background:#fff;object-fit:contain';
   skip.style.width='min(100%,360px)';
   document.body.append(box);

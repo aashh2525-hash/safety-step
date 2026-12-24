@@ -72,6 +72,16 @@ async function push(db, env, list) {
   }
 }
 
+// تحديد المعدّل: عدّاد لكل عنوان IP داخل نافذة زمنية (الحدود واسعة كي لا تُحجب قاعة تدريب خلف شبكة واحدة)
+async function overLimit(db, req, context, name, max, secs, count = true) {
+  const ip = context.ip || req.headers.get('x-nf-client-connection-ip') || 'unknown';
+  const key = `rl/${name}/${createHash('sha256').update(ip).digest('hex').slice(0, 16)}/${Math.floor(Date.now() / (secs * 1000))}`;
+  const n = (await db.get(key, { type: 'json' })) || 0;
+  if (n >= max) return true;
+  if (count) await db.setJSON(key, n + 1);
+  return false;
+}
+
 function isAdmin(req) {
   const hash = s => createHash('sha256').update(s).digest();
   return timingSafeEqual(hash(req.headers.get('x-admin-key') || ''), hash(process.env.ADMIN_PASSWORD));
@@ -85,6 +95,8 @@ export default async (req, context) => {
   const later = p => context.waitUntil ? context.waitUntil(p) : p;
   const body = req.method === 'POST' ? await req.json().catch(() => null) : {};
   if (!body) return json({ error: 'bad request' }, 400);
+  const LIMITS = { verify: [120, 600], chem: [240, 600], visit: [300, 3600], register: [200, 3600], progress: [900, 3600], certificate: [200, 3600] };
+  if (LIMITS[route] && await overLimit(db, req, context, route, ...LIMITS[route])) return json({ error: 'too many requests' }, 429);
 
   if (route === 'verify' && req.method === 'GET') {
     const serial = url.searchParams.get('serial') || '';
@@ -92,6 +104,23 @@ export default async (req, context) => {
     return c ? json({ serial, status: c.status, name: c.name, course: c.course, date: c.date }) : json({ error: 'not found' }, 404);
   }
 
+  // وسيط PubChem (احتياطي عند حظر CORS): مسارات محددة فقط، بدون تمرير أي بيانات للمستخدم
+  if (route === 'chem' && req.method === 'GET') {
+    const p = url.searchParams.get('p') || '';
+    const ok = [
+      /^pug\/compound\/name\/[^/]{1,100}\/cids\/JSON$/,
+      /^pug\/compound\/cid\/\d{1,9}\/property\/Title,MolecularFormula,MolecularWeight,IUPACName\/JSON$/,
+      /^pug\/compound\/cid\/\d{1,9}\/synonyms\/JSON$/,
+      /^pug_view\/data\/compound\/\d{1,9}\/JSON$/,
+    ].some(r => r.test(p));
+    if (!ok) return json({ error: 'not allowed' }, 400);
+    const target = 'https://pubchem.ncbi.nlm.nih.gov/rest/' + p + (url.searchParams.get('h') === 'ghs' && p.startsWith('pug_view') ? '?heading=GHS+Classification' : '');
+    try {
+      const r = await fetch(target, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+      const txt = await r.text();
+      return new Response(txt, { status: r.status === 404 ? 404 : (r.ok ? 200 : (r.status === 429 || r.status >= 500 ? 503 : 502)), headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': r.ok ? 'public, max-age=86400' : 'no-store' } });
+    } catch (e) { return json({ error: 'upstream unavailable' }, 503); }
+  }
   if (route === 'visit' && req.method === 'POST') {
     const { vid, sid } = body;
     if (!UUID.test(vid) || !UUID.test(sid)) return json({ error: 'bad id' }, 400);
@@ -156,7 +185,8 @@ export default async (req, context) => {
 
   if (route.startsWith('admin/')) {
     if (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 8) return json({ error: 'ADMIN_PASSWORD is not set (8+ characters)' }, 503);
-    if (!isAdmin(req)) { await new Promise(r => setTimeout(r, 800)); return json({ error: 'wrong password' }, 401); }
+    if (await overLimit(db, req, context, 'adminfail', 8, 900, false)) return json({ error: 'too many attempts, try again later' }, 429);
+    if (!isAdmin(req)) { await overLimit(db, req, context, 'adminfail', 8, 900); await new Promise(r => setTimeout(r, 800)); return json({ error: 'wrong password' }, 401); }
     const load = async () => {
       const trainees = await all(db, 't/'), enrollments = await all(db, 'e/'), certificates = await all(db, 'c/');
       return { trainees, enrollments, certificates };
