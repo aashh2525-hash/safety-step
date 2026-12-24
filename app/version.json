@@ -1,11 +1,11 @@
 {
-  "latest": "3.10.0",
-  "minimum": "3.10.0",
+  "latest": "3.11.0",
+  "minimum": "3.11.0",
   "mandatory": true,
-  "released": "2026-12-23",
+  "released": "2026-12-24",
   "notes": {
-    "ar": "يوجد تحديث جديد — الإصدار 3.10.0: مراجع معايير السلامة لخمسة أنظمة (أمريكي وبريطاني وأوروبي ودولي وسعودي) في 23 موضوعاً، بروابط رسمية مباشرة وأرقام موسومة بجهتها، وبحث موحد بالرقم والعربي والإنجليزي.",
-    "en": "A new update is available — version 3.10.0: safety standards references across five systems (US, UK, EU, international, Saudi) in 23 topics, with direct official links, numbers tagged by system, and unified search by number, Arabic and English."
+    "ar": "يوجد تحديث جديد — الإصدار 3.11.0: فيديو مقدمة جديد من شاشات التطبيق، وإصلاح رموز GHS في بطاقة SDS، وكل ما أُضيف في 3.9.0 و3.10.0: بحث SDS لأي مادة ومراجع معايير لخمسة أنظمة.",
+    "en": "A new update is available — version 3.11.0: a new intro video made from the app's real screens, a fix for the GHS pictograms in the SDS card, and everything added in 3.9.0 and 3.10.0: SDS search for any substance and standards references for five systems."
   },
   "web": {
     "url": "./"

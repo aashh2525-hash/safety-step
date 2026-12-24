@@ -130,7 +130,7 @@ const GHS=[
 ];
 function ghsIcon(code,sz){
   const g=GHS.find(x=>x[0]===code),s=sz||64,d=document.createElement('span');
-  d.innerHTML=`<svg role="img" aria-label="${code}" width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M50 4L96 50 50 96 4 50z" fill="#fff" stroke="#C0102B" stroke-width="7" stroke-linejoin="round"/><g fill="#111">${g?g[8]:''}</g></svg>`;
+  d.innerHTML=`<svg role="img" aria-label="${code}" width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M50 4L96 50 50 96 4 50z" fill="#fff" stroke="#C0102B" stroke-width="7" stroke-linejoin="round"/><g fill="#111">${g?g[7]:''}</g></svg>`;
   return d.firstChild;
 }
 

@@ -1,4 +1,4 @@
-const V='3.10.0';
+const V='3.11.0';
 const C='safety-step-'+V;
 const F=['./','index.html','data.js','tips.js','refs.js','hub.js','units.js','env2.js','std.js','chem.js','hub.css','refs2.js','sds.js','certdraw.js','update.js','about.html','privacy.html','cert.jpg','intro.mp4','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','manifest.webmanifest','social/youtube.svg','social/facebook.svg','social/instagram.svg','social/tiktok.svg','social/linkedin.svg'];
 // التثبيت ينجح فقط لو نزلت كل الملفات من الشبكة وكانت من نفس الإصدار
